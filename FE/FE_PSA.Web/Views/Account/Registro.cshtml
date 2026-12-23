@@ -1,0 +1,97 @@
+@{
+    Layout = "_LayoutPublic";
+    ViewData["Title"] = "Crear Cuenta";
+    ViewData["BodyClass"] = "bg-light";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/seguridad.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/resumen-validacion.css" asp-append-version="true" />
+}
+@section Scripts {
+    <partial name="_ConfiguracionApi" />
+    <script src="~/js/comun/configuracion.js" asp-append-version="true"></script>
+    <script src="~/js/comun/resumenvalidacion.js" asp-append-version="true"></script>
+    <script src="~/js/comun/mensajes.js" asp-append-version="true"></script>
+    <script src="~/js/pages/account/registro.js" asp-append-version="true"></script>
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-5">
+            <div class="card shadow-sm border-0 rounded-4 p-4 p-md-5 bg-white">
+                <h1 class="titulo-acceso h4 fw-bold text-center mb-4">@ViewData["Title"]</h1>
+
+                <div id="divMensajes" class="alert d-none text-start" role="alert" aria-live="polite"></div>
+
+                <form id="frmRegistro" class="text-start" novalidate>
+                    <partial name="_ResumenValidacion" />
+                    <div class="mb-3">
+                        <label for="selTipoDocumento" class="form-label etiqueta-campo">Tipo de documento:</label>
+                        <select id="selTipoDocumento" class="form-select" aria-describedby="lblErrorTipoDocumento">
+                            <option value="">Seleccione</option>
+                            <option value="Cedula">Cédula</option>
+                            <option value="DIMEX">DIMEX</option>
+                            <option value="Pasaporte">Pasaporte</option>
+                        </select>
+                        <div id="lblErrorTipoDocumento" class="mensaje-error"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="txtIdentificacion" class="form-label etiqueta-campo">Número de identificación:</label>
+                        <input id="txtIdentificacion" type="text" class="form-control" maxlength="30" autocomplete="off" aria-describedby="lblAyudaIdentificacion lblErrorIdentificacion" />
+                        <div id="lblAyudaIdentificacion" class="texto-ayuda">Primero seleccione el tipo de documento.</div>
+                        <div id="lblErrorIdentificacion" class="mensaje-error"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="txtNombre" class="form-label etiqueta-campo">Nombre completo:</label>
+                        <input id="txtNombre" type="text" class="form-control" placeholder="Juan Pérez" maxlength="150" autocomplete="name" aria-describedby="lblErrorNombre" />
+                        <div id="lblErrorNombre" class="mensaje-error"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="txtCorreo" class="form-label etiqueta-campo">Correo electrónico:</label>
+                        <input id="txtCorreo" type="email" class="form-control" placeholder="usuario@correo.com" maxlength="254" autocomplete="email" aria-describedby="lblErrorCorreo" />
+                        <div id="lblErrorCorreo" class="mensaje-error"></div>
+                    </div>
+
+                    <fieldset class="mb-3">
+                        <legend class="form-label etiqueta-campo mb-1">Tipo de cuenta:</legend>
+                        <div id="divTipoCuenta" class="grupo-opciones">
+                            <div class="form-check">
+                                <input id="rdbPropietario" class="form-check-input" type="radio" name="rol" value="Propietario" />
+                                <label for="rdbPropietario" class="form-check-label">Dueño de finca</label>
+                            </div>
+                            <div class="form-check">
+                                <input id="rdbIngenieroForestal" class="form-check-input" type="radio" name="rol" value="IngenieroForestal" />
+                                <label for="rdbIngenieroForestal" class="form-check-label">Ingeniero forestal</label>
+                            </div>
+                        </div>
+                        <div class="texto-ayuda">La cuenta de ingeniero forestal queda pendiente de aprobación del administrador.</div>
+                        <div id="lblErrorRol" class="mensaje-error"></div>
+                    </fieldset>
+
+                    <div class="mb-3">
+                        <label for="txtClave" class="form-label etiqueta-campo">Contraseña:</label>
+                        <input id="txtClave" type="password" class="form-control" placeholder="••••••••••••" maxlength="128" autocomplete="new-password" aria-describedby="lblAyudaClave lblErrorClave" />
+                        <div id="lblAyudaClave" class="texto-ayuda">Al menos 8 caracteres, con una mayúscula, una minúscula y un número.</div>
+                        <div id="lblErrorClave" class="mensaje-error"></div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="txtConfirmacionClave" class="form-label etiqueta-campo">Confirmar contraseña:</label>
+                        <input id="txtConfirmacionClave" type="password" class="form-control" placeholder="••••••••••••" maxlength="128" autocomplete="new-password" aria-describedby="lblErrorConfirmacionClave" />
+                        <div id="lblErrorConfirmacionClave" class="mensaje-error"></div>
+                    </div>
+
+                    <button id="btnRegistrarse" type="submit" class="btn btn-auth w-100 py-2 mb-3">Registrarse</button>
+
+                    <div class="text-center">
+                        <span class="texto-secundario">¿Ya tiene una cuenta? </span>
+                        <a id="lnkIniciarSesion" class="enlace-auth fw-bold" asp-controller="Account" asp-action="Login">Inicie sesión aquí</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,224 @@
+@{
+    ViewData["Title"] = "Semilla Digital";
+    Layout = "_LayoutPublic";
+}
+
+@section Navbar {
+    <partial name="_NavbarPublic" />
+}
+
+<!-- Banner / Hero -->
+<section id="inicio" class="py-5" style="background-color: #FAF8F5;">
+    <div class="container py-4">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <p class="h3 fw-normal mb-1">Bienvenido a</p>
+                <h1 class="display-4 fw-bold mb-3">
+                    <span style="color: #794E12;">Semilla</span> 
+                    <span style="color: #788900;">Digital</span>
+                </h1>
+                <p class="text-secondary lead mb-4" style="max-width: 480px;">
+                    Somos un equipo de estudiantes de Ingeniería del Software de la Universidad Cenfotec, trabajando bajo metodologías ágiles para desarrollar proyectos con impacto real.
+                </p>
+                <p class="fst-italic text-muted small">Metodología Scrum · Proyecto Integrador 2</p>
+            </div>
+            <div class="col-md-6 text-center">
+                <img src="~/Images/SDImages/Logos/Logo1.png" alt="Semilla Digital Logo" class="img-fluid" style="max-height: 320px;" />
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Misión, Visión, Valores (Línea Vertical) -->
+<section id="nosotros" class="py-5" style="background-color: #EBE3D9;">
+    <div class="container" style="max-width: 800px;">
+        
+        <!-- Misión -->
+        <div class="card-empresa mb-4 d-flex align-items-center">
+            <div class="row w-100 align-items-center">
+                <div class="col-3 text-center">
+                    <img src="~/Images/SDImages/IconosSD/Mision.png" alt="Misión" class="img-fluid" style="max-height: 80px;" />
+                </div>
+                <div class="col-9">
+                    <h3 class="h4 fw-bold mb-2" style="color: #212529;">Misión</h3>
+                    <p class="mb-0 text-secondary" style="font-size: 0.95rem;">
+                        Desarrollar soluciones de software funcionales y de calidad mediante el trabajo colaborativo, la comunicación constante y el cumplimiento responsable de nuestros compromisos como equipo.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Visión -->
+        <div class="card-empresa card-vision mb-4 d-flex align-items-center">
+            <div class="row w-100 align-items-center">
+                <div class="col-9">
+                    <h3 class="h4 fw-bold mb-2" style="color: #212529;">Visión</h3>
+                    <p class="mb-0 text-secondary" style="font-size: 0.95rem;">
+                        Ser un equipo reconocido por la excelencia técnica y el trabajo en equipo, aplicando buenas prácticas de ingeniería de software en cada proyecto que desarrollemos.
+                    </p>
+                </div>
+                <div class="col-3 text-center">
+                    <img src="~/Images/SDImages/IconosSD/Vision.png" alt="Visión" class="img-fluid" style="max-height: 80px;" />
+                </div>
+            </div>
+        </div>
+
+        <!-- Valores -->
+        <div class="card-empresa card-valores d-flex align-items-center">
+            <div class="row w-100 align-items-center">
+                <div class="col-3 text-center">
+                    <img src="~/Images/SDImages/IconosSD/Valores.png" alt="Valores" class="img-fluid" style="max-height: 80px;" />
+                </div>
+                <div class="col-9">
+                    <h3 class="h4 fw-bold mb-2" style="color: #212529;">Valores</h3>
+                    <ol class="mb-0 text-secondary ps-3" style="font-size: 0.95rem;">
+                        <li>Innovación Centrada en el Usuario</li>
+                        <li>Calidad y Evolución Continua</li>
+                        <li>Confianza y Transparencia</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Nuestro Equipo -->
+<section id="equipo" class="py-5 bg-white">
+    <div class="container text-center">
+        <h2 class="h4 fw-normal text-muted mb-0">Nuestro</h2>
+        <h3 class="h2 fw-bold mb-5" style="color: #788900;">Equipo</h3>
+
+        <div class="row justify-content-center g-4">
+            <div class="col-6 col-md-3">
+                <div class="team-avatar mb-3 mx-auto" aria-hidden="true">SM</div>
+                <h4 class="h6 fw-bold mb-0">Steven Méndez</h4>
+                <small class="text-muted">Quality Assurance</small>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="team-avatar mb-3 mx-auto" aria-hidden="true">AV</div>
+                <h4 class="h6 fw-bold mb-0">Andrés Vargas</h4>
+                <small class="text-muted">Developer</small>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="team-avatar mb-3 mx-auto" aria-hidden="true">LQ</div>
+                <h4 class="h6 fw-bold mb-0">Lindsay Quirós</h4>
+                <small class="text-muted">Scrum Master</small>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="team-avatar mb-3 mx-auto" aria-hidden="true">EW</div>
+                <h4 class="h6 fw-bold mb-0">Emanuel Wong</h4>
+                <small class="text-muted">Product Owner</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Cómo Trabajamos -->
+<section id="como-trabajamos" class="py-5" style="background-color: #EBE3D9;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="h4 fw-normal text-muted mb-0">Cómo</h2>
+            <h3 class="h2 fw-bold" style="color: #212529;">Trabajamos</h3>
+        </div>
+
+        <!-- Fila 1 -->
+        <div class="row align-items-center mb-5">
+            <div class="col-md-6 text-md-end pe-md-5">
+                <h4 class="fw-bold mb-2">Comunicación Constante</h4>
+                <p class="text-muted">Mantenemos al equipo informado en todo momento</p>
+            </div>
+            <div class="col-md-6">
+                <img src="~/Images/SDImages/Equipo/Comunicacion.jpg" alt="Comunicación" class="img-fluid rounded-4 shadow-sm" style="max-height: 250px; width: 100%; object-fit: cover;" />
+            </div>
+        </div>
+
+        <!-- Fila 2 (Invertida) -->
+        <div class="row align-items-center mb-5">
+            <div class="col-md-6 order-md-2 ps-md-5">
+                <h4 class="fw-bold mb-2">Cumplimiento de Roles</h4>
+                <p class="text-muted">Cada integrante responde por su rol asignado dentro del equipo</p>
+            </div>
+            <div class="col-md-6 order-md-1">
+                <img src="~/Images/SDImages/Equipo/cumpliRol.jpg" alt="Cumplimiento de Roles" class="img-fluid rounded-4 shadow-sm" style="max-height: 250px; width: 100%; object-fit: cover;" />
+            </div>
+        </div>
+
+        <!-- Fila 3 -->
+        <div class="row align-items-center">
+            <div class="col-md-6 text-md-end pe-md-5">
+                <h4 class="fw-bold mb-2">Responsabilidad</h4>
+                <p class="text-muted">Entregamos a tiempo lo que prometemos</p>
+            </div>
+            <div class="col-md-6">
+                <img src="~/Images/SDImages/Equipo/responsabilidad.jpg" alt="Responsabilidad" class="img-fluid rounded-4 shadow-sm" style="max-height: 250px; width: 100%; object-fit: cover;" />
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Nuestra Forma de Trabajo (Línea de Tiempo) -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="h4 fw-normal text-muted mb-0">Nuestra Forma</h2>
+            <h3 class="h2 fw-bold" style="color: #212529;">de Trabajo</h3>
+        </div>
+
+        <div class="timeline-container my-4">
+            <div class="timeline-line d-none d-md-block"></div>
+
+            <div class="row g-4 position-relative" style="z-index: 2;">
+                <!-- Superior: #1 Planning -->
+                <div class="col-md-4">
+                    <div class="timeline-card mb-md-5">
+                        <span class="fw-bold" style="color: #788900;">#1</span> <strong class="ms-1">Planning</strong>
+                        <p class="small text-muted mb-0 mt-2">
+                            Al inicio de cada sprint el equipo de trabajo planea qué tareas se van a realizar, crea un entendimiento compartido y alineación mediante el Sprint Backlog.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Superior: #3 Grooming -->
+                <div class="col-md-4">
+                    <div class="timeline-card mb-md-5">
+                        <span class="fw-bold" style="color: #788900;">#3</span> <strong class="ms-1">Grooming</strong>
+                        <p class="small text-muted mb-0 mt-2">
+                            Revisión que realiza el equipo de trabajo con el backlog, para organizar y asegurarse de que las tareas estén claras y bien priorizadas antes de entrar en el sprint.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Superior: #5 Retrospective -->
+                <div class="col-md-4">
+                    <div class="timeline-card mb-md-5">
+                        <span class="fw-bold" style="color: #788900;">#5</span> <strong class="ms-1">Retrospective</strong>
+                        <p class="small text-muted mb-0 mt-2">
+                            El equipo se reúne para conversar sobre las posibles mejoras o aspectos a realizar de una manera distinta en el siguiente sprint.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Inferior: #2 Standups -->
+                <div class="col-md-4 offset-md-2 mt-md-4">
+                    <div class="timeline-card">
+                        <span class="fw-bold" style="color: #794E12;">#2</span> <strong class="ms-1">Standups</strong>
+                        <p class="small text-muted mb-0 mt-2">
+                            Reuniones diarias entre los desarrolladores del proyecto para monitorear el avance, reconocer obstáculos y cómo resolverlos y planear las tareas del día siguiente. Tiempo límite de 15 minutos.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Inferior: #4 Review -->
+                <div class="col-md-4 mt-md-4">
+                    <div class="timeline-card">
+                        <span class="fw-bold" style="color: #794E12;">#4</span> <strong class="ms-1">Review</strong>
+                        <p class="small text-muted mb-0 mt-2">
+                            Cuando se finaliza el sprint se lleva a cabo una reunión de equipo para mostrar las tareas logradas y recibir retroalimentación.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

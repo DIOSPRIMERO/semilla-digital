@@ -1,0 +1,215 @@
+@{
+    ViewData["Title"] = "Visitas";
+    Layout = "_LayoutAdmin";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/caparazones.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/dueno.css" asp-append-version="true" />
+}
+@section Scripts {
+    <script src="~/js/comun/mensajes.js" asp-append-version="true"></script>
+    <script src="~/js/comun/tablas.js" asp-append-version="true"></script>
+    <script src="~/js/comun/peticiones.js" asp-append-version="true"></script>
+    <script src="~/js/comun/datosfinca.js" asp-append-version="true"></script>
+    <script src="~/js/pages/visitas/asignacionvisitas.js" asp-append-version="true"></script>
+}
+
+<div class="container py-4">
+    <h1 class="titulo-pagina">Visitas</h1>
+    @Html.AntiForgeryToken()
+
+    <ul class="nav pestanas border-bottom mb-3" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button id="btnPestanaPendientes" class="nav-link active" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#divPendientes" aria-controls="divPendientes" aria-selected="true">Cola de pendientes</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button id="btnPestanaAsignadas" class="nav-link" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#divAsignadas" aria-controls="divAsignadas" aria-selected="false">Asignadas</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button id="btnPestanaEnEvaluacion" class="nav-link" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#divEnEvaluacion" aria-controls="divEnEvaluacion" aria-selected="false">En evaluación</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button id="btnPestanaEvaluadas" class="nav-link" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#divEvaluadas" aria-controls="divEvaluadas" aria-selected="false">Evaluadas</button>
+        </li>
+    </ul>
+
+    <div id="divMensajes" class="alert d-none" role="alert" aria-live="polite"></div>
+
+    <div class="tab-content">
+        @* cola de pendientes *@
+        <div id="divPendientes" class="tab-pane fade show active" role="tabpanel" aria-labelledby="btnPestanaPendientes">
+            <div class="tarjeta p-3 mb-3">
+                <div class="table-responsive">
+                    <table id="tblPendientes" class="table tabla-datos">
+                        <thead>
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Finca</th>
+                                <th scope="col">Ubicación</th>
+                                <th scope="col">Ha</th>
+                                <th scope="col">Registro</th>
+                                <th scope="col">Estado</th>
+                                <th scope="col">Rechazo previo</th>
+                                <th scope="col">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <p class="aviso-informativo p-2 mt-3 mb-0">Una finca rechazada por el ingeniero vuelve a la cola como "Pendiente de evaluación". En "Rechazo previo" se ve quién la rechazó, la fecha y el motivo.</p>
+            </div>
+            <div id="divPendientesVacia" class="estado-vacio p-3 d-none">No hay fincas pendientes por asignar</div>
+        </div>
+
+        @* asignadas *@
+        <div id="divAsignadas" class="tab-pane fade" role="tabpanel" aria-labelledby="btnPestanaAsignadas">
+            <div class="tarjeta p-3 mb-3">
+                <div class="table-responsive">
+                    <table id="tblAsignadas" class="table tabla-datos">
+                        <thead>
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Finca</th>
+                                <th scope="col">Ubicación</th>
+                                <th scope="col">Ingeniero</th>
+                                <th scope="col">Asignación</th>
+                                <th scope="col">Días transcurridos</th>
+                                <th scope="col">Estado</th>
+                                <th scope="col">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        @* en evaluación *@
+        <div id="divEnEvaluacion" class="tab-pane fade" role="tabpanel" aria-labelledby="btnPestanaEnEvaluacion">
+            <div class="tarjeta p-3 mb-3">
+                <div class="table-responsive">
+                    <table id="tblEnEvaluacion" class="table tabla-datos">
+                        <thead>
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Finca</th>
+                                <th scope="col">Ubicación</th>
+                                <th scope="col">Ingeniero</th>
+                                <th scope="col">Asignación</th>
+                                <th scope="col">Días transcurridos</th>
+                                <th scope="col">Estado</th>
+                                <th scope="col">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        @* evaluadas *@
+        <div id="divEvaluadas" class="tab-pane fade" role="tabpanel" aria-labelledby="btnPestanaEvaluadas">
+            <div class="tarjeta p-3 mb-3">
+                <div class="table-responsive">
+                    <table id="tblEvaluadas" class="table tabla-datos" data-url-detalle="@Url.Action("Detalle", "FincasAdmin")">
+                        <thead>
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Finca</th>
+                                <th scope="col">Ubicación</th>
+                                <th scope="col">Propietario</th>
+                                <th scope="col">Estado</th>
+                                <th scope="col">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* modal asignar *@
+    <div id="mdlAsignarVisita" class="modal fade" tabindex="-1" aria-labelledby="lblTituloAsignarVisita" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h2 id="lblTituloAsignarVisita" class="modal-title titulo-tarjeta">Asignar visita</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body pt-0">
+                    <form id="frmAsignarVisita" novalidate>
+                        <p id="lblFincaAsignar" class="mb-1"></p>
+                        <fieldset>
+                            <legend class="fs-6 mb-2">Elige un ingeniero aprobado:</legend>
+                            <div id="divIngenierosAsignar"></div>
+                            <div id="lblErrorIngenieroAsignar" class="mensaje-error mt-1"></div>
+                        </fieldset>
+                        <p class="aviso-informativo p-2 mt-3 mb-0">El ingeniero podrá aceptar o rechazar la asignación.</p>
+                    </form>
+                </div>
+                <div class="modal-footer border-0">
+                    <button id="btnCancelarAsignacion" type="button" class="btn boton-secundario" data-bs-dismiss="modal">Cancelar</button>
+                    <button id="btnAsignar" type="button" class="btn boton-principal">Asignar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* modal motivo de rechazo *@
+    <div id="mdlMotivoRechazo" class="modal fade" tabindex="-1" aria-labelledby="lblTituloMotivoRechazo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <div>
+                        <h2 id="lblTituloMotivoRechazo" class="modal-title titulo-tarjeta">Rechazo de la asignación</h2>
+                        <p id="lblFincaRechazo" class="texto-ayuda mb-0"></p>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <dl class="row mb-0">
+                        <dt class="col-3 fw-normal text-secondary">Ingeniero</dt>
+                        <dd id="lblIngenieroRechazo" class="col-9 fw-bold"></dd>
+                        <dt class="col-3 fw-normal text-secondary">Fecha</dt>
+                        <dd id="lblFechaRechazo" class="col-9 fw-bold"></dd>
+                        <dt class="col-3 fw-normal text-secondary">Motivo</dt>
+                        <dd id="lblMotivoRechazo" class="col-9 motivo-rechazo p-2"></dd>
+                    </dl>
+                    <p class="aviso-informativo p-2 mt-2 mb-0">La finca está "Pendiente de evaluación" y sin ingeniero. Puedes asignarla a otro ingeniero.</p>
+                </div>
+                <div class="modal-footer border-0">
+                    <button id="btnCerrarMotivo" type="button" class="btn boton-secundario" data-bs-dismiss="modal">Cerrar</button>
+                    <button id="btnAsignarOtroIngeniero" type="button" class="btn boton-principal">Asignar a otro ingeniero</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* modal reasignar *@
+    <div id="mdlReasignarVisita" class="modal fade" tabindex="-1" aria-labelledby="lblTituloReasignar" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h2 id="lblTituloReasignar" class="modal-title titulo-tarjeta">Reasignar finca</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body pt-0">
+                    <form id="frmReasignarVisita" novalidate>
+                        <p id="lblFincaReasignar" class="mb-3"></p>
+                        <label for="ddIngenieroDestino" class="etiqueta-campo form-label">Ingeniero destino</label>
+                        <select id="ddIngenieroDestino" class="form-select" aria-describedby="lblErrorIngenieroDestino"></select>
+                        <div id="lblErrorIngenieroDestino" class="invalid-feedback mensaje-error"></div>
+                        <label for="txtMotivoReasignacion" class="etiqueta-campo form-label mt-3">Motivo de la reasignación</label>
+                        <textarea id="txtMotivoReasignacion" class="form-control" rows="3" maxlength="500" aria-describedby="lblErrorMotivoReasignacion"></textarea>
+                        <div id="lblErrorMotivoReasignacion" class="invalid-feedback mensaje-error"></div>
+                    </form>
+                </div>
+                <div class="modal-footer border-0">
+                    <button id="btnCancelarReasignacion" type="button" class="btn boton-secundario" data-bs-dismiss="modal">Cancelar</button>
+                    <button id="btnReasignar" type="button" class="btn boton-principal">Reasignar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

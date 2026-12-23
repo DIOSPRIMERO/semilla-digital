@@ -1,0 +1,224 @@
+@{
+    ViewData["Title"] = "Programa PSA";
+    Layout = "_LayoutPublic";
+}
+
+@section Navbar {
+    <partial name="_NavbarPSA" />
+}
+
+<!-- SECCIÓN 1: HERO / BANNER PRINCIPAL (id="inicio") -->
+<section id="inicio" class="hero-psa text-white py-5 position-relative d-flex align-items-center" 
+         style="background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('@Url.Content("~/Images/PSAImages/Logos/ambiente.jpg")') no-repeat center center / cover; min-height: 520px;">
+    
+    <div class="container px-4 px-lg-5">
+        <div class="row">
+            <div class="col-lg-7">
+                <span class="fs-5 text-white-50 d-block mb-2">Bienvenido</span>
+                <h1 class="display-4 fw-bold mb-3">
+                    Conservar el ambiente también es trabajo, y merece reconocerse.
+                </h1>
+                <p class="lead mb-4 text-light">
+                    Sistema de Pagos por Servicios Ambientales para fincas de Costa Rica.
+                </p>
+                <a href="@Url.Action("Login", "Account")" class="btn text-white fw-bold px-4 py-2" style="background-color: #2b302a; border-radius: 6px;">
+                    Postular mi finca
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECCIÓN 2: PROCESO DE POSTULACIÓN (id="como-funciona") -->
+<section id="como-funciona" class="py-5" style="background-color: #f7f5ee;">
+    <div class="container px-4 px-lg-5 py-4">
+        
+        <div class="text-center mb-5">
+            <h2 class="fw-bold fs-3 text-dark">¿Cómo funciona el proceso de postulación?</h2>
+            <p class="text-muted">Un flujo transparente y eficiente diseñado para acompañar al propietario desde el registro hasta el desembolso.</p>
+        </div>
+
+        <div class="row g-4">
+            
+            <!-- TARJETA 1 (Alineada a la izquierda) -->
+            <div class="col-12 col-md-6 me-auto">
+                <div class="card border-0 rounded-4 p-4 p-lg-5 shadow-sm h-100" style="background-color: #d8dcb9; min-height: 220px;">
+                    <div class="row align-items-center h-100">
+                        <div class="col-4 text-center">
+                            <img src="~/Images/SDImages/IconosSD/Mision.png" alt="Postulación Digital" style="height: 70px; width: auto; object-fit: contain;" />
+                        </div>
+                        <div class="col-8">
+                            <h4 class="fw-bold text-dark mb-2">1. Postulación Digital</h4>
+                            <p class="text-secondary small mb-0">
+                                Registra tu finca en 3 simples pasos desde nuestro portal: delimita la ubicación en mapa, declara las hectáreas y sube fotografías de evidencia.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETA 2 (Alineada a la derecha con offset) -->
+            <div class="col-12 col-md-6 offset-md-6">
+                <div class="card border-0 rounded-4 p-4 p-lg-5 shadow-sm h-100 bg-white" style="min-height: 220px;">
+                    <div class="row align-items-center h-100">
+                        <div class="col-8">
+                            <h4 class="fw-bold text-dark mb-2">2. Evaluación Técnica</h4>
+                            <p class="text-secondary small mb-0">
+                                Un Ingeniero Forestal certificado es asignado para realizar una inspección física en terreno, verificar la cobertura boscosa y validar los criterios ambientales.
+                            </p>
+                        </div>
+                        <div class="col-4 text-center">
+                            <img src="~/Images/SDImages/IconosSD/Vision.png" alt="Evaluación Técnica" style="height: 70px; width: auto; object-fit: contain;" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETA 3 (Alineada a la izquierda) -->
+            <div class="col-12 col-md-6 me-auto">
+                <div class="card border-0 rounded-4 p-4 p-lg-5 shadow-sm h-100" style="background-color: #e0d7c6; min-height: 220px;">
+                    <div class="row align-items-center h-100">
+                        <div class="col-4 text-center">
+                            <img src="~/Images/SDImages/IconosSD/Valores.png" alt="Aprobación y Pago" style="height: 70px; width: auto; object-fit: contain;" />
+                        </div>
+                        <div class="col-8">
+                            <h4 class="fw-bold text-dark mb-2">3. Aprobación y Pago</h4>
+                            <p class="text-secondary small mb-0">
+                                Aprobado el dictamen técnico, se activa el plan de pago mensual, calculado con los parámetros vigentes de la plataforma.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- SECCIÓN 3: BENEFICIOS (id="beneficios") -->
+<section id="beneficios" class="py-5 bg-white">
+    <div class="container px-4 px-lg-5 py-4">
+        
+        <div class="text-center mb-5">
+            <h2 class="fw-bold fs-3">¿Por qué registrar tu propiedad en PSA?</h2>
+            <p class="text-muted">Un impacto positivo para tu economía y para el ecosistema forestal del país.</p>
+        </div>
+
+        <!-- Beneficio 1 -->
+        <div class="row align-items-center mb-5">
+            <div class="col-md-7">
+                <h4 class="fw-bold mb-2">Ingreso Periódico Seguro</h4>
+                <p class="text-secondary">Compensación económica recurrente basada en la extensión de bosque conservado y los servicios hidrológicos brindados.</p>
+            </div>
+            <div class="col-md-5 text-center">
+                <img src="~/Images/PSAImages/Logos/Ingreso.png" alt="Ingreso Seguro" style="max-height: 150px; width: auto; object-fit: contain;" />
+            </div>
+        </div>
+
+        <!-- Beneficio 2 -->
+        <div class="row align-items-center mb-5">
+            <div class="col-md-5 text-center order-2 order-md-1">
+                <img src="~/Images/PSAImages/Logos/Biodiversidad.png" alt="Protección Biodiversidad" style="max-height: 150px; width: auto; object-fit: contain;" />
+            </div>
+            <div class="col-md-7 order-1 order-md-2">
+                <h4 class="fw-bold mb-2">Protección de la Biodiversidad</h4>
+                <p class="text-secondary">Resguardo legal e incentivo para mantener intacta la flora, fauna nativa, cuencas e hídricos estratégicos.</p>
+            </div>
+        </div>
+
+        <!-- Beneficio 3 -->
+        <div class="row align-items-center">
+            <div class="col-md-7">
+                <h4 class="fw-bold mb-2">Cálculo 100% Transparente</h4>
+                <p class="text-secondary">Reglas claras y auditables sin sorpresas: fórmula automatizada con topes y ponderadores regulados.</p>
+            </div>
+            <div class="col-md-5 text-center">
+                <img src="~/Images/PSAImages/Logos/Calculo.png" alt="Cálculo Transparente" style="max-height: 150px; width: auto; object-fit: contain;" />
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- SECCIÓN 4: PORTAL DEL INGENIERO (carrusel) -->
+<section id="portal-ingeniero" class="py-5" style="background-color: #f7f5ee;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold fs-3">Conoce el portal del Ingeniero Forestal</h2>
+            <p class="text-muted">Así evalúa y da seguimiento a las fincas el ingeniero dentro de PSA.</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-8">
+                <div id="carruselIngeniero" class="carousel carousel-dark slide" data-bs-ride="false" aria-label="Capturas del portal del ingeniero forestal">
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#carruselIngeniero" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Captura 1"></button>
+                        <button type="button" data-bs-target="#carruselIngeniero" data-bs-slide-to="1" aria-label="Captura 2"></button>
+                        <button type="button" data-bs-target="#carruselIngeniero" data-bs-slide-to="2" aria-label="Captura 3"></button>
+                    </div>
+                    <div class="carousel-inner rounded-4 shadow-sm">
+                        <div class="carousel-item active">
+                            <img src="~/Images/PSAImages/Portales/ingeniero1.jpg" class="d-block w-100" loading="lazy" alt="Panel del ingeniero con sus próximas visitas" />
+                        </div>
+                        <div class="carousel-item">
+                            <img src="~/Images/PSAImages/Portales/ingeniero2.jpg" class="d-block w-100" loading="lazy" alt="Evaluación técnica: lo declarado frente a lo observado" />
+                        </div>
+                        <div class="carousel-item">
+                            <img src="~/Images/PSAImages/Portales/ingeniero3.jpg" class="d-block w-100" loading="lazy" alt="Resolución de la finca: aprobar o rechazar" />
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carruselIngeniero" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Anterior</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carruselIngeniero" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Siguiente</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECCIÓN 5: PORTAL DEL PROPIETARIO (carrusel) -->
+<section id="portal-propietario" class="py-5 bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold fs-3">Conoce el portal del Propietario</h2>
+            <p class="text-muted">Así registras tu finca y das seguimiento a su evaluación y a tus pagos.</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-8">
+                <div id="carruselPropietario" class="carousel carousel-dark slide" data-bs-ride="false" aria-label="Capturas del portal del propietario">
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#carruselPropietario" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Captura 1"></button>
+                        <button type="button" data-bs-target="#carruselPropietario" data-bs-slide-to="1" aria-label="Captura 2"></button>
+                        <button type="button" data-bs-target="#carruselPropietario" data-bs-slide-to="2" aria-label="Captura 3"></button>
+                    </div>
+                    <div class="carousel-inner rounded-4 shadow-sm">
+                        <div class="carousel-item active">
+                            <img src="~/Images/PSAImages/Portales/propietario1.jpg" class="d-block w-100" loading="lazy" alt="Panel del propietario con el estado de sus fincas" />
+                        </div>
+                        <div class="carousel-item">
+                            <img src="~/Images/PSAImages/Portales/propietario2.jpg" class="d-block w-100" loading="lazy" alt="Simulador del pago mensual con su desglose" />
+                        </div>
+                        <div class="carousel-item">
+                            <img src="~/Images/PSAImages/Portales/propietario3.jpg" class="d-block w-100" loading="lazy" alt="Historial de pagos de una finca" />
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carruselPropietario" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Anterior</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carruselPropietario" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Siguiente</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

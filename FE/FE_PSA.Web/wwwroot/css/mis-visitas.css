@@ -1,0 +1,65 @@
+/* Scoped to the engineer's visit list. The other screens retain their existing styles. */
+.cola-fincas-shell .mis-visitas { padding-top: 24px; }
+.cola-fincas-shell .mis-visitas h1 { margin-bottom: 12px; }
+.cola-fincas-shell .visitas-filtros { display: flex; flex-wrap: wrap; gap: 32px; margin-bottom: 20px; }
+.cola-fincas-shell .visitas-filtros a { display: inline-flex; align-items: center; min-height: 32px; color: var(--color-text-dark); font-size: 14px; line-height: 22px; border-bottom: 2px solid transparent; text-decoration: none; }
+.cola-fincas-shell .visitas-filtros .visitas-filtro-activo { color: var(--color-blue-action); font-weight: 600; border-bottom-color: var(--color-blue-action); }
+.cola-fincas-shell .visitas-resultados { padding: 16px 20px 32px; background: var(--color-card-bg); margin-bottom: 20px; }
+.cola-fincas-shell .visitas-table-scroll { max-width: 100%; overflow-x: auto; }
+.cola-fincas-shell .visitas-table { width: 100%; min-width: 1080px; table-layout: fixed; border-collapse: collapse; font-size: 14px; line-height: 22px; }
+.cola-fincas-shell .visitas-col-finca { width: 14.5%; }
+.cola-fincas-shell .visitas-col-ubicacion { width: 18%; }
+.cola-fincas-shell .visitas-col-hectareas { width: 8.5%; }
+.cola-fincas-shell .visitas-col-origen { width: 21.5%; }
+.cola-fincas-shell .visitas-col-estado { width: 19%; }
+.cola-fincas-shell .visitas-col-acciones { width: 18.5%; }
+.cola-fincas-shell .visitas-table th, .cola-fincas-shell .visitas-table td { text-align: left; padding: 10px 14px; vertical-align: middle; }
+.cola-fincas-shell .visitas-table thead { background: var(--color-bg-alt); }
+.cola-fincas-shell .visitas-table thead th { font-size: 12px; font-weight: 600; height: 40px; }
+.cola-fincas-shell .visitas-table tbody tr { height: 54px; border-bottom: 1px solid var(--color-card-border); }
+.cola-fincas-shell .visitas-table tbody th { font-weight: 400; }
+.cola-fincas-shell .visitas-estado { display: inline-flex; align-items: center; gap: 4px; border: 1px solid; border-radius: 20px; padding: 1px 10px; font-size: 12px; line-height: 20px; white-space: nowrap; }
+.cola-fincas-shell .visitas-estado-asignadas { background: color-mix(in srgb, var(--color-blue-action) 8%, var(--color-card-bg)); color: var(--color-blue-action); border-color: var(--color-blue-action); }
+.cola-fincas-shell .visitas-estado-en-evaluacion { background: color-mix(in srgb, var(--color-warning) 10%, var(--color-card-bg)); color: var(--color-warning); border-color: var(--color-warning); }
+.cola-fincas-shell .visitas-estado-evaluadas { background: color-mix(in srgb, var(--color-success) 9%, var(--color-card-bg)); color: var(--color-success); border-color: var(--color-success); }
+.cola-fincas-shell .visitas-acciones { display: flex; gap: 8px; align-items: center; }
+.cola-fincas-shell .visitas-acciones .btn { white-space: nowrap; }
+.cola-fincas-shell .visitas-btn-rechazar { min-height: 32px; padding: 6px 14px; border: 1px solid var(--color-danger); background: var(--color-card-bg); color: var(--color-danger); font-size: 12px; line-height: 18px; border-radius: 6px; }
+.cola-fincas-shell .visitas-btn-rechazar:hover { background: color-mix(in srgb, var(--color-danger) 6%, var(--color-card-bg)); color: var(--color-danger); border-color: var(--color-danger); }
+.cola-fincas-shell .visitas-estado-vacio { padding: 16px 20px; text-align: center; }
+.cola-fincas-shell .visitas-estado-vacio p { margin: 0; font-size: 12px; font-weight: 600; line-height: 20px; color: var(--color-text-dark); }
+.cola-fincas-shell .visitas-estado-vacio a { color: inherit; text-decoration: none; }
+.cola-fincas-shell .visitas-estado-vacio a:hover { text-decoration: underline; color: var(--color-blue-action); }
+.cola-fincas-shell .visitas-table .visitas-sin-registros { padding: 24px; text-align: center; }
+.cola-fincas-shell .visitas-rechazo-modal .modal-dialog { width: calc(100% - 32px); max-width: 536px; margin: 16px auto; }
+.cola-fincas-shell .visitas-rechazo-modal .modal-content { border: 1px solid var(--color-card-border); border-radius: 8px; box-shadow: 0 20px 40px color-mix(in srgb, var(--color-text-dark) 20%, transparent); }
+.cola-fincas-shell .visitas-rechazo-modal .modal-header { padding: 24px 24px 12px; border: 0; }
+.cola-fincas-shell .visitas-rechazo-modal .modal-title { font-size: 18px; line-height: 26px; font-weight: 700; margin: 0; }
+.cola-fincas-shell .visitas-rechazo-modal .modal-body { padding: 0 24px; font-size: 14px; line-height: 21px; }
+.cola-fincas-shell .visitas-rechazo-modal .modal-body > p { margin: 0 0 8px; }
+.cola-fincas-shell .visitas-rechazo-modal label { display: block; font-size: 14px; line-height: 22px; font-weight: 600; margin: 12px 0 4px; }
+.cola-fincas-shell .rechazo-requerido { color: var(--color-danger); }
+.cola-fincas-shell .rechazo-obligatorio { color: var(--color-text-muted); font-weight: 400; }
+.cola-fincas-shell .visitas-rechazo-modal textarea { min-height: 94px; padding: 10px 12px; border: 1px solid var(--color-border); border-radius: 4px; font-size: 14px; line-height: 21px; resize: vertical; }
+.cola-fincas-shell .visitas-rechazo-modal textarea::placeholder { color: var(--color-text-muted); opacity: 1; }
+.cola-fincas-shell .visitas-rechazo-modal textarea:focus-visible { outline: 3px solid color-mix(in srgb, var(--color-brand-primary) 65%, var(--color-text-dark)); outline-offset: 3px; }
+.cola-fincas-shell .visitas-rechazo-modal textarea[aria-invalid="true"] { border: 2px solid var(--color-danger); background: color-mix(in srgb, var(--color-danger) 6%, var(--color-card-bg)); }
+.cola-fincas-shell .visitas-rechazo-modal textarea[aria-invalid="true"]:focus { outline: none; box-shadow: none; }
+.cola-fincas-shell .visitas-rechazo-modal .modal-body > .rechazo-error { color: var(--color-danger); font-size: 14px; line-height: 20px; margin: 6px 0 0; }
+.cola-fincas-shell .visitas-rechazo-modal .modal-footer { border: 0; padding: 20px 24px 24px; gap: 12px; }
+.cola-fincas-shell .visitas-rechazo-modal .modal-footer > * { margin: 0; }
+.cola-fincas-shell .visitas-rechazo-modal .modal-footer .btn { min-height: 38px; font-size: 14px; line-height: 22px; padding: 7px 20px; }
+@media (max-width: 767px) {
+    .cola-fincas-shell .visitas-filtros { gap: 20px; margin-bottom: 16px; }
+    .cola-fincas-shell .visitas-filtros a { font-size: 12px; min-height: 44px; }
+    .cola-fincas-shell .visitas-resultados { padding: 12px 12px 24px; }
+    .cola-fincas-shell .visitas-acciones .btn { min-height: 44px; }
+    .cola-fincas-shell .visitas-estado-vacio { padding-inline: 8px; }
+    .cola-fincas-shell .visitas-rechazo-modal .modal-footer { gap: 8px; }
+    .cola-fincas-shell .visitas-rechazo-modal .modal-footer .btn { min-height: 44px; padding-inline: 12px; }
+}
+@media (max-width: 380px) {
+    .cola-fincas-shell .visitas-rechazo-modal .modal-header { padding-inline: 16px; }
+    .cola-fincas-shell .visitas-rechazo-modal .modal-body { padding-inline: 16px; }
+    .cola-fincas-shell .visitas-rechazo-modal .modal-footer { padding-inline: 16px; }
+}

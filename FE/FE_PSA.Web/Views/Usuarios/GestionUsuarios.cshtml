@@ -1,0 +1,194 @@
+@{
+    ViewData["Title"] = "Usuarios";
+    Layout = "_LayoutAdmin";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/caparazones.css" asp-append-version="true" />
+}
+@section Scripts {
+    <script src="~/js/comun/mensajes.js"></script>
+    <script src="~/js/comun/tablas.js"></script>
+    <script src="~/js/comun/peticiones.js"></script>
+    <script src="~/js/pages/usuarios/gestionusuarios.js"></script>
+}
+
+<div class="container py-4">
+    @Html.AntiForgeryToken()
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <h1 class="titulo-pagina mb-0">Usuarios</h1>
+        <button id="btnNuevoUsuario" type="button" class="btn boton-principal">+ Nuevo usuario</button>
+    </div>
+
+    <ul class="nav pestanas border-bottom mb-3">
+        <li class="nav-item">
+            <a class="nav-link active" aria-current="page" asp-controller="Usuarios" asp-action="GestionUsuarios">Usuarios</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" asp-controller="Usuarios" asp-action="RolesPermisos">Roles y permisos</a>
+        </li>
+    </ul>
+
+    <div id="divMensajes" class="alert d-none" role="alert" aria-live="polite"></div>
+
+    <form id="frmFiltrosUsuarios" class="tarjeta p-3 mb-3" novalidate>
+        <div class="row g-3">
+            <div class="col-12 col-md-3">
+                <label for="ddRol" class="etiqueta-campo form-label">Rol</label>
+                <select id="ddRol" class="form-select">
+                    <option value="">Todos</option>
+                    <option>Administrador</option>
+                    <option>Ingeniero forestal</option>
+                    <option>Propietario</option>
+                </select>
+            </div>
+            <div class="col-12 col-md-3">
+                <label for="ddEstado" class="etiqueta-campo form-label">Estado</label>
+                <select id="ddEstado" class="form-select">
+                    <option value="">Todos</option>
+                    <option>Activo</option>
+                    <option>Pendiente de aprobación</option>
+                    <option>Pendiente de verificación</option>
+                    <option>Inactivo</option>
+                </select>
+            </div>
+            <div class="col-12 col-md-4">
+                <label for="txtBuscar" class="etiqueta-campo form-label">Buscar</label>
+                <input id="txtBuscar" type="search" class="form-control" placeholder="Nombre o correo" />
+            </div>
+        </div>
+    </form>
+
+    <div class="tarjeta p-3 mb-3">
+        <div class="table-responsive">
+            <table id="tblUsuarios" class="table tabla-datos">
+                <thead>
+                    <tr>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Correo</th>
+                        <th scope="col">Rol</th>
+                        <th scope="col">Estado</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+            <span id="lblPaginacionUsuarios" class="paginacion__texto"></span>
+            <div class="d-flex gap-2">
+                <button id="btnAnteriorUsuarios" type="button" class="btn btn-sm boton-secundario">‹ Anterior</button>
+                <button id="btnSiguienteUsuarios" type="button" class="btn btn-sm boton-secundario">Siguiente ›</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="divUsuariosVacio" class="estado-vacio p-3 d-none">No hay usuarios con esos filtros</div>
+
+    @* modal desactivar *@
+    <div id="mdlDesactivarUsuario" class="modal fade" tabindex="-1" aria-labelledby="lblTituloDesactivar" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h2 id="lblTituloDesactivar" class="modal-title titulo-tarjeta"></h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body pt-0">
+                    <p class="mb-1">No podrá iniciar sesión a partir de su siguiente intento.</p>
+                    <p class="mb-0">Sus fincas, sus pagos y los registros de auditoría se conservan. Puedes volver a activarlo cuando quieras.</p>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn boton-secundario" data-bs-dismiss="modal">Cancelar</button>
+                    <button id="btnConfirmarDesactivar" type="button" class="btn boton-peligro">Desactivar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* modal reasignar *@
+    <div id="mdlReasignarVisitas" class="modal fade" tabindex="-1" aria-labelledby="lblTituloReasignar" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h2 id="lblTituloReasignar" class="modal-title titulo-tarjeta">Reasignar visitas</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body pt-0">
+                    <form id="frmReasignarVisitas" novalidate>
+                        <p id="lblVisitasReasignar" class="mb-3"></p>
+                        <label for="ddIngenieroDestino" class="etiqueta-campo form-label">Ingeniero destino</label>
+                        <select id="ddIngenieroDestino" class="form-select" aria-describedby="lblErrorIngenieroDestino"></select>
+                        <div id="lblErrorIngenieroDestino" class="invalid-feedback mensaje-error"></div>
+                        <label for="txtMotivoReasignar" class="etiqueta-campo form-label mt-3">Motivo</label>
+                        <textarea id="txtMotivoReasignar" class="form-control" rows="2" maxlength="500" aria-describedby="lblErrorMotivoReasignar"></textarea>
+                        <div id="lblErrorMotivoReasignar" class="invalid-feedback mensaje-error"></div>
+                    </form>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn boton-secundario" data-bs-dismiss="modal">Cancelar</button>
+                    <button id="btnConfirmarReasignar" type="button" class="btn boton-principal">Reasignar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* modal crear y editar *@
+    <div id="mdlUsuario" class="modal fade" tabindex="-1" aria-labelledby="lblTituloUsuario" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form id="frmUsuario" novalidate autocomplete="off">
+                    <div class="modal-header border-0">
+                        <h2 id="lblTituloUsuario" class="modal-title titulo-tarjeta"></h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    </div>
+                    <div class="modal-body pt-0">
+                        <div id="divErrorUsuario" class="alert alert-danger d-none" role="alert"></div>
+                        <div class="mb-3">
+                            <label for="txtNombreUsuario" class="etiqueta-campo form-label">Nombre completo</label>
+                            <input id="txtNombreUsuario" type="text" class="form-control" maxlength="150" aria-describedby="lblErrorNombreUsuario" />
+                            <div id="lblErrorNombreUsuario" class="invalid-feedback mensaje-error"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="txtCorreoUsuario" class="etiqueta-campo form-label">Correo electrónico</label>
+                            <input id="txtCorreoUsuario" type="email" class="form-control" maxlength="254" aria-describedby="lblErrorCorreoUsuario" />
+                            <div id="lblErrorCorreoUsuario" class="invalid-feedback mensaje-error"></div>
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-5">
+                                <label for="ddTipoDocumentoUsuario" class="etiqueta-campo form-label">Tipo de documento</label>
+                                <select id="ddTipoDocumentoUsuario" class="form-select">
+                                    <option value="Cedula">Cédula</option>
+                                    <option value="DIMEX">DIMEX</option>
+                                    <option value="Pasaporte">Pasaporte</option>
+                                </select>
+                            </div>
+                            <div class="col-7">
+                                <label for="txtIdentificacionUsuario" class="etiqueta-campo form-label">Identificación</label>
+                                <input id="txtIdentificacionUsuario" type="text" class="form-control" maxlength="30" aria-describedby="lblErrorIdentificacionUsuario" />
+                                <div id="lblErrorIdentificacionUsuario" class="invalid-feedback mensaje-error"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="ddRolUsuario" class="etiqueta-campo form-label">Rol</label>
+                            <select id="ddRolUsuario" class="form-select" aria-describedby="lblErrorRolUsuario">
+                                <option value="">Elige un rol</option>
+                                <option value="1">Propietario</option>
+                                <option value="2">Ingeniero forestal</option>
+                                <option value="3">Administrador</option>
+                            </select>
+                            <div id="lblErrorRolUsuario" class="invalid-feedback mensaje-error"></div>
+                        </div>
+                        <div id="divClaveUsuario">
+                            <label for="txtClaveUsuario" class="etiqueta-campo form-label">Contraseña inicial</label>
+                            <input id="txtClaveUsuario" type="password" class="form-control" autocomplete="new-password" aria-describedby="lblErrorClaveUsuario" />
+                            <div id="lblErrorClaveUsuario" class="invalid-feedback mensaje-error"></div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0">
+                        <button type="button" class="btn boton-secundario" data-bs-dismiss="modal">Cancelar</button>
+                        <button id="btnGuardarUsuario" type="submit" class="btn boton-principal">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

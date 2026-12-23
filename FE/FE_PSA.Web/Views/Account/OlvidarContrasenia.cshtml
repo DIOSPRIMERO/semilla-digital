@@ -1,0 +1,45 @@
+@{
+    Layout = "_LayoutPublic";
+    ViewData["Title"] = "Recuperar Contraseña";
+    ViewData["Subtitulo"] = "Ingrese su correo electrónico registrado para enviarle un token de verificación.";
+    ViewData["BodyClass"] = "bg-light";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/seguridad.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/resumen-validacion.css" asp-append-version="true" />
+}
+@section Scripts {
+    <partial name="_ConfiguracionApi" />
+    <script src="~/js/comun/configuracion.js" asp-append-version="true"></script>
+    <script src="~/js/comun/resumenvalidacion.js" asp-append-version="true"></script>
+    <script src="~/js/comun/mensajes.js" asp-append-version="true"></script>
+    <script src="~/js/pages/account/olvidarcontrasenia.js" asp-append-version="true"></script>
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-5">
+            <div class="card shadow-sm border-0 rounded-4 p-4 p-md-5 bg-white">
+                <h1 class="titulo-acceso h4 fw-bold text-center mb-2">@ViewData["Title"]</h1>
+                <p class="subtitulo-acceso text-center mb-4">@ViewData["Subtitulo"]</p>
+
+                <div id="divMensajes" class="alert d-none text-start" role="alert" aria-live="polite"></div>
+
+                <form id="frmOlvidarContrasenia" class="text-start" novalidate>
+                    <partial name="_ResumenValidacion" />
+                    <div class="mb-4">
+                        <label for="txtCorreo" class="form-label etiqueta-campo">Correo electrónico:</label>
+                        <input id="txtCorreo" type="email" class="form-control" placeholder="usuario@correo.com" maxlength="254" autocomplete="email" aria-describedby="lblErrorCorreo" />
+                        <div id="lblErrorCorreo" class="mensaje-error"></div>
+                    </div>
+
+                    <button id="btnEnviarToken" type="submit" class="btn btn-auth w-100 py-2 mb-3">Enviar Token</button>
+
+                    <div class="text-center">
+                        <a id="lnkIniciarSesion" class="enlace-auth" asp-controller="Account" asp-action="Login">Regresar al Inicio de Sesión</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

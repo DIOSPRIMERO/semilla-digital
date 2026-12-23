@@ -1,0 +1,70 @@
+@model FE_PSA.Web.Models.Fincas.ColaFincasViewModel
+@using System.Globalization
+@{
+    Layout = "_LayoutAdmin";
+    ViewData["BodyClass"] = "cola-fincas-shell";
+    ViewData["Title"] = "Cola de fincas";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/caparazones.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/cola-fincas.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/ingeniero-tema.css" asp-append-version="true" />
+}
+<div class="cola-container" id="cola-fincas" tabindex="-1">
+    <h1>Cola de fincas</h1>
+    @Html.AntiForgeryToken()
+    <p class="cola-notificacion" id="cola-notificacion" role="status" aria-live="polite" @(ViewBag.Error is null ? "hidden" : null)>@ViewBag.Error</p>
+
+    <section class="cola-panel cola-filtros" aria-label="Filtros de la cola de fincas">
+        <div>
+            <label for="cola-provincia">Provincia</label>
+            <select id="cola-provincia" class="form-select" aria-label="Provincia"><option value="">Todas</option>@foreach (var valor in Model.Fincas.Select(f => f.Provincia).Distinct().Order()) { <option>@valor</option> }</select>
+        </div>
+        <div>
+            <label for="cola-canton">Cantón</label>
+            <select id="cola-canton" class="form-select" aria-label="Cantón"><option value="">Todos</option>@foreach (var valor in Model.Fincas.Select(f => f.Canton).Distinct().Order()) { <option>@valor</option> }</select>
+        </div>
+        <div>
+            <label for="cola-distrito">Distrito</label>
+            <select id="cola-distrito" class="form-select" aria-label="Distrito"><option value="">Todos</option>@foreach (var valor in Model.Fincas.Select(f => f.Distrito).Distinct().Order()) { <option>@valor</option> }</select>
+        </div>
+        <div>
+            <label for="cola-orden">Ordenar por</label>
+            <select id="cola-orden" class="form-select"><option value="registro">Fecha de registro</option><option value="hectareas">Hectáreas (mayor primero)</option></select>
+        </div>
+    </section>
+
+    <section class="cola-panel cola-resultados" aria-label="Fincas pendientes de evaluación">
+        <div class="cola-table-scroll" role="region" aria-label="Tabla de fincas; permite desplazamiento horizontal" tabindex="0">
+            <table class="cola-table">
+                <caption class="visually-hidden">Fincas pendientes de evaluación, ubicación, hectáreas, registro y acciones.</caption>
+                <colgroup><col class="cola-col-id" /><col class="cola-col-provincia" /><col class="cola-col-canton" /><col class="cola-col-distrito" /><col class="cola-col-hectareas" /><col class="cola-col-registro" /><col class="cola-col-estado" /><col class="cola-col-acciones" /></colgroup>
+                <thead><tr><th scope="col">Finca</th><th scope="col">Provincia</th><th scope="col">Cantón</th><th scope="col">Distrito</th><th scope="col">Hectáreas</th><th scope="col">Registro</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr></thead>
+                <tbody>
+                    @foreach (var finca in Model.Fincas)
+                    {
+                        <tr data-finca-id="@finca.Id" data-provincia="@finca.Provincia" data-canton="@finca.Canton" data-distrito="@finca.Distrito" data-hectareas="@finca.Hectareas.ToString(CultureInfo.InvariantCulture)">
+                            <th scope="row">@finca.Nombre</th><td>@finca.Provincia</td><td>@finca.Canton</td><td>@finca.Distrito</td><td>@finca.Hectareas.ToString("0.0###", CultureInfo.InvariantCulture)</td><td>@finca.Registro.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture)</td>
+                            <td><span class="cola-estado"><span aria-hidden="true"></span>Pendiente de evaluación</span></td>
+                            <td><div class="cola-acciones"><a class="btn boton-secundario" asp-controller="Fincas" asp-action="Detalle" asp-route-id="@finca.Id" aria-label="Ver detalle de @finca.Nombre">Ver detalle</a><button class="btn boton-principal" type="button" data-bs-toggle="modal" data-bs-target="#tomar-visita-modal" data-finca-id="@finca.Id" data-finca-nombre="@finca.Nombre" data-finca-canton="@finca.Canton" data-finca-distrito="@finca.Distrito" aria-label="Tomar visita de @finca.Nombre">Tomar visita</button></div></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="cola-paginacion">
+            <p id="cola-total">@(Model.Fincas.Count == 0 ? "Mostrando 0 de 0" : $"Mostrando {Model.Fincas.Count} de {Model.TotalReferencia}")</p>
+        </div>
+    </section>
+
+    <aside class="cola-mensajes" id="cola-vacia" role="status" @(Model.Fincas.Count == 0 ? null : "hidden")>
+        <p>No hay fincas pendientes por el momento.</p>
+    </aside>
+</div>
+
+<partial name="_TomarVisitaModal" />
+
+@section Scripts {
+    <script src="~/js/comun/peticiones.js" asp-append-version="true"></script>
+    <script src="~/js/cola-fincas.js" asp-append-version="true"></script>
+}

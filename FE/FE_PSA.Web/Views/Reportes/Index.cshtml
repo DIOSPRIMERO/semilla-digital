@@ -1,0 +1,61 @@
+@model FE_PSA.Web.Models.Reportes.ReporteFincasViewModel
+@using System.Globalization
+@{
+    Layout = "_LayoutAdmin";
+    ViewData["BodyClass"] = "cola-fincas-shell";
+    ViewData["Title"] = "Reporte de fincas evaluadas";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/caparazones.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/cola-fincas.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/reporte-fincas.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/ingeniero-tema.css" asp-append-version="true" />
+}
+<div class="cola-container reporte-fincas" id="cola-fincas" tabindex="-1">
+    <h1>Reporte de fincas evaluadas</h1>
+    <p class="cola-notificacion" id="cola-notificacion" role="status" aria-live="polite" @(ViewBag.Error is null ? "hidden" : null)>@ViewBag.Error</p>
+    <form class="cola-panel reporte-filtros" id="reporte-filtros" asp-controller="Reportes" asp-action="Index" method="get" aria-label="Filtros del reporte de fincas evaluadas">
+        <fieldset><legend>Período</legend><div class="reporte-periodos">
+            <label><input class="form-check-input" type="radio" name="periodo" value="mensual" checked="@(Model.Periodo == "mensual")" /> Mensual</label>
+            <label><input class="form-check-input" type="radio" name="periodo" value="anual" checked="@(Model.Periodo == "anual")" /> Anual</label>
+        </div></fieldset>
+        <div><label for="reporte-mes">Mes</label><select class="form-select" id="reporte-mes" name="mes" disabled="@(Model.Periodo == "anual")">
+            @foreach (var mes in Model.Meses) { <option value="@mes.Valor" selected="@(Model.Mes == mes.Valor)">@mes.Nombre</option> }
+        </select></div>
+        <div><label for="reporte-anio">Año</label><select class="form-select" id="reporte-anio" name="anio">
+            @foreach (var anio in Model.Anios) { <option value="@anio" selected="@(Model.Anio == anio)">@anio</option> }
+        </select></div>
+        <button class="btn boton-principal" type="submit">Aplicar</button>
+    </form>
+
+    <section class="reporte-indicadores" aria-label="Resumen del período seleccionado">
+        <div class="cola-panel reporte-indicador"><h2>Total evaluadas</h2><p>@Model.TotalEvaluadas</p></div>
+        <div class="cola-panel reporte-indicador"><h2><span aria-hidden="true">✓</span> Aprobadas</h2><p>@Model.Aprobadas</p></div>
+        <div class="cola-panel reporte-indicador"><h2><span aria-hidden="true">×</span> Rechazadas</h2><p>@Model.Rechazadas</p></div>
+    </section>
+
+    <section class="cola-panel reporte-resultados" aria-label="Fincas evaluadas en el período seleccionado">
+        <div class="reporte-table-scroll" tabindex="0" role="region" aria-label="Tabla de fincas evaluadas; desplázate horizontalmente para ver todas las columnas">
+            <table class="reporte-table">
+                <caption class="visually-hidden">Fincas evaluadas: ubicación, hectáreas, fecha de evaluación y resultado.</caption>
+                <colgroup><col class="reporte-col-finca" /><col class="reporte-col-provincia" /><col class="reporte-col-canton" /><col class="reporte-col-distrito" /><col class="reporte-col-hectareas" /><col class="reporte-col-evaluacion" /><col class="reporte-col-resultado" /></colgroup>
+                <thead><tr><th scope="col">Finca</th><th scope="col">Provincia</th><th scope="col">Cantón</th><th scope="col">Distrito</th><th scope="col">Hectáreas</th><th scope="col">Evaluación</th><th scope="col">Resultado</th></tr></thead>
+                <tbody>
+                    @foreach (var finca in Model.Fincas)
+                    {
+                        <tr><th scope="row">@finca.Finca</th><td>@finca.Provincia</td><td>@finca.Canton</td><td>@finca.Distrito</td><td>@finca.Hectareas.ToString("0.0", CultureInfo.InvariantCulture)</td><td>@finca.Evaluacion.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture)</td><td><span class="reporte-resultado @(finca.Aprobada ? "reporte-aprobada" : "reporte-rechazada")"><span aria-hidden="true">@(finca.Aprobada ? "✓" : "×")</span> @(finca.Aprobada ? "Aprobada" : "Rechazada")</span></td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <p class="reporte-conteo">@(Model.TotalEvaluadas == 0 ? "Mostrando 0 de 0" : $"Mostrando 1–{Model.TotalEvaluadas} de {Model.TotalEvaluadas}")</p>
+    </section>
+    @if (Model.Fincas.Count == 0 && ViewBag.Error is null)
+    {
+        <aside class="cola-mensajes reporte-vacio" role="status"><p>No hay evaluaciones en este período.</p></aside>
+    }
+</div>
+@section Scripts {
+    <script src="~/js/cola-fincas.js" asp-append-version="true"></script>
+    <script src="~/js/reporte-fincas.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,4 @@
+@model (decimal Latitud, decimal Longitud, string Nombre)
+@using System.Globalization
+@* mapa de solo lectura con el punto registrado; lo dibuja comun/mapafinca.js *@
+<div class="mapa-consulta" data-mapa-finca data-latitud="@Model.Latitud.ToString(CultureInfo.InvariantCulture)" data-longitud="@Model.Longitud.ToString(CultureInfo.InvariantCulture)" role="img" aria-label="Mapa con la ubicación de @Model.Nombre"></div>

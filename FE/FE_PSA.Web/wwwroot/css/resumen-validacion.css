@@ -1,0 +1,10 @@
+/* resumen de validación (parcial _ResumenValidacion); mismo estilo de error que .mensaje-error: ícono y texto */
+.resumen-validacion { margin-bottom: 16px; padding: 12px 16px; border: 1px solid var(--color-danger, #dc3545); border-left-width: 4px; border-radius: 4px; background: color-mix(in srgb, var(--color-danger, #dc3545) 6%, var(--color-card-bg, #fff)); }
+.resumen-validacion[hidden] { display: none; }
+.resumen-validacion:focus { outline: none; }
+.resumen-validacion__titulo { margin: 0 0 6px; font-weight: 700; color: var(--color-danger, #dc3545); }
+.resumen-validacion__lista { margin: 0; padding: 0; list-style: none; }
+.resumen-validacion__lista li { margin-top: 4px; font-size: 0.875rem; }
+.resumen-validacion__lista li::before { content: "⚠ "; color: var(--color-danger, #dc3545); }
+.resumen-validacion__enlace { color: var(--color-danger, #dc3545); text-decoration: underline; }
+.resumen-validacion__enlace:hover, .resumen-validacion__enlace:focus-visible { text-decoration-thickness: 2px; }

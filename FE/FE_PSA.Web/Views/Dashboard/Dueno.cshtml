@@ -1,0 +1,81 @@
+@model FE_PSA.Web.Models.Panel.PanelDuenoViewModel
+@using FE_PSA.Web.Services
+@{
+    ViewData["Title"] = "Resumen general";
+    Layout = "_LayoutAdmin";
+    var totales = Model.Totales;
+    var rechazadas = Model.Fincas.Where(f => f.Estado == "Rechazada").ToList();
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/caparazones.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+}
+
+<div class="container py-4">
+    <h1 class="titulo-pagina">Resumen general</h1>
+
+    @if (ViewBag.Error is string error)
+    {
+        <div class="dash-alerta dash-alerta--error" role="alert">@error</div>
+    }
+    @foreach (var finca in rechazadas)
+    {
+        <div class="dash-alerta dash-alerta--error" role="status">
+            <span>Tu finca "@TextosFinca.Nombre(finca.Nombre, finca.IdPropiedad)" fue rechazada. Puedes corregirla y reenviarla.</span>
+            <a class="btn btn-sm boton-secundario" asp-controller="Fincas" asp-action="Registrar" asp-route-reenvio="@finca.IdPropiedad">Corregir y reenviar</a>
+        </div>
+    }
+
+    <div class="row g-3 mb-3">
+        <div class="col-12 col-sm-6 col-lg"><div class="tarjeta dash-kpi"><p class="dash-kpi__etiqueta">Fincas registradas</p><p class="dash-kpi__valor">@totales.FincasRegistradas</p></div></div>
+        <div class="col-12 col-sm-6 col-lg"><div class="tarjeta dash-kpi"><p class="dash-kpi__etiqueta">En proceso de evaluación</p><p class="dash-kpi__valor">@totales.PendientesEvaluacion</p></div></div>
+        <div class="col-12 col-sm-6 col-lg"><div class="tarjeta dash-kpi"><p class="dash-kpi__etiqueta">Fincas activas</p><p class="dash-kpi__valor">@totales.FincasActivas</p></div></div>
+        <div class="col-12 col-sm-6 col-lg"><div class="tarjeta dash-kpi"><p class="dash-kpi__etiqueta">Pago simulado del mes</p><p class="dash-kpi__valor">@TextosFinca.Colones(totales.PagoMes)</p></div></div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-12 col-lg-3">
+            <div class="tarjeta p-3 h-100">
+                <h2 class="dash-subtitulo text-center">Accesos rápidos</h2>
+                <div class="dash-accesos">
+                    <a class="btn boton-principal" asp-controller="Fincas" asp-action="Registrar">+ Registrar finca</a>
+                    <a class="btn boton-principal" asp-controller="PagosDueno" asp-action="Index">Ver mis pagos</a>
+                    <a class="btn boton-principal" asp-controller="Simulador" asp-action="Index">Simulador de pago</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-9">
+            <div class="tarjeta p-3 h-100">
+                <h2 class="dash-subtitulo">Estado de mis fincas</h2>
+                @if (Model.Fincas.Count == 0)
+                {
+                    <p class="text-muted mb-0">Todavía no has registrado fincas.</p>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table tabla-datos">
+                            <thead><tr><th scope="col">Finca</th><th scope="col">Ubicación</th><th scope="col">Hectáreas</th><th scope="col">Estado</th></tr></thead>
+                            <tbody>
+                                @foreach (var finca in Model.Fincas.Take(5))
+                                {
+                                    var (texto, clase) = TextosFinca.Estado(finca.Estado);
+                                    <tr>
+                                        <td><a href="@Url.Action("DetalleDueno", "Fincas")?id=@finca.IdPropiedad">@TextosFinca.Nombre(finca.Nombre, finca.IdPropiedad)</a></td>
+                                        <td>@finca.Canton, @finca.Distrito</td>
+                                        <td>@TextosFinca.Hectareas(finca.Hectareas ?? 0)</td>
+                                        <td><span class="dash-estado @clase">@texto</span></td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    if (Model.Fincas.Count > 5)
+                    {
+                        <a asp-controller="Fincas" asp-action="MisFincas">Ver todas mis fincas</a>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>

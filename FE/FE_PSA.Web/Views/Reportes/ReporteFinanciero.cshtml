@@ -1,0 +1,121 @@
+﻿@{
+    ViewData["Title"] = "Reporte financiero";
+    Layout = "_LayoutAdmin";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/caparazones.css" asp-append-version="true" />
+}
+@section Scripts {
+    <script src="~/js/comun/mensajes.js"></script>
+    <script src="~/js/comun/tablas.js"></script>
+    <script src="~/js/comun/peticiones.js" asp-append-version="true"></script>
+    <script src="~/js/pages/reportes/reportefinanciero.js" asp-append-version="true"></script>
+}
+
+<div class="container py-4">
+    <h1 class="titulo-pagina mb-2">Reportes</h1>
+
+    <ul class="nav pestanas border-bottom mb-3">
+        <li class="nav-item">
+            <a class="nav-link active" aria-current="page" asp-controller="Reportes" asp-action="ReporteFinanciero">Financiero</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" asp-controller="Reportes" asp-action="ReporteAuditoria">Auditoría</a>
+        </li>
+    </ul>
+
+    <div id="divMensajes" class="alert d-none" role="alert" aria-live="polite"></div>
+
+    <form id="frmFiltrosFinanciero" class="tarjeta p-3 mb-3" novalidate>
+        <div class="row g-3">
+            <div class="col-6 col-lg">
+                <label for="ddMes" class="etiqueta-campo form-label">Mes</label>
+                <select id="ddMes" class="form-select">
+                    <option value="1">Enero</option>
+                    <option value="2">Febrero</option>
+                    <option value="3">Marzo</option>
+                    <option value="4">Abril</option>
+                    <option value="5">Mayo</option>
+                    <option value="6">Junio</option>
+                    <option value="7">Julio</option>
+                    <option value="8">Agosto</option>
+                    <option value="9">Setiembre</option>
+                    <option value="10">Octubre</option>
+                    <option value="11">Noviembre</option>
+                    <option value="12">Diciembre</option>
+                </select>
+            </div>
+            <div class="col-6 col-lg">
+                <label for="ddAnio" class="etiqueta-campo form-label">Año</label>
+                <select id="ddAnio" class="form-select"></select>
+            </div>
+            <div class="col-12 col-md-4 col-lg">
+                <label for="ddProvincia" class="etiqueta-campo form-label">Provincia</label>
+                <select id="ddProvincia" class="form-select"></select>
+            </div>
+            <div class="col-12 col-md-4 col-lg">
+                <label for="ddCanton" class="etiqueta-campo form-label">Cantón</label>
+                <select id="ddCanton" class="form-select"></select>
+            </div>
+            <div class="col-12 col-md-4 col-lg">
+                <label for="ddDistrito" class="etiqueta-campo form-label">Distrito</label>
+                <select id="ddDistrito" class="form-select"></select>
+            </div>
+        </div>
+    </form>
+
+    <div class="row g-3 mb-3">
+        <div class="col-12 col-md-4">
+            <div class="tarjeta p-3 h-100">
+                <div class="tarjeta-resumen__etiqueta">Monto total pagado (simulado)</div>
+                <div id="lblMontoTotal" class="tarjeta-resumen__cifra">₡0</div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="tarjeta p-3 h-100">
+                <div class="tarjeta-resumen__etiqueta">Fincas con pago</div>
+                <div id="lblFincasConPago" class="tarjeta-resumen__cifra">0</div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="tarjeta p-3 h-100">
+                <div class="tarjeta-resumen__etiqueta">Promedio por finca</div>
+                <div id="lblPromedioFinca" class="tarjeta-resumen__cifra">₡0</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="divResultadosFinancieros">
+        <div class="tarjeta p-3 mb-3">
+            <h2 class="titulo-tarjeta">Montos pagados por provincia, cantón y distrito</h2>
+            <div class="table-responsive">
+                <table id="tblFinanciero" class="table tabla-datos">
+                    <thead>
+                        <tr>
+                            <th scope="col">Provincia</th>
+                            <th scope="col">Cantón</th>
+                            <th scope="col">Distrito</th>
+                            <th scope="col" class="text-end">Fincas</th>
+                            <th scope="col" class="text-end">Monto pagado</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                    <tfoot>
+                        <tr class="fw-bold">
+                            <th scope="row" colspan="3" class="text-end">Total</th>
+                            <td id="lblTotalFincas" class="text-end"></td>
+                            <td id="lblTotalMonto" class="text-end"></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+
+        <div class="tarjeta p-3 mb-3">
+            <h2 class="titulo-tarjeta">Monto pagado por provincia</h2>
+            <div id="divGraficoProvincias" role="group" aria-label="Monto pagado por provincia"></div>
+        </div>
+    </div>
+
+    <div id="divFinancieroVacio" class="estado-vacio p-3 d-none">No hay pagos en este periodo</div>
+</div>

@@ -1,0 +1,81 @@
+@{
+    ViewData["Title"] = "Catálogos";
+    Layout = "_LayoutAdmin";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/caparazones.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/dueno.css" asp-append-version="true" />
+}
+
+<div class="container py-4">
+    <h1 class="titulo-pagina mb-1">Catálogos</h1>
+    <p class="text-secondary">Administra las listas de valores que usa el sistema.</p>
+
+    <div class="alert alert-info" role="note">
+        Los ítems desactivados dejan de ofrecerse en los formularios, pero se conservan en los registros existentes.
+    </div>
+
+    @Html.AntiForgeryToken()
+    <div id="divMensajes" class="alert d-none" role="alert" aria-live="polite"></div>
+
+    <ul class="nav nav-tabs mb-3" id="tabsCatalogo" role="tablist">
+        <li class="nav-item"><button type="button" class="nav-link active" data-cat="Superficie">Tipo de superficie</button></li>
+        <li class="nav-item"><button type="button" class="nav-link" data-cat="Vegetacion">Tipo de vegetación</button></li>
+        <li class="nav-item"><button type="button" class="nav-link" data-cat="UsoSuelo">Uso de suelo</button></li>
+    </ul>
+
+    <div class="tarjeta p-3">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h5 mb-0" id="tituloCatalogo">Tipo de superficie</h2>
+            <button type="button" class="btn boton-principal" id="btnAgregar">+ Agregar ítem</button>
+        </div>
+        <p id="avisoSistema" class="text-secondary small d-none">Estos valores los usa el cálculo del pago: se pueden activar o desactivar, pero no editar ni agregar otros.</p>
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead><tr><th>Código</th><th>Descripción</th><th>Estado</th><th class="text-end">Acciones</th></tr></thead>
+                <tbody id="cuerpoCatalogo"></tbody>
+            </table>
+        </div>
+        <div id="vacioCatalogo" class="estado-vacio d-none">No hay ítems en este catálogo.</div>
+    </div>
+</div>
+
+<div class="modal fade" id="mdlItem" tabindex="-1" aria-labelledby="mdlItemTitulo" aria-hidden="true">
+    <div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header"><h2 class="modal-title h5" id="mdlItemTitulo">Agregar ítem</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+        <div class="modal-body">
+            <label class="form-label" for="itemCodigo">Código</label>
+            <input class="form-control mb-1" id="itemCodigo" maxlength="40" aria-describedby="errCodigo" />
+            <div class="mensaje-error mb-2 d-none" id="errCodigo">El código es obligatorio.</div>
+            <label class="form-label" for="itemDescripcion">Descripción</label>
+            <input class="form-control mb-1" id="itemDescripcion" maxlength="100" aria-describedby="errDescripcion" />
+            <div class="mensaje-error d-none" id="errDescripcion">La descripción es obligatoria.</div>
+            <div class="alert alert-danger mt-3 mb-0 d-none" id="errGuardar" role="alert"></div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn boton-secundario" data-bs-dismiss="modal">Cancelar</button>
+            <button type="button" class="btn boton-principal" id="btnGuardarItem">Guardar</button>
+        </div>
+    </div></div>
+</div>
+
+<div class="modal fade" id="mdlConfirmar" tabindex="-1" aria-labelledby="mdlConfirmarTitulo" aria-hidden="true">
+    <div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header"><h2 class="modal-title h5" id="mdlConfirmarTitulo">Confirmar cambio</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+        <div class="modal-body" id="textoConfirmar"></div>
+        <div class="modal-footer">
+            <button type="button" class="btn boton-secundario" data-bs-dismiss="modal">Cancelar</button>
+            <button type="button" class="btn boton-principal" id="btnConfirmar">Confirmar</button>
+        </div>
+    </div></div>
+</div>
+
+@section Scripts {
+    <script src="~/js/comun/tablas.js" asp-append-version="true"></script>
+    <script src="~/js/comun/mensajes.js" asp-append-version="true"></script>
+    <script src="~/js/comun/peticiones.js" asp-append-version="true"></script>
+    <script src="~/js/pages/configuracion/catalogos.js" asp-append-version="true"></script>
+}

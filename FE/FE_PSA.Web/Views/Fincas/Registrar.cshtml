@@ -1,0 +1,219 @@
+@{
+    ViewData["Title"] = "Registrar finca";
+    Layout = "_LayoutAdmin";
+}
+@section Styles {
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <link rel="stylesheet" href="~/css/caparazones.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/dueno.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/resumen-validacion.css" asp-append-version="true" />
+}
+@section Scripts {
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://widget.cloudinary.com/v2.0/global/all.js" type="text/javascript"></script>
+    <partial name="_ConfiguracionApi" />
+    <script src="~/js/comun/configuracion.js" asp-append-version="true"></script>
+    <script src="~/js/comun/subirimagenservice.js" asp-append-version="true"></script>
+    <script src="~/js/comun/cargafotos.js" asp-append-version="true"></script>
+    <script src="~/js/comun/tablas.js"></script>
+    <script src="~/js/comun/peticiones.js" asp-append-version="true"></script>
+    <script src="~/js/comun/catalogos.js" asp-append-version="true"></script>
+    <script src="~/js/pages/fincas/ubicacionfinca.js" asp-append-version="true"></script>
+    <script src="~/js/comun/resumenvalidacion.js" asp-append-version="true"></script>
+    <script src="~/js/pages/fincas/registrarfinca.js" asp-append-version="true"></script>
+}
+
+<div class="container py-4">
+    <h1 id="lblTituloRegistro" class="titulo-pagina">Registrar finca</h1>
+
+    @* modo reenvío: finca rechazada que se corrige *@
+    <div id="divAvisoReenvio" class="dash-alerta dash-alerta--error d-none" role="alert"></div>
+
+    <ol id="olPasos" class="asistente-pasos" aria-label="Pasos del registro">
+        <li class="asistente-pasos__item" data-paso="1"><span class="asistente-pasos__numero">1</span><span class="asistente-pasos__texto">Datos generales</span></li>
+        <li class="asistente-pasos__item" data-paso="2"><span class="asistente-pasos__numero">2</span><span class="asistente-pasos__texto">Características ambientales</span></li>
+        <li class="asistente-pasos__item" data-paso="3"><span class="asistente-pasos__numero">3</span><span class="asistente-pasos__texto">Fotografías y comentario</span></li>
+    </ol>
+
+    <form id="frmRegistro" class="tarjeta p-3" novalidate data-url-misfincas="@Url.Action("MisFincas", "Fincas")">
+        @Html.AntiForgeryToken()
+        <partial name="_ResumenValidacion" />
+
+        @* paso 1 *@
+        <section data-paso="1">
+            <h2 class="dash-subtitulo">Paso 1 de 3 · Datos generales</h2>
+
+            <div class="mb-3">
+                <label for="txtNombre" class="etiqueta-campo form-label">Nombre de la finca</label>
+                <input id="txtNombre" type="text" class="form-control" maxlength="100" />
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-12 col-md-4">
+                    <label for="ddProvincia" class="etiqueta-campo form-label">Provincia</label>
+                    <select id="ddProvincia" class="form-select"></select>
+                </div>
+                <div class="col-12 col-md-4">
+                    <label for="ddCanton" class="etiqueta-campo form-label">Cantón</label>
+                    <select id="ddCanton" class="form-select"></select>
+                </div>
+                <div class="col-12 col-md-4">
+                    <label for="ddDistrito" class="etiqueta-campo form-label">Distrito</label>
+                    <select id="ddDistrito" class="form-select"></select>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="txtDireccion" class="etiqueta-campo form-label">Dirección exacta</label>
+                <textarea id="txtDireccion" class="form-control" rows="2" maxlength="300" required aria-describedby="ayudaDireccion"></textarea>
+                <div id="ayudaDireccion" class="form-text">Señas para llegar a la finca (hasta 300 caracteres).</div>
+            </div>
+
+            <div id="divErrorUbicacion" class="alert alert-warning d-flex align-items-center justify-content-between gap-2 d-none" role="alert">
+                <span>No se pudo cargar la lista de ubicaciones. Revise su conexión e intente de nuevo.</span>
+                <button id="btnReintentarUbicacion" type="button" class="btn btn-sm btn-outline-dark">Reintentar</button>
+            </div>
+
+            <div id="lblAvisoUbicacion" class="alert alert-warning py-2 small d-none" role="status"></div>
+
+            <p class="etiqueta-campo form-label mb-1">Ubicación en el mapa</p>
+            <div id="mapaFinca" class="mapa-finca mb-2" aria-label="Mapa de ubicación. Haga clic para colocar el marcador de la finca o escriba las coordenadas.">
+            </div>
+            <p class="text-muted small mb-1">Haga clic en el mapa o arrastre el marcador, y la provincia, el cantón y el distrito se completarán solos. También puede elegir el distrito o escribir las coordenadas.</p>
+            <p id="lblAvisoMarcador" class="text-muted small fw-semibold d-none" role="status">El marcador quedó en el centro del distrito. Muévalo a la ubicación exacta de la finca.</p>
+            <div class="row g-3">
+                <div class="col-6">
+                    <label for="txtLatitud" class="etiqueta-campo form-label">Latitud</label>
+                    <input id="txtLatitud" type="number" step="any" class="form-control" />
+                </div>
+                <div class="col-6">
+                    <label for="txtLongitud" class="etiqueta-campo form-label">Longitud</label>
+                    <input id="txtLongitud" type="number" step="any" class="form-control" />
+                </div>
+            </div>
+        </section>
+
+        @* paso 2 *@
+        <section data-paso="2" class="d-none">
+            <h2 class="dash-subtitulo">Paso 2 de 3 · Características ambientales</h2>
+
+            <div class="row g-3 mb-3">
+                <div class="col-12 col-md-6">
+                    <label for="txtHectareas" class="etiqueta-campo form-label">Hectáreas</label>
+                    <input id="txtHectareas" type="number" step="0.0001" min="0.0001" max="99999999.9999" inputmode="decimal" class="form-control" aria-describedby="lblAyudaHectareas" />
+                    <div id="lblAyudaHectareas" class="form-text">Mayor que 0, hasta 4 decimales.</div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <label for="ddSuperficie" class="etiqueta-campo form-label">Tipo de superficie</label>
+                    <select id="ddSuperficie" class="form-select"></select>
+                </div>
+                <div class="col-12 col-md-6">
+                    <label for="ddVegetacion" class="etiqueta-campo form-label">Tipo de vegetación</label>
+                    <select id="ddVegetacion" class="form-select"></select>
+                    <div id="divVegetacionOtra" class="mt-2 d-none">
+                        <label for="txtVegetacionOtra" class="etiqueta-campo form-label">Describa el tipo de vegetación</label>
+                        <input id="txtVegetacionOtra" type="text" class="form-control" maxlength="200" />
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <label for="ddUsoSuelo" class="etiqueta-campo form-label">Uso de suelo</label>
+                    <select id="ddUsoSuelo" class="form-select"></select>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-12 col-md-6">
+                    <fieldset>
+                        <legend class="etiqueta-campo form-label">¿Hay ríos o quebradas?</legend>
+                        <div class="form-check form-check-inline">
+                            <input id="rdRioSi" class="form-check-input" type="radio" name="rios" value="si" />
+                            <label class="form-check-label" for="rdRioSi">Sí</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input id="rdRioNo" class="form-check-input" type="radio" name="rios" value="no" checked />
+                            <label class="form-check-label" for="rdRioNo">No</label>
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="col-12 col-md-6">
+                    <fieldset>
+                        <legend class="etiqueta-campo form-label">¿Hay nacientes?</legend>
+                        <div class="form-check form-check-inline">
+                            <input id="rdNacienteSi" class="form-check-input" type="radio" name="nacientes" value="si" />
+                            <label class="form-check-label" for="rdNacienteSi">Sí</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input id="rdNacienteNo" class="form-check-input" type="radio" name="nacientes" value="no" checked />
+                            <label class="form-check-label" for="rdNacienteNo">No</label>
+                        </div>
+                    </fieldset>
+                    <div id="divCantidadNacientes" class="mt-2 d-none">
+                        <label for="txtNacientes" class="etiqueta-campo form-label">Cantidad de nacientes</label>
+                        <input id="txtNacientes" type="number" step="1" min="1" max="999" inputmode="numeric" class="form-control" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        @* paso 3 *@
+        <section data-paso="3" class="d-none">
+            <h2 class="dash-subtitulo">Paso 3 de 3 · Fotografías y comentario</h2>
+
+            <partial name="_CargaFotos" />
+
+            <div class="mb-2">
+                <label for="txtComentario" class="etiqueta-campo form-label">Comentario (opcional)</label>
+                <textarea id="txtComentario" class="form-control" rows="3" maxlength="500"></textarea>
+            </div>
+        </section>
+
+        <div class="d-flex justify-content-between mt-4">
+            <a class="btn boton-secundario" asp-controller="Fincas" asp-action="MisFincas">Cancelar</a>
+            <div class="d-flex gap-2">
+                <button id="btnAtras" type="button" class="btn boton-secundario d-none">‹ Atrás</button>
+                <button id="btnSiguiente" type="button" class="btn boton-principal">Siguiente ›</button>
+                <button id="btnEnviar" type="submit" class="btn boton-principal d-none">Enviar solicitud</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+@* confirmación antes de enviar *@
+<div class="modal fade" id="mdlConfirmar" tabindex="-1" aria-labelledby="tituloConfirmar" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="tituloConfirmar">¿Enviar la solicitud?</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                Vas a enviar la solicitud de <strong id="lblNombreConfirmar"></strong>. Una vez enviada, la declaración original no podrá modificarse.
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn boton-secundario" data-bs-dismiss="modal">Volver a revisar</button>
+                <button id="btnConfirmarEnvio" type="button" class="btn boton-principal">Sí, enviar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* éxito *@
+<div class="modal fade" id="mdlExito" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="tituloExito" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="tituloExito">Solicitud enviada</h2>
+            </div>
+            <div class="modal-body">
+                Tu finca quedó en estado <span class="etiqueta-estado estado-pendiente-evaluacion">Pendiente de evaluación</span>.
+                Te avisaremos cuando un ingeniero la evalúe.
+            </div>
+            <div class="modal-footer">
+                <a id="lnkIrMisFincas" class="btn boton-principal" asp-controller="Fincas" asp-action="MisFincas">Ir a Mis fincas</a>
+            </div>
+        </div>
+    </div>
+</div>

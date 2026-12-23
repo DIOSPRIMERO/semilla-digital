@@ -1,0 +1,79 @@
+@model FE_PSA.Web.Models.Panel.PanelAdministradorViewModel
+@using FE_PSA.Web.Services
+@{
+    ViewData["Title"] = "Resumen general";
+    Layout = "_LayoutAdmin";
+    var totales = Model.Totales;
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/caparazones.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+}
+
+<div class="container py-4">
+    <h1 class="titulo-pagina">Resumen general</h1>
+
+    @if (ViewBag.Error is string error)
+    {
+        <div class="dash-alerta dash-alerta--error" role="alert">@error</div>
+    }
+    @if (totales.IngenierosPorAprobar > 0)
+    {
+        <div class="dash-alerta dash-alerta--info" role="status">
+            <span>@(totales.IngenierosPorAprobar == 1 ? "Hay 1 cuenta de ingeniero pendiente de aprobación." : $"Hay {totales.IngenierosPorAprobar} cuentas de ingeniero pendientes de aprobación.")</span>
+            <a class="btn btn-sm boton-secundario" asp-controller="Usuarios" asp-action="GestionUsuarios">Ver usuarios</a>
+        </div>
+    }
+    @if (totales.PlanesPorActivar > 0)
+    {
+        <div class="dash-alerta dash-alerta--info" role="status">
+            <span>@(totales.PlanesPorActivar == 1 ? "Hay 1 finca aprobada que espera su plan de pago." : $"Hay {totales.PlanesPorActivar} fincas aprobadas que esperan su plan de pago.")</span>
+            <a class="btn btn-sm boton-secundario" asp-controller="PagosAdmin" asp-action="Index">Ver pagos</a>
+        </div>
+    }
+
+    <div class="row g-3 mb-3">
+        <div class="col-12 col-sm-6 col-lg"><div class="tarjeta dash-kpi"><p class="dash-kpi__etiqueta">Ingenieros por aprobar</p><p class="dash-kpi__valor">@totales.IngenierosPorAprobar</p></div></div>
+        <div class="col-12 col-sm-6 col-lg"><div class="tarjeta dash-kpi"><p class="dash-kpi__etiqueta">Fincas por evaluar</p><p class="dash-kpi__valor">@totales.FincasPorEvaluar</p></div></div>
+        <div class="col-12 col-sm-6 col-lg"><div class="tarjeta dash-kpi"><p class="dash-kpi__etiqueta">Visitas en curso</p><p class="dash-kpi__valor">@totales.VisitasEnCurso</p></div></div>
+        <div class="col-12 col-sm-6 col-lg"><div class="tarjeta dash-kpi"><p class="dash-kpi__etiqueta">Fincas activas</p><p class="dash-kpi__valor">@totales.FincasActivas</p></div></div>
+        <div class="col-12 col-sm-6 col-lg"><div class="tarjeta dash-kpi"><p class="dash-kpi__etiqueta">Monto simulado del mes</p><p class="dash-kpi__valor">@TextosFinca.Colones(totales.MontoMes)</p></div></div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-12 col-lg-3">
+            <div class="tarjeta p-3 h-100">
+                <h2 class="dash-subtitulo text-center">Accesos rápidos</h2>
+                <div class="dash-accesos">
+                    <a class="btn boton-principal" asp-controller="Usuarios" asp-action="GestionUsuarios">Aprobar ingenieros</a>
+                    <a class="btn boton-principal" asp-controller="Visitas" asp-action="AsignacionVisitas">Asignar visitas</a>
+                    <a class="btn boton-principal" asp-controller="Reportes" asp-action="ReporteFinanciero">Ver reportes</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-9">
+            <div class="tarjeta p-3 h-100">
+                <h2 class="dash-subtitulo">Actividad reciente del sistema</h2>
+                @if (Model.Actividad.Count == 0)
+                {
+                    <p class="text-muted mb-0">No hay actividad en los últimos 30 días.</p>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table tabla-datos">
+                            <thead><tr><th scope="col">Fecha y hora</th><th scope="col">Usuario</th><th scope="col">Acción</th><th scope="col">Dato afectado</th></tr></thead>
+                            <tbody>
+                                @foreach (var fila in Model.Actividad)
+                                {
+                                    <tr><td>@fila.Fecha</td><td>@fila.Usuario</td><td>@fila.Accion</td><td>@fila.Entidad</td></tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    <a asp-controller="Reportes" asp-action="ReporteAuditoria">Ver toda la bitácora</a>
+                }
+            </div>
+        </div>
+    </div>
+</div>

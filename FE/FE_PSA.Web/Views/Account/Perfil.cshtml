@@ -1,0 +1,90 @@
+@{
+    ViewData["Title"] = "Perfil de Usuario";
+    Layout = "_LayoutAdmin";
+
+    string nombreUsuario = ViewBag.NombreUsuario ?? string.Empty;
+    string correoUsuario = ViewBag.CorreoUsuario ?? string.Empty;
+    string rolUsuario = ViewBag.RolUsuario ?? string.Empty;
+    bool cuentaActiva = ViewBag.EstaActivo ?? true;
+}
+<div class="container py-4 py-md-5">
+    <!-- Título Principal a la izquierda -->
+    <h1 class="h2 fw-bold text-start mb-4 ms-lg-2" style="color: var(--color-text-dark);">Mi Perfil</h1>
+
+    <!-- Fila centrada que le da amplitud a la tarjeta -->
+    <div class="row justify-content-center">
+        <div class="col-12 col-xl-10">
+
+            <!-- Tarjeta con ancho máximo controlado y fluido -->
+            <div class="card-custom shadow-sm p-4 p-md-5 bg-white border rounded-3 mx-auto" style="max-width: 850px; width: 100%;">
+
+                <!-- Nombre -->
+                <div class="row align-items-center mb-4">
+                    <div class="col-12 col-sm-4 text-sm-end text-muted">
+                        <span class="fs-5">Nombre:</span>
+                    </div>
+                    <div class="col-12 col-sm-8 text-sm-start mt-1 mt-sm-0">
+                        <span class="fs-5 fw-bold" style="color: var(--color-text-dark);">@nombreUsuario</span>
+                    </div>
+                </div>
+
+                <!-- Correo electrónico -->
+                <div class="row align-items-center mb-4">
+                    <div class="col-12 col-sm-4 text-sm-end text-muted">
+                        <span class="fs-5">Correo electrónico:</span>
+                    </div>
+                    <div class="col-12 col-sm-8 text-sm-start mt-1 mt-sm-0">
+                        <a href="mailto:@correoUsuario" class="fs-5 fw-bold text-decoration-underline" style="color: var(--color-text-dark);">
+                            @correoUsuario
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Rol -->
+                <div class="row align-items-center mb-4">
+                    <div class="col-12 col-sm-4 text-sm-end text-muted">
+                        <span class="fs-5">Rol:</span>
+                    </div>
+                    <div class="col-12 col-sm-8 text-sm-start mt-1 mt-sm-0">
+                        <span class="fs-5 fw-bold" style="color: var(--color-text-dark);">@rolUsuario</span>
+                    </div>
+                </div>
+
+                <!-- Estado de la cuenta -->
+                <div class="row align-items-center mb-5">
+                    <div class="col-12 col-sm-4 text-sm-end text-muted">
+                        <span class="fs-5">Estado de la cuenta:</span>
+                    </div>
+                    <div class="col-12 col-sm-8 text-sm-start mt-1 mt-sm-0">
+                        @if (cuentaActiva)
+                        {
+                        <span class="badge rounded-pill bg-light text-success border border-success px-3 py-2 fs-6 fw-semibold">
+                            ✓ Activa
+                        </span>
+                        }
+                            else
+                            {
+                            <span class="badge rounded-pill bg-light text-danger border border-danger px-3 py-2 fs-6 fw-semibold">
+                            Inactiva
+                        </span>
+                        }
+                    </div>
+                </div>
+
+                <!-- Botones de Acción -->
+                <div class="d-flex justify-content-center flex-wrap gap-3 pt-2">
+                    <form asp-controller="Account" asp-action="Logout" method="post">
+                        <button type="submit" class="btn btn-outline-danger fw-normal px-4 py-2" style="border-radius: 6px;">
+                            Cerrar sesión
+                        </button>
+                    </form>
+
+                    <a href="@Url.Action("OlvidarContrasenia", "Account")" class="btn btn-outline-dark fw-normal px-4 py-2" style="border-radius: 6px;">
+                        cambiar contraseña
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

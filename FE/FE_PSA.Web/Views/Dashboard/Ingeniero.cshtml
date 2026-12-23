@@ -1,0 +1,90 @@
+@model FE_PSA.Web.Models.Panel.PanelIngenieroViewModel
+@using FE_PSA.Web.Services
+@{
+    ViewData["Title"] = "Resumen general";
+    Layout = "_LayoutAdmin";
+    var totales = Model.Totales;
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/caparazones.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+}
+
+<div class="container py-4">
+    <h1 class="titulo-pagina">Resumen general</h1>
+
+    @if (ViewBag.Error is string error)
+    {
+        <div class="dash-alerta dash-alerta--error" role="alert">@error</div>
+    }
+    @if (totales.PorAceptar > 0)
+    {
+        <div class="dash-alerta dash-alerta--info" role="status">
+            <span>@(totales.PorAceptar == 1 ? "Tienes 1 visita asignada pendiente de aceptar." : $"Tienes {totales.PorAceptar} visitas asignadas pendientes de aceptar.")</span>
+            <a class="btn btn-sm boton-secundario" asp-controller="Visitas" asp-action="Index">Ver asignación</a>
+        </div>
+    }
+
+    <div class="row g-3 mb-3">
+        <div class="col-12 col-sm-6 col-lg"><div class="tarjeta dash-kpi"><p class="dash-kpi__etiqueta">Fincas en cola</p><p class="dash-kpi__valor">@totales.FincasEnCola</p></div></div>
+        <div class="col-12 col-sm-6 col-lg"><div class="tarjeta dash-kpi"><p class="dash-kpi__etiqueta">Visitas asignadas</p><p class="dash-kpi__valor">@totales.VisitasAsignadas</p></div></div>
+        <div class="col-12 col-sm-6 col-lg"><div class="tarjeta dash-kpi"><p class="dash-kpi__etiqueta">Evaluaciones en curso</p><p class="dash-kpi__valor">@totales.EvaluacionesEnCurso</p></div></div>
+        <div class="col-12 col-sm-6 col-lg"><div class="tarjeta dash-kpi"><p class="dash-kpi__etiqueta">Evaluadas este mes</p><p class="dash-kpi__valor">@totales.EvaluadasMes</p></div></div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-12 col-lg-3">
+            <div class="tarjeta p-3 h-100">
+                <h2 class="dash-subtitulo text-center">Accesos rápidos</h2>
+                <div class="dash-accesos">
+                    <a class="btn boton-principal" asp-controller="Fincas" asp-action="Index">Ver cola de fincas</a>
+                    <a class="btn boton-principal" asp-controller="Visitas" asp-action="Index">Ver mis visitas</a>
+                    <a class="btn boton-principal" asp-controller="Reportes" asp-action="Index">Ver reportes</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-9">
+            <div class="tarjeta p-3 h-100">
+                <h2 class="dash-subtitulo">Próximas visitas</h2>
+                @if (Model.Visitas.Count == 0)
+                {
+                    <p class="text-muted mb-0">No tienes visitas activas. Revisa la <a asp-controller="Fincas" asp-action="Index">cola de fincas</a>.</p>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table tabla-datos">
+                            <thead><tr><th scope="col">Finca</th><th scope="col">Ubicación</th><th scope="col">Estado</th><th scope="col">Acción</th></tr></thead>
+                            <tbody>
+                                @foreach (var visita in Model.Visitas)
+                                {
+                                    var (texto, clase) = visita.Estado switch
+                                    {
+                                        "PendienteAceptacion" => ("Asignada (por aceptar)", "dash-estado--asignada"),
+                                        "EnVisita" => ("En evaluación", "dash-estado--evaluacion"),
+                                        _ => ("Asignada", "dash-estado--asignada")
+                                    };
+                                    <tr>
+                                        <td>@TextosFinca.Nombre(visita.Nombre, visita.IdPropiedad)</td>
+                                        <td>@visita.Canton, @visita.Distrito</td>
+                                        <td><span class="dash-estado @clase">@texto</span></td>
+                                        <td>
+                                            @if (visita.Estado == "PendienteAceptacion")
+                                            {
+                                                <a class="btn btn-sm boton-secundario" asp-controller="Visitas" asp-action="Index">Responder</a>
+                                            }
+                                            else
+                                            {
+                                                <a class="btn btn-sm boton-principal" asp-controller="Visitas" asp-action="Evaluacion" asp-route-id="@visita.IdPropiedad">Evaluar</a>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

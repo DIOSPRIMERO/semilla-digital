@@ -1,0 +1,64 @@
+@using System.Security.Claims
+@{
+    var rol = User.FindFirstValue(ClaimTypes.Role) ?? RolSistema.Dueno;
+    var controlador = ViewContext.RouteData.Values["controller"]?.ToString();
+    var accion = ViewContext.RouteData.Values["action"]?.ToString();
+
+    // marca el link de la pantalla actual
+    string Activo(string c, string a) => controlador == c && accion == a ? "active" : "";
+}
+
+<header>
+    <nav class="navbar navbar-expand-lg border-bottom py-3 position-relative" style="background-color: var(--color-header-footer-bg);" aria-label="Navegación privada">
+        <div class="container" style="min-height: 100px;">
+            <a class="navbar-brand position-absolute start-0 ms-4 ms-lg-5 d-flex align-items-center" href="@Url.Action("Index", "Dashboard")">
+                <img src="~/Images/PSAImages/Logos/Logo3.png" alt="Sistema de Pagos por Servicios Ambientales" style="height: 100px; width: auto;" />
+            </a>
+
+            <!-- Botón menú móvil -->
+            <button class="navbar-toggler border-0 ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarAdminContent" aria-controls="navbarAdminContent" aria-expanded="false" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarAdminContent">
+                <ul class="navbar-nav ms-auto gap-lg-3">
+                    <li class="nav-item"><a class="nav-link" asp-controller="Dashboard" asp-action="Index">Dashboard</a></li>
+
+                    @if (rol == "Dueno")
+                    {
+                        <li class="nav-item"><a class="nav-link @(controlador == "Fincas" && (accion == "MisFincas" || accion == "Registrar") ? "active" : "")" asp-controller="Fincas" asp-action="MisFincas">Fincas</a></li>
+                        <li class="nav-item"><a class="nav-link @(controlador == "PagosDueno" ? "active" : "")" asp-controller="PagosDueno" asp-action="Index">Pagos</a></li>
+                    }
+                    else if (rol == "Ingeniero")
+                    {
+                        <li class="nav-item"><a class="nav-link @Activo("Fincas", "Index")" asp-controller="Fincas" asp-action="Index">Cola de fincas</a></li>
+                        <li class="nav-item"><a class="nav-link @Activo("Visitas", "Index")" asp-controller="Visitas" asp-action="Index">Mis visitas</a></li>
+                        <li class="nav-item"><a class="nav-link @Activo("Reportes", "Index")" asp-controller="Reportes" asp-action="Index">Reportes</a></li>
+                    }
+                    else if (rol == "Admin")
+                    {
+                        <li class="nav-item"><a class="nav-link @(controlador == "FincasAdmin" ? "active" : "")" asp-controller="FincasAdmin" asp-action="Index">Fincas</a></li>
+                        <li class="nav-item"><a class="nav-link @Activo("Visitas", "AsignacionVisitas")" asp-controller="Visitas" asp-action="AsignacionVisitas">Visitas</a></li>
+                        <li class="nav-item"><a class="nav-link @(controlador == "PagosAdmin" ? "active" : "")" asp-controller="PagosAdmin" asp-action="Index">Pagos</a></li>
+                        <li class="nav-item"><a class="nav-link @(controlador == "Reportes" ? "active" : "")" asp-controller="Reportes" asp-action="ReporteFinanciero">Reportes</a></li>
+                        <li class="nav-item"><a class="nav-link @(controlador == "Usuarios" ? "active" : "")" asp-controller="Usuarios" asp-action="GestionUsuarios">Usuarios</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Configuración</a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" asp-controller="Configuracion" asp-action="Catalogos">Catálogos</a></li>
+                                <li><a class="dropdown-item" asp-controller="Configuracion" asp-action="Parametros">Parámetros</a></li>
+                            </ul>
+                        </li>
+                    }
+
+                    <li class="nav-item"><a class="nav-link @Activo("Account", "Perfil")" asp-controller="Account" asp-action="Perfil">Mi perfil</a></li>
+                    <li class="nav-item">
+                        <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                            <button type="submit" class="nav-link border-0 bg-transparent">Cerrar sesión</button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>

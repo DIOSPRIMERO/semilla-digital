@@ -1,0 +1,65 @@
+@{
+    Layout = "_LayoutPublic";
+    ViewData["Title"] = "Iniciar Sesión";
+    ViewData["BodyClass"] = "bg-light";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/seguridad.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/resumen-validacion.css" asp-append-version="true" />
+}
+@section Scripts {
+    <script src="~/js/comun/resumenvalidacion.js" asp-append-version="true"></script>
+    <script src="~/js/comun/mensajes.js" asp-append-version="true"></script>
+    <script src="~/js/pages/account/login.js" asp-append-version="true"></script>
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-5">
+            <div class="card shadow-sm border-0 rounded-4 p-4 p-md-5 bg-white">
+                <h1 class="h4 fw-bold text-center mb-4" style="color: var(--color-text-dark);">@ViewData["Title"]</h1>
+
+                <form id="frmLogin" asp-action="Login" asp-controller="Account" method="post" class="text-start" novalidate>
+                    <partial name="_ResumenValidacion" />
+                    <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger py-2" role="alert">@ViewBag.Error</div>
+                    }
+                    <div class="mb-3">
+                        <label for="txtCorreo" class="form-label fw-semibold" style="font-size: var(--font-size-small);">Correo electrónico:</label>
+                        <input type="email" id="txtCorreo" name="email" class="form-control" placeholder="usuario@correo.com" value="@ViewBag.Email" required />
+                        <div id="lblErrorCorreo" class="mensaje-error"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="txtClave" class="form-label fw-semibold" style="font-size: var(--font-size-small);">Contraseña:</label>
+                        <input type="password" id="txtClave" name="password" class="form-control" placeholder="••••••••••••" required />
+                        <div id="lblErrorClave" class="mensaje-error"></div>
+                    </div>
+
+                    <div class="form-check mb-4">
+                        <input type="checkbox" id="rememberMe" name="rememberMe" class="form-check-input" value="true" />
+                        <label for="rememberMe" class="form-check-label text-muted" style="font-size: var(--font-size-body);">Recordarme</label>
+                    </div>
+
+                    <button type="submit" class="btn w-100 text-white fw-bold py-2 mb-3" style="background-color: var(--color-text-dark); border-radius: 6px;">
+                        Ingresar
+                    </button>
+
+                    <div class="text-center">
+                        <a href="@Url.Action("OlvidarContrasenia", "Account")" class="d-block mb-2 text-decoration-none" style="color: var(--color-blue-action); font-size: var(--font-size-body);">
+                            ¿Olvidó su contraseña?
+                        </a>
+                        <span class="text-muted" style="font-size: var(--font-size-body);">¿No tiene cuenta? </span>
+                        <a href="@Url.Action("Registro", "Account")" class="text-decoration-none fw-bold" style="color: var(--color-blue-action); font-size: var(--font-size-body);">
+                            Regístrese aquí
+                        </a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>

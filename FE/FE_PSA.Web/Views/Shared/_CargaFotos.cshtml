@@ -1,0 +1,13 @@
+@* componente compartido de carga de fotos (registro, correccion y evaluacion) *@
+@* opcional: ViewData["IdCargaFotos"] y ViewData["EtiquetaCargaFotos"] *@
+@{
+    var idCarga = ViewData["IdCargaFotos"] as string ?? "cargaFotos";
+    var etiqueta = ViewData["EtiquetaCargaFotos"] as string ?? "Fotografías (JPG o PNG, hasta 10, máx. 5 MB cada una)";
+}
+<div id="@idCarga" class="carga-fotos">
+    <p class="etiqueta-campo form-label mb-1">@etiqueta</p>
+    <button type="button" class="btn boton-secundario carga-fotos__abrir">Agregar fotografías</button>
+    <p class="text-muted small mt-2">Adjuntadas: <span class="carga-fotos__cantidad">0</span> de 10.</p>
+    <div class="carga-fotos__error alert alert-warning py-2 small d-none" role="alert" aria-live="polite"></div>
+    <div class="carga-fotos__lista mb-3"></div>
+</div>

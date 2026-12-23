@@ -1,0 +1,145 @@
+@model FE_PSA.Web.Models.Fincas.FincaDetalleApi
+@using FE_PSA.Web.Services
+@{
+    Layout = "_LayoutAdmin";
+    var nombre = Model is null ? "Detalle de finca" : TextosFinca.Nombre(Model.Nombre, Model.Id);
+    ViewData["Title"] = nombre;
+}
+@functions {
+    // una fila de la comparación; Tecnico es null si todavía no hay decisión
+    record Dato(string Etiqueta, string Declarado, string? Tecnico);
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/caparazones.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/dueno.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/galeria-fotos.css" asp-append-version="true" />
+}
+
+<div class="container py-4">
+@if (Model is null)
+{
+    <div class="dash-alerta dash-alerta--error" role="alert">@ViewBag.Error</div>
+}
+else
+{
+    var (estado, claseEstado) = TextosFinca.Estado(Model.Estado);
+    var decision = Model.Decision;
+    var datos = new Dato[]
+    {
+        new("Hectáreas", TextosFinca.Hectareas(Model.Hectareas), decision is null ? null : TextosFinca.Hectareas(decision.HectareasValidadas ?? Model.Hectareas)),
+        new("Tipo de superficie", TextosFinca.Pendiente(Model.PendienteDeclarada), decision is null ? null : TextosFinca.Pendiente(decision.PendienteValidada)),
+        new("Ríos o quebradas", TextosFinca.SiNo(Model.TieneRiosQuebradas), decision is null ? null : TextosFinca.SiNo(decision.TieneRiosQuebradasValidado)),
+        new("Nacientes", TextosFinca.Nacientes(Model.CantidadNacientes), decision is null ? null : TextosFinca.Nacientes(decision.CantidadNacientesValidada)),
+        new("Tipo de vegetación", TextosFinca.Vegetacion(Model.TipoVegetacion, Model.VegetacionOtra), decision is null ? null : TextosFinca.Vegetacion(decision.TipoVegetacionValidada, decision.VegetacionOtraValidada)),
+        new("Uso de suelo", Model.UsoSuelo, decision?.UsoSueloValidado)
+    };
+
+    @Html.AntiForgeryToken()
+    <div class="d-flex align-items-center gap-3 flex-wrap mb-3">
+        <h1 class="titulo-pagina mb-0">@nombre</h1>
+        <span class="dash-estado @claseEstado">@estado</span>
+    </div>
+    <div id="divMensajes" class="alert d-none" role="alert" aria-live="polite"></div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-12 col-lg-6">
+            <div class="tarjeta p-3 h-100">
+                <h2 class="dash-subtitulo">Datos de la finca</h2>
+                <partial name="_FincaMapa" model="(Model.Latitud, Model.Longitud, nombre)" />
+                <div class="dato-fila"><span class="dato-fila__etiqueta">Código</span><span class="dato-fila__valor">@Model.Id</span></div>
+                <div class="dato-fila"><span class="dato-fila__etiqueta">Propietario</span><span class="dato-fila__valor">@Model.Propietario</span></div>
+                <div class="dato-fila"><span class="dato-fila__etiqueta">Ubicación</span><span class="dato-fila__valor">@Model.Provincia, @Model.Canton, @Model.Distrito</span></div>
+                <div class="dato-fila"><span class="dato-fila__etiqueta">Dirección</span><span class="dato-fila__valor">@Model.Direccion</span></div>
+                <div class="dato-fila"><span class="dato-fila__etiqueta">Registrada</span><span class="dato-fila__valor">@FechaCostaRica.Fecha(Model.FechaRegistro)</span></div>
+                @if (Model.NumeroEnvio > 1)
+                {
+                    <div class="dato-fila"><span class="dato-fila__etiqueta">Último envío</span><span class="dato-fila__valor">N.º @Model.NumeroEnvio, @FechaCostaRica.Fecha(Model.FechaEnvio)</span></div>
+                }
+                <div class="dato-fila"><span class="dato-fila__etiqueta">Ingeniero</span><span class="dato-fila__valor">@(Model.Ingeniero ?? "Sin asignar")</span></div>
+                <div class="dato-fila"><span class="dato-fila__etiqueta">Comentario</span><span class="dato-fila__valor">@(Model.ComentarioDueno ?? "Sin comentarios.")</span></div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+            <div class="tarjeta p-3 mb-3">
+                <h2 class="dash-subtitulo">Características</h2>
+                <div class="table-responsive">
+                    <table class="table tabla-datos mb-0">
+                        <thead><tr><th scope="col">Dato</th><th scope="col">Declarado</th><th scope="col">Evaluado</th></tr></thead>
+                        <tbody>
+                            @foreach (var dato in datos)
+                            {
+                                <tr>
+                                    <th scope="row" class="fw-normal">@dato.Etiqueta</th>
+                                    <td>@dato.Declarado</td>
+                                    <td>@(dato.Tecnico ?? "—") @if (dato.Tecnico is not null && dato.Tecnico != dato.Declarado) { <span class="etiqueta-modificado">Modificado</span> }</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="tarjeta p-3 mb-3">
+                <h2 class="dash-subtitulo">Decisión del ingeniero</h2>
+                @if (decision is null)
+                {
+                    <p class="text-muted mb-0">La finca todavía no tiene una decisión.</p>
+                }
+                else
+                {
+                    <p class="mb-2"><span class="dash-estado @(decision.Resultado == "Aprobada" ? "dash-estado--activa" : "dash-estado--rechazada")">@decision.Resultado</span> el @FechaCostaRica.Fecha(decision.FechaEvaluacion) por @Model.Ingeniero</p>
+                    @if (!string.IsNullOrEmpty(decision.MotivoRechazo))
+                    {
+                        <p class="mb-2"><strong>Motivo:</strong> @decision.MotivoRechazo</p>
+                    }
+                    <p class="mb-0"><strong>Observaciones:</strong> @(decision.Observaciones ?? "Sin observaciones.")</p>
+                }
+            </div>
+
+            @if (Model.Plan is { } plan)
+            {
+                <div class="tarjeta p-3">
+                    <h2 class="dash-subtitulo">Plan de pago</h2>
+                    <div class="dato-fila"><span class="dato-fila__etiqueta">Estado</span><span class="dato-fila__valor">@(plan.IdPlan is null ? "Pendiente de activar" : plan.Estado)</span></div>
+                    <div class="dato-fila"><span class="dato-fila__etiqueta">Pago mensual (neto)</span><span class="dato-fila__valor">@(plan.PagoMensual is null ? "—" : TextosFinca.Colones(plan.PagoMensual.Value))</span></div>
+                    @if (plan.IdPlan is null)
+                    {
+                        <button type="button" id="btnActivarPlan" class="btn boton-principal mt-2" data-propiedad="@Model.Id" data-version="@plan.IdVersionTecnica">Activar plan de pago</button>
+                    }
+                    else
+                    {
+                        <div class="dato-fila"><span class="dato-fila__etiqueta">Activado</span><span class="dato-fila__valor">@plan.FechaActivacion?.ToString("dd/MM/yyyy")</span></div>
+                        <div class="dato-fila"><span class="dato-fila__etiqueta">Próximo pago</span><span class="dato-fila__valor">@plan.ProximoPago?.ToString("dd/MM/yyyy")</span></div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="tarjeta p-3 mb-3"><partial name="_GaleriaFotos" /></div>
+    @if (decision is not null)
+    {
+        <div class="tarjeta p-3"><partial name="_GaleriaFotos" view-data='new ViewDataDictionary(ViewData) { { "IdGaleria", "galeriaEvidencias" }, { "TituloGaleria", "Fotos de evidencia" } }' /></div>
+    }
+}
+</div>
+
+@section Scripts {
+    @if (Model is not null)
+    {
+        <partial name="_RecursosMapa" />
+        <script src="~/js/comun/mensajes.js" asp-append-version="true"></script>
+        <script src="~/js/comun/peticiones.js" asp-append-version="true"></script>
+        <script src="~/js/comun/galeriafotos.js" asp-append-version="true"></script>
+        <script src="~/js/pages/fincasadmin/detallefincaadmin.js" asp-append-version="true"></script>
+        <script>
+            new GaleriaFotos('#galeriaFotos').establecer(@Json.Serialize(Model.Fotos.Select(f => new { numero = f.NumeroFoto, url = f.UrlSegura })));
+            @if (Model.Decision is not null)
+            {
+                <text>new GaleriaFotos('#galeriaEvidencias').establecer(@Json.Serialize(Model.Decision.Evidencias.Select((f, i) => new { numero = i + 1, url = f.UrlSegura, textoAlternativo = f.Observacion ?? "Evidencia " + (i + 1) })));</text>
+            }
+        </script>
+    }
+}

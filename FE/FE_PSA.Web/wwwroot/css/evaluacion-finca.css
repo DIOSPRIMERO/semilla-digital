@@ -1,0 +1,109 @@
+.cola-fincas-shell .evaluacion-flujo { padding-bottom: 24px; }
+.cola-fincas-shell .evaluacion-encabezado { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 18px; }
+.cola-fincas-shell .evaluacion-encabezado h1 { margin: 0; }
+.cola-fincas-shell .evaluacion-insignia { display: inline-flex; align-items: center; gap: 4px; padding: 1px 10px; border: 1px solid; border-radius: 20px; font-size: 12px; line-height: 18px; white-space: nowrap; }
+.cola-fincas-shell .evaluacion-insignia[hidden] { display: none; }
+.cola-fincas-shell .evaluacion-amarillo { color: var(--color-warning); background: color-mix(in srgb, var(--color-warning) 10%, var(--color-card-bg)); border-color: var(--color-warning); }
+.cola-fincas-shell .evaluacion-aviso { color: color-mix(in srgb, var(--color-blue-action) 65%, var(--color-text-dark)); background: color-mix(in srgb, var(--color-blue-action) 8%, var(--color-card-bg)); border: 1px solid color-mix(in srgb, var(--color-blue-action) 45%, var(--color-card-border)); border-radius: 5px; padding: 10px 16px; font-size: 12px; line-height: 20px; margin: 0 0 18px; }
+.cola-fincas-shell .evaluacion-aviso > span { margin-right: 6px; }
+.cola-fincas-shell .evaluacion-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.cola-fincas-shell .evaluacion-panel { margin-bottom: 0; padding: 16px 20px; min-width: 0; }
+.cola-fincas-shell .evaluacion-panel h2 { font-size: 16px; line-height: 24px; font-weight: 700; margin: 0 0 8px; }
+.cola-fincas-shell .evaluacion-tabla-scroll { max-width: 100%; overflow-x: auto; }
+.cola-fincas-shell .evaluacion-comparativa { padding: 16px; }
+.cola-fincas-shell .evaluacion-tabla { width: 100%; min-width: 760px; table-layout: fixed; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+.cola-fincas-shell .evaluacion-col-caracteristica { width: 24%; }
+.cola-fincas-shell .evaluacion-col-original { width: 26%; }
+.cola-fincas-shell .evaluacion-col-tecnico { width: 30%; }
+.cola-fincas-shell .evaluacion-col-cambio { width: 20%; }
+.cola-fincas-shell .evaluacion-tabla th, .cola-fincas-shell .evaluacion-tabla td { padding: 12px 16px; text-align: left; vertical-align: middle; }
+.cola-fincas-shell .evaluacion-tabla thead { background: var(--color-bg-alt); }
+.cola-fincas-shell .evaluacion-tabla thead th { font-size: 12px; line-height: 16px; font-weight: 600; }
+.cola-fincas-shell .evaluacion-tabla thead small { display: block; color: var(--color-text-muted); font-size: 12px; font-weight: 400; }
+.cola-fincas-shell .evaluacion-tabla tbody tr { height: 60px; border-bottom: 1px solid var(--color-card-border); }
+.cola-fincas-shell .evaluacion-tabla tbody tr:first-child { background: color-mix(in srgb, var(--color-brand-primary) 8%, var(--color-card-bg)); }
+.cola-fincas-shell .evaluacion-tabla tbody tr:last-child { border: 0; }
+.cola-fincas-shell .evaluacion-tabla tbody th { font-weight: 400; }
+.cola-fincas-shell .evaluacion-control { width: 100%; max-width: 170px; min-height: 34px; border-color: var(--color-border); border-radius: 4px; font-size: 14px; line-height: 20px; padding: 5px 10px; }
+.cola-fincas-shell select.evaluacion-control { padding-right: 28px; }
+.cola-fincas-shell #tecnico-hectareas { border-color: var(--color-brand-primary); }
+.cola-fincas-shell .evaluacion-sin-cambio { color: var(--color-text-muted); font-size: 12px; white-space: nowrap; }
+.cola-fincas-shell .evaluacion-aviso-hectareas { margin: 4px 0 0; border: 0; background: color-mix(in srgb, var(--color-blue-action) 8%, var(--color-card-bg)); }
+.cola-fincas-shell .evaluacion-panel-titulo { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.cola-fincas-shell .evaluacion-panel-titulo h2 { margin: 0; }
+.cola-fincas-shell .evaluacion-consultas { padding: 16px; }
+.cola-fincas-shell .evaluacion-consultas h2 { font-size: 14px; line-height: 22px; }
+.cola-fincas-shell .evaluacion-consultas .btn { min-height: 30px; padding: 4px 12px; }
+.cola-fincas-shell .evaluacion-datos-consulta { margin: 0; }
+.cola-fincas-shell .evaluacion-datos-consulta > div { display: grid; grid-template-columns: 30% 70%; gap: 0; min-height: 28px; }
+.cola-fincas-shell .evaluacion-datos-consulta dt { font-size: 12px; font-weight: 400; color: var(--color-text-muted); }
+.cola-fincas-shell .evaluacion-datos-consulta dd { font-size: 12px; font-weight: 600; margin: 0; }
+.cola-fincas-shell .evaluacion-consultado { font-size: 11px; line-height: 18px; color: var(--color-text-muted); margin: 0 0 8px; }
+.cola-fincas-shell .evaluacion-mapa { position: relative; border: 1px solid var(--color-border); border-radius: 4px; background: color-mix(in srgb, var(--color-brand-primary) 8%, var(--color-card-bg)); overflow: hidden; margin: 0; }
+.cola-fincas-shell .evaluacion-mapa svg { display: block; width: 100%; height: 130px; }
+.cola-fincas-shell .evaluacion-mapa figcaption { position: absolute; bottom: 4px; left: 8px; right: 8px; text-align: center; font-size: 12px; color: var(--color-text-muted); }
+.cola-fincas-shell .evaluacion-consulta-aviso { color: var(--color-text-muted); font-size: 12px; margin: 12px 0 0; }
+.cola-fincas-shell .evaluacion-diferencias, .cola-fincas-shell .evaluacion-observaciones, .cola-fincas-shell .evaluacion-evidencias { margin-top: 18px; }
+.cola-fincas-shell .evaluacion-diferencias h2 { font-size: 14px; line-height: 22px; margin-bottom: 2px; }
+.cola-fincas-shell .evaluacion-diferencias ul { list-style: none; padding: 0; margin: 0; font-size: 12px; line-height: 20px; color: var(--color-warning); }
+.cola-fincas-shell .evaluacion-observaciones textarea { min-height: 72px; height: 72px; font-size: 14px; line-height: 22px; border-color: var(--color-border); border-radius: 4px; resize: vertical; }
+.cola-fincas-shell .evaluacion-fotos { display: flex; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.cola-fincas-shell .evaluacion-foto { width: 15%; min-width: 160px; max-width: 200px; margin: 0; }
+.cola-fincas-shell .evaluacion-foto-marcador { position: relative; aspect-ratio: 1.8; display: flex; align-items: center; justify-content: center; border: 1px solid var(--color-border); background: var(--color-bg-alt); overflow: hidden; }
+.cola-fincas-shell .evaluacion-foto-marcador > span { padding: 1px 10px; font-size: 12px; line-height: 18px; border: 1px solid var(--color-border); border-radius: 2px; background: var(--color-card-bg); }
+.cola-fincas-shell .evaluacion-foto-marcador img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cola-fincas-shell .evaluacion-foto figcaption { font-size: 11px; line-height: 18px; color: var(--color-text-muted); overflow-wrap: anywhere; }
+.cola-fincas-shell .evaluacion-foto-eliminar { display: block; border: 0; background: transparent; color: var(--color-danger); padding: 0; font-size: 12px; line-height: 18px; }
+.cola-fincas-shell .evaluacion-agregar-foto { width: 15%; min-width: 160px; max-width: 200px; aspect-ratio: 1.8; background: var(--color-card-bg); color: var(--color-blue-action); border: 1px dashed var(--color-border); font-size: 12px; }
+.cola-fincas-shell .evaluacion-acciones { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 18px; }
+.cola-fincas-shell .evaluacion-acciones > div { display: flex; gap: 10px; }
+.cola-fincas-shell .evaluacion-acciones .btn { min-height: 40px; padding: 9px 20px; font-size: 14px; line-height: 20px; }
+.cola-fincas-shell .evaluacion-btn-cancelar { color: var(--color-danger); border: 1px solid var(--color-danger); background: var(--color-card-bg); border-radius: 5px; }
+.cola-fincas-shell .evaluacion-btn-cancelar:hover { color: var(--color-danger); background: color-mix(in srgb, var(--color-danger) 6%, var(--color-card-bg)); }
+.cola-fincas-shell .evaluacion-error { display: block; color: var(--color-danger); font-size: 12px; line-height: 18px; margin-top: 6px; }
+.cola-fincas-shell .evaluacion-error[hidden] { display: none; }
+.cola-fincas-shell .evaluacion-control[aria-invalid="true"], .cola-fincas-shell #resolucion-motivo[aria-invalid="true"] { border: 2px solid var(--color-danger); background: color-mix(in srgb, var(--color-danger) 6%, var(--color-card-bg)); }
+.cola-fincas-shell .resolucion-grid { display: grid; grid-template-columns: minmax(0, 1.46fr) minmax(0, 1fr); gap: 20px; }
+.cola-fincas-shell .resolucion-grid > .evaluacion-panel { min-height: 440px; padding: 20px; }
+.cola-fincas-shell .resolucion-datos { margin: 20px 0 36px; }
+.cola-fincas-shell .resolucion-datos > div { display: grid; grid-template-columns: 35% 65%; min-height: 38px; }
+.cola-fincas-shell .resolucion-datos dt { font-size: 12px; line-height: 22px; color: var(--color-text-muted); font-weight: 400; }
+.cola-fincas-shell .resolucion-datos dd { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 20px; margin: 0; font-size: 14px; line-height: 22px; font-weight: 700; }
+.cola-fincas-shell .resolucion-datos .evaluacion-insignia { font-weight: 400; }
+.cola-fincas-shell .resolucion-resumen h3 { color: var(--color-text-muted); font-size: 12px; line-height: 20px; font-weight: 400; margin: 0 0 4px; }
+.cola-fincas-shell .resolucion-observaciones { font-size: 14px; line-height: 22px; margin: 0 0 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cola-fincas-shell .resolucion-evidencias { font-size: 14px; line-height: 22px; margin: 0; font-weight: 600; }
+.cola-fincas-shell .resolucion-decision fieldset { margin: 0 0 24px; }
+.cola-fincas-shell .resolucion-decision legend { font-size: 16px; line-height: 24px; font-weight: 700; margin-bottom: 12px; }
+.cola-fincas-shell .resolucion-radio { display: flex; align-items: center; gap: 6px; min-height: 34px; font-size: 14px; }
+.cola-fincas-shell .resolucion-radio:has(input:checked) { font-weight: 700; }
+.cola-fincas-shell .resolucion-radio input { margin: 0; }
+.cola-fincas-shell .resolucion-motivo-label { font-size: 12px; line-height: 20px; font-weight: 600; margin-bottom: 4px; }
+.cola-fincas-shell #resolucion-motivo { font-size: 14px; line-height: 22px; min-height: 94px; resize: vertical; border-color: var(--color-border); border-radius: 4px; }
+.cola-fincas-shell .resolucion-aviso { font-size: 14px; line-height: 22px; font-weight: 600; padding: 12px 16px; border: 1px solid; border-radius: 5px; margin: 12px 0 0; }
+.cola-fincas-shell .resolucion-aviso-aprobar { background: color-mix(in srgb, var(--color-success) 9%, var(--color-card-bg)); color: var(--color-success); border-color: var(--color-success); }
+.cola-fincas-shell .resolucion-aviso-rechazar { background: color-mix(in srgb, var(--color-danger) 6%, var(--color-card-bg)); color: var(--color-danger); border-color: var(--color-danger); }
+.cola-fincas-shell .resolucion-salto { display: none; }
+.cola-fincas-shell .decision-modal .modal-dialog { margin: 24px auto; min-height: calc(100% - 48px); }
+@media (max-width: 1100px) {
+    .cola-fincas-shell .evaluacion-grid { grid-template-columns: minmax(0, 2.7fr) minmax(0, 1fr); }
+    .cola-fincas-shell .evaluacion-panel { padding-inline: 16px; }
+}
+@media (max-width: 991px) {
+    .cola-fincas-shell .evaluacion-grid, .cola-fincas-shell .resolucion-grid { grid-template-columns: minmax(0, 1fr); }
+    .cola-fincas-shell .evaluacion-consultas { width: 100%; }
+    .cola-fincas-shell .evaluacion-mapa { max-width: 460px; }
+    .cola-fincas-shell .resolucion-grid > .evaluacion-panel { min-height: auto; }
+}
+@media (max-width: 600px) {
+    .cola-fincas-shell .evaluacion-encabezado { gap: 10px; }
+    .cola-fincas-shell .evaluacion-foto { width: calc(50% - 8px); min-width: 0; max-width: none; }
+    .cola-fincas-shell .evaluacion-agregar-foto { width: calc(50% - 8px); min-width: 0; max-width: none; }
+    .cola-fincas-shell .evaluacion-acciones { align-items: stretch; flex-wrap: wrap; }
+    .cola-fincas-shell .evaluacion-acciones > div { width: 100%; flex-wrap: wrap; }
+    .cola-fincas-shell .evaluacion-acciones .btn { min-height: 44px; }
+    .cola-fincas-shell .evaluacion-acciones > div .btn { flex: 1; padding-inline: 12px; }
+    .cola-fincas-shell .resolucion-datos > div { grid-template-columns: 42% 58%; gap: 0; padding-block: 4px; }
+    .cola-fincas-shell .resolucion-datos dt { padding-right: 8px; }
+    .cola-fincas-shell .evaluacion-foto-eliminar { min-height: 36px; }
+}

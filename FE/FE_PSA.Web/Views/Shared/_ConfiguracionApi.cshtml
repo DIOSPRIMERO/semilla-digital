@@ -1,0 +1,6 @@
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuracion
+@* url del API y cuenta de Cloudinary para los scripts de cada pantalla (valores públicos) *@
+<script>
+    window.API_URL_BASE = @Json.Serialize(Configuracion["Api:BaseUrl"]);
+    window.CLOUDINARY_CUENTA = @Json.Serialize(new { nube = Configuracion["Cloudinary:CloudName"], preset = Configuracion["Cloudinary:UploadPreset"] });
+</script>

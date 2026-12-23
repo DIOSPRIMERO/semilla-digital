@@ -1,0 +1,36 @@
+<nav class="navbar navbar-expand-lg navbar-light border-bottom py-3 position-relative" style="background-color: #e9e6d9;">
+    <div class="container px-4 d-flex align-items-center justify-content-center">
+        
+        <!-- Logo pegado a la izquierda mediante posicionamiento absoluto -->
+        <a class="navbar-brand position-absolute start-0 ms-4 ms-lg-5 d-flex align-items-center" href="@Url.Action("Index", "Home")">
+            <img src="~/Images/SDImages/Logos/Logo3.png" alt="Semilla Digital" style="height: 90px; width: auto;" />
+        </a>
+
+        <!-- Botón menú móvil -->
+        <button class="navbar-toggler border-0 ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarPublicContent" aria-controls="navbarPublicContent" aria-expanded="false" aria-label="Abrir menú">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Opciones del menú perfectamente centradas en el medio de la pantalla -->
+        <div class="collapse navbar-collapse justify-content-center" id="navbarPublicContent">
+            <ul class="navbar-nav align-items-center gap-lg-4 text-center">
+                <li class="nav-item">
+                    <a class="nav-link text-dark fw-medium" href="@Url.Action("Index", "Home")">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark fw-medium" href="@Url.Action("Index", "Home")#nosotros">Nosotros</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark fw-medium" href="@Url.Action("Index", "Home")#equipo">Equipo</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark fw-medium" href="@Url.Action("Index", "Home")#como-trabajamos">Cómo Trabajamos</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark fw-medium" href="@Url.Action("Index", "PSA")">Nuestros Productos</a>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+</nav>

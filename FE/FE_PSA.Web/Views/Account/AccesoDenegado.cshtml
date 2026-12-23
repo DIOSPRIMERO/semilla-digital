@@ -1,0 +1,7 @@
+﻿@{
+    Layout = "_LayoutAuth";
+    ViewData["Title"] = "Acceso denegado";
+}
+
+<p class="text-muted">Su rol no tiene permiso para ver esta página.</p>
+<a href="@Url.Action("Perfil", "Account")" class="btn btn-outline-dark">Volver a mi perfil</a>

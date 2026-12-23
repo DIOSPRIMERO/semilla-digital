@@ -1,0 +1,114 @@
+@model FE_PSA.Web.Models.Fincas.FincaDetalleApi
+@using System.Globalization
+@using FE_PSA.Web.Services
+@{
+    Layout = "_LayoutAdmin";
+    ViewData["BodyClass"] = "cola-fincas-shell";
+    ViewData["VolverA"] = Url.Action("Index", "Fincas");
+    var nombre = Model is null ? "Detalle de finca" : TextosFinca.Nombre(Model.Nombre, Model.Id);
+    ViewData["Title"] = nombre;
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/caparazones.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/cola-fincas.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/detalle-finca.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/galeria-fotos.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/ingeniero-tema.css" asp-append-version="true" />
+}
+<div class="cola-container detalle-finca" id="cola-fincas" tabindex="-1">
+@if (Model is null)
+{
+    <p class="cola-notificacion" role="alert">@ViewBag.Error</p>
+}
+else
+{
+    <div class="detalle-titulo">
+        <div class="detalle-titulo-datos"><h1>@nombre</h1><div class="detalle-insignias"><span class="dash-estado @TextosFinca.Estado(Model.Estado).Clase">@TextosFinca.Estado(Model.Estado).Texto</span><span class="detalle-origen">Declarado por el propietario</span></div></div>
+        <div class="detalle-botones">
+            @if (Model.Estado == "PendienteEvaluacion")
+            {
+                <button class="btn boton-principal" type="button" data-bs-toggle="modal" data-bs-target="#tomar-visita-modal" data-finca-id="@Model.Id" data-finca-nombre="@nombre" data-finca-canton="@Model.Canton" data-finca-distrito="@Model.Distrito">Tomar visita</button>
+            }
+            else if (Model.EstadoVisita is "Aceptada" or "EnVisita")
+            {
+                <a class="btn boton-principal" asp-controller="Visitas" asp-action="Evaluacion" asp-route-id="@Model.Id">Evaluar</a>
+            }
+        </div>
+    </div>
+    @Html.AntiForgeryToken()
+    <p class="cola-notificacion" id="cola-notificacion" role="status" aria-live="polite" hidden></p>
+
+    @if (Model.Decision is { } decision)
+    {
+        <section class="cola-panel detalle-panel mb-3" aria-labelledby="tituloDecision">
+            <h2 id="tituloDecision">Resultado de la evaluación: @decision.Resultado</h2>
+            <p class="mb-1">Registrada el @FechaCostaRica.Fecha(decision.FechaEvaluacion) a las @FechaCostaRica.Hora(decision.FechaEvaluacion).</p>
+            @if (!string.IsNullOrEmpty(decision.MotivoRechazo))
+            {
+                <p class="mb-1"><strong>Motivo del rechazo:</strong> @decision.MotivoRechazo</p>
+            }
+            <p class="mb-0"><strong>Observaciones:</strong> @(decision.Observaciones ?? "Sin observaciones.")</p>
+        </section>
+    }
+
+    <div class="detalle-grid">
+        <section class="cola-panel detalle-panel detalle-declaracion">
+            <h2>Datos declarados por el propietario</h2>
+            <partial name="_FincaMapa" model="(Model.Latitud, Model.Longitud, nombre)" />
+            <dl class="detalle-datos">
+                <div><dt>Provincia</dt><dd>@Model.Provincia</dd></div>
+                <div><dt>Cantón</dt><dd>@Model.Canton</dd></div>
+                <div><dt>Distrito</dt><dd>@Model.Distrito</dd></div>
+                <div><dt>Dirección</dt><dd>@Model.Direccion</dd></div>
+                <div><dt>Coordenadas</dt><dd>@Model.Latitud.ToString("0.0000", CultureInfo.InvariantCulture), @Model.Longitud.ToString("0.0000", CultureInfo.InvariantCulture)</dd></div>
+            </dl>
+            <hr />
+            <dl class="detalle-datos">
+                <div><dt>Hectáreas</dt><dd>@TextosFinca.Hectareas(Model.Hectareas)</dd></div>
+                <div><dt>Tipo de superficie</dt><dd>@TextosFinca.Pendiente(Model.PendienteDeclarada)</dd></div>
+                <div><dt>Ríos o quebradas</dt><dd>@TextosFinca.SiNo(Model.TieneRiosQuebradas)</dd></div>
+                <div><dt>Nacientes</dt><dd>@TextosFinca.Nacientes(Model.CantidadNacientes)</dd></div>
+                <div><dt>Tipo de vegetación</dt><dd>@TextosFinca.Vegetacion(Model.TipoVegetacion, Model.VegetacionOtra)</dd></div>
+                <div><dt>Uso de suelo</dt><dd>@Model.UsoSuelo</dd></div>
+            </dl>
+        </section>
+        <div class="detalle-lateral">
+            <section class="cola-panel detalle-panel detalle-consultas">
+                <div class="detalle-panel-titulo"><h2>Consultas externas</h2><button class="btn boton-principal" id="consultar-finca" type="button" data-finca-id="@Model.Id">Consultar</button></div>
+                <dl class="detalle-datos detalle-datos-laterales"><div><dt>Clima</dt><dd id="consulta-clima">Sin información</dd></div><div><dt>Elevación</dt><dd id="consulta-elevacion">Sin información</dd></div></dl>
+                <p class="detalle-consultado" id="consulta-fecha">Presiona "Consultar" para ver los datos del punto registrado.</p>
+                <p class="detalle-error" id="consulta-finca-error" role="alert" hidden></p>
+            </section>
+            <section class="cola-panel detalle-panel detalle-propietario">
+                <h2>Propietario y comentario</h2>
+                <dl class="detalle-datos detalle-datos-laterales"><div><dt>Propietario</dt><dd>@Model.Propietario</dd></div><div><dt>Registrada</dt><dd>@FechaCostaRica.Fecha(Model.FechaRegistro)</dd></div></dl>
+                <h3>Comentario del propietario</h3><p>@(Model.ComentarioDueno ?? "Sin comentarios registrados.")</p>
+            </section>
+        </div>
+    </div>
+
+    <section class="cola-panel detalle-panel detalle-fotografias">
+        <partial name="_GaleriaFotos" />
+    </section>
+}
+</div>
+
+@if (Model is not null)
+{
+    <partial name="_TomarVisitaModal" />
+}
+@section Scripts {
+    @if (Model is not null)
+    {
+        <partial name="_RecursosMapa" />
+        <script src="~/js/comun/peticiones.js" asp-append-version="true"></script>
+        <script src="~/js/cola-fincas.js" asp-append-version="true"></script>
+        <script src="~/js/comun/consultaexterna.js" asp-append-version="true"></script>
+        <script src="~/js/comun/galeriafotos.js" asp-append-version="true"></script>
+        <script>
+            new ConsultaExterna({ boton: '#consultar-finca', clima: '#consulta-clima', elevacion: '#consulta-elevacion', fecha: '#consulta-fecha', error: '#consulta-finca-error' });
+            new GaleriaFotos('#galeriaFotos').establecer(@Json.Serialize(Model.Fotos.Select(f => new { numero = f.NumeroFoto, url = f.UrlSegura })));
+        </script>
+    }
+}

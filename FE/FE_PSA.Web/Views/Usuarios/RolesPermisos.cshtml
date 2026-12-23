@@ -1,0 +1,73 @@
+@model FE_PSA.Web.Models.Usuarios.RolesPermisosViewModel
+@{
+    ViewData["Title"] = "Roles y permisos";
+    Layout = "_LayoutAdmin";
+}
+@functions {
+    static string Marca(bool tiene) => tiene ? "✓" : "—";
+    static string Texto(bool tiene) => tiene ? "Sí" : "No";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/caparazones.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+}
+
+<div class="container py-4">
+    <h1 class="titulo-pagina mb-2">Usuarios</h1>
+
+    <ul class="nav pestanas border-bottom mb-3">
+        <li class="nav-item">
+            <a class="nav-link" asp-controller="Usuarios" asp-action="GestionUsuarios">Usuarios</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link active" aria-current="page" asp-controller="Usuarios" asp-action="RolesPermisos">Roles y permisos</a>
+        </li>
+    </ul>
+
+    @if (ViewBag.Error is string error)
+    {
+        <div class="alert alert-danger" role="alert">@error</div>
+    }
+
+    <p class="aviso-informativo p-2 mb-3">Los permisos de cada rol son fijos. Para cambiar lo que puede hacer una persona, cambia su rol en la pestaña "Usuarios".</p>
+
+    <div class="row g-3 mb-3">
+        @foreach (var rol in Model.Roles)
+        {
+            <div class="col-12 col-md-4">
+                <div class="tarjeta p-3 h-100">
+                    <h2 class="dash-subtitulo">@rol.Etiqueta</h2>
+                    <p class="mb-2">@rol.Descripcion</p>
+                    <p class="mb-0 text-muted small">@rol.CuentasActivas @(rol.CuentasActivas == 1 ? "cuenta activa" : "cuentas activas") de @rol.CuentasTotales</p>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="tarjeta p-3">
+        <div class="table-responsive">
+            <table class="table tabla-datos mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col">Permiso</th>
+                        <th scope="col" class="columna-permiso">Propietario</th>
+                        <th scope="col" class="columna-permiso">Ingeniero forestal</th>
+                        <th scope="col" class="columna-permiso">Administrador</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var permiso in Model.Permisos)
+                    {
+                        <tr>
+                            <th scope="row" class="fw-normal">@(permiso.Descripcion ?? permiso.Nombre)</th>
+                            @foreach (var tiene in new[] { permiso.Propietario, permiso.IngenieroForestal, permiso.Administrador })
+                            {
+                                <td class="columna-permiso"><span aria-hidden="true">@Marca(tiene)</span><span class="visually-hidden">@Texto(tiene)</span></td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

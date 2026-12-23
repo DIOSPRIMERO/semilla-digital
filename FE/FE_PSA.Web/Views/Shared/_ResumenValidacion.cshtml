@@ -1,0 +1,11 @@
+@{
+    // resumen de validación de un formulario: lista los campos con error (ícono y texto) y lleva al campo
+    // ViewData opcionales: IdResumen (por defecto resumenValidacion) y TituloResumen
+    // se llena con resumenvalidacion.js: new ResumenValidacion('#resumenValidacion').mostrar(errores)
+    var id = ViewData["IdResumen"] as string ?? "resumenValidacion";
+    var titulo = ViewData["TituloResumen"] as string ?? "Revisa lo siguiente:";
+}
+<div id="@id" class="resumen-validacion" role="alert" aria-live="polite" tabindex="-1" hidden>
+    <p class="resumen-validacion__titulo">@titulo</p>
+    <ul class="resumen-validacion__lista"></ul>
+</div>

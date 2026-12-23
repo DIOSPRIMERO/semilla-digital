@@ -1,0 +1,76 @@
+@using FE_PSA.Web.Models.Usuarios
+@using FE_PSA.Web.Services
+@model UsuarioResumenApi
+@{
+    ViewData["Title"] = "Detalle de usuario";
+    Layout = "_LayoutAdmin";
+}
+@functions {
+    static string RolLegible(string rol) => rol == "IngenieroForestal" ? "Ingeniero forestal" : rol;
+
+    static string EstadoLegible(string estado) => estado switch
+    {
+        "PendienteVerificacion" => "Pendiente de verificación",
+        _ => System.Text.RegularExpressions.Regex.Replace(estado, "(?<=[a-z])(?=[A-Z])", " ")
+    };
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/caparazones.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+}
+
+<div class="container py-4">
+    @if (Model is null)
+    {
+        <div class="dash-alerta dash-alerta--error mb-3" role="alert">@ViewBag.Error</div>
+        <a class="btn boton-secundario" asp-controller="Usuarios" asp-action="GestionUsuarios">‹ Volver a usuarios</a>
+    }
+    else
+    {
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <div class="d-flex align-items-center gap-3 flex-wrap">
+                <h1 id="lblNombreUsuario" class="titulo-pagina mb-0">@Model.Nombre</h1>
+                <span id="lblRolUsuario" class="etiqueta-estado">@RolLegible(Model.NombreRol)</span>
+                <span id="lblEstadoUsuario" class="etiqueta-estado">@EstadoLegible(Model.Estado)</span>
+            </div>
+            <a class="btn boton-secundario" asp-controller="Usuarios" asp-action="GestionUsuarios">‹ Volver a usuarios</a>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-12 col-lg-6">
+                <div class="tarjeta p-3 h-100">
+                    <h2 class="dash-subtitulo">Datos de la cuenta</h2>
+                    <div class="dato-fila"><span class="dato-fila__etiqueta">Correo</span></div>
+                    <p id="lblCorreo" class="fw-semibold">@Model.Correo</p>
+                    <div class="dato-fila"><span class="dato-fila__etiqueta">Identificación</span></div>
+                    <p id="lblIdentificacion" class="fw-semibold">@Model.TipoDocumento · @Model.Identificacion</p>
+                    <div class="dato-fila"><span class="dato-fila__etiqueta">Fecha de registro</span></div>
+                    <p id="lblFechaRegistro" class="fw-semibold mb-0">@FechaCostaRica.Fecha(Model.FechaCreacion)</p>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-6">
+                <div class="tarjeta p-3 h-100">
+                    <h2 class="dash-subtitulo">Rol y permisos</h2>
+                    <div class="dato-fila"><span class="dato-fila__etiqueta">Rol asignado</span></div>
+                    <p class="fw-semibold">@RolLegible(Model.NombreRol)</p>
+                    <div class="dash-alerta dash-alerta--info" role="status">
+                        Los permisos del usuario se administran en la pestaña «Roles y permisos».
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tarjeta p-3">
+            <h2 class="dash-subtitulo">Resumen de actividad</h2>
+            <ul id="lstActividad" class="mb-3">
+                <li>Fincas asociadas: <span id="lblCantidadFincas">@Model.CantidadFincas</span></li>
+                <li>Visitas activas: <span id="lblVisitasActivas">@Model.VisitasActivas</span></li>
+            </ul>
+            @if (Model.CantidadFincas > 0)
+            {
+                <a class="btn btn-sm boton-secundario" asp-controller="FincasAdmin" asp-action="Index">Ver fincas</a>
+            }
+        </div>
+    }
+</div>

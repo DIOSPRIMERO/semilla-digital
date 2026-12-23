@@ -1,0 +1,46 @@
+@model FE_PSA.Web.Models.Visitas.EvaluacionFincaViewModel
+@using System.Text.Json
+@{
+    Layout = "_LayoutAdmin";
+    ViewData["BodyClass"] = "cola-fincas-shell";
+    ViewData["VolverA"] = Url.Action("Index", "Visitas");
+    ViewData["Title"] = (Model.PasoInicial == "resolucion" ? "Resolución de la finca" : "Evaluación técnica") + " · " + Model.Nombre;
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/caparazones.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/cola-fincas.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/evaluacion-finca.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/carga-fotos.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/ingeniero-tema.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/resumen-validacion.css" asp-append-version="true" />
+}
+@Html.AntiForgeryToken()
+<div class="cola-container evaluacion-flujo" id="cola-fincas" tabindex="-1" data-paso="@Model.PasoInicial" data-id-asignacion="@Model.IdAsignacion" data-guardar-url="@Url.Action("GuardarEvaluacion", "Visitas")" data-evaluacion-url="@Url.Action("Evaluacion", "Visitas", new { id = Model.Id })" data-resolucion-url="@Url.Action("Resolucion", "Visitas", new { id = Model.Id })" data-resolver-url="@Url.Action("Resolver", "Visitas")" data-detalle-url="@Url.Action("Detalle", "Fincas", new { id = Model.Id })">
+    <p class="cola-notificacion" id="cola-notificacion" role="status" aria-live="polite" hidden></p>
+    <section id="paso-evaluacion" hidden="@(Model.PasoInicial != "evaluacion")" aria-labelledby="evaluacion-titulo">
+        <partial name="_EvaluacionTecnica" model="Model" />
+    </section>
+    <section id="paso-resolucion" hidden="@(Model.PasoInicial != "resolucion")" aria-labelledby="resolucion-titulo">
+        <partial name="_ResolucionFinca" model="Model" />
+    </section>
+</div>
+<div class="modal fade cola-modal decision-modal" id="confirmar-decision-modal" tabindex="-1" aria-labelledby="confirmar-decision-titulo" aria-describedby="confirmar-decision-texto decision-advertencia" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+        <div class="modal-header"><h2 class="modal-title" id="confirmar-decision-titulo">¿Confirmar decisión?</h2></div>
+        <div class="modal-body"><p id="confirmar-decision-error" class="alert alert-danger" role="alert" hidden></p><p id="confirmar-decision-texto"></p><p id="decision-advertencia">Esta decisión quedará registrada en la bitácora y no podrá modificarse.</p></div>
+        <div class="modal-footer"><button type="button" class="btn boton-secundario" data-bs-dismiss="modal">Cancelar</button><button type="button" class="btn boton-principal" id="confirmar-decision">Confirmar</button></div>
+    </div></div>
+</div>
+<script type="application/json" id="evaluacion-datos">@Html.Raw(JsonSerializer.Serialize(Model, new JsonSerializerOptions(JsonSerializerDefaults.Web)))</script>
+@section Scripts {
+    <script src="~/js/comun/peticiones.js" asp-append-version="true"></script>
+    <script src="https://widget.cloudinary.com/v2.0/global/all.js" type="text/javascript"></script>
+    <partial name="_ConfiguracionApi" />
+    <script src="~/js/comun/configuracion.js" asp-append-version="true"></script>
+    <script src="~/js/comun/subirimagenservice.js" asp-append-version="true"></script>
+    <script src="~/js/comun/cargafotos.js" asp-append-version="true"></script>
+    <script src="~/js/comun/consultaexterna.js" asp-append-version="true"></script>
+    <script src="~/js/cola-fincas.js" asp-append-version="true"></script>
+    <script src="~/js/comun/resumenvalidacion.js" asp-append-version="true"></script>
+    <script src="~/js/evaluacion-finca.js" asp-append-version="true"></script>
+}

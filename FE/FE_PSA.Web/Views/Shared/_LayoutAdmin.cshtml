@@ -1,0 +1,37 @@
+﻿@{
+    Layout = "_LayoutBase";
+}
+
+@section Navbar {
+    @if (IsSectionDefined("Navbar"))
+    {
+        @await RenderSectionAsync("Navbar", required: false)
+    }
+    else
+    {
+        <!-- Navbar por defecto para usuarios logueados -->
+        <partial name="_NavbarAdmin" />
+    }
+}
+
+@section Styles {
+    @await RenderSectionAsync("Styles", required: false)
+}
+
+@{
+    var esDashboard = ViewContext.RouteData.Values["controller"]?.ToString() == "Dashboard";
+    // si no hay página anterior, cada pantalla puede indicar a dónde regresa con ViewData["VolverA"]
+    var volverA = ViewData["VolverA"] as string ?? Url.Action("Index", "Dashboard");
+}
+@if (!esDashboard && ViewData["OcultarVolver"] as bool? != true)
+{
+    <div class="container pt-3 volver-barra">
+        <partial name="_BotonVolver" model="volverA" />
+    </div>
+}
+
+@RenderBody()
+
+@section Scripts {
+    @await RenderSectionAsync("Scripts", required: false)
+}

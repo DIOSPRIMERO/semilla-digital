@@ -1,0 +1,69 @@
+@model FE_PSA.Web.Models.Visitas.EvaluacionFincaViewModel
+@{
+    var vegetacionOtra = Model.Campos.FirstOrDefault(c => c.Clave == "vegetacion")?.Tecnico == "Otra";
+    // la descripción de la vegetación solo cuenta cuando la vegetación observada es Otra
+    var diferencias = Model.Campos.Where(c => c.Declarado != c.Tecnico && (c.Clave != "vegetacionotra" || vegetacionOtra)).ToArray();
+}
+<div class="evaluacion-encabezado"><h1 id="evaluacion-titulo" tabindex="-1">Evaluación técnica · @Model.Nombre</h1><span class="evaluacion-insignia evaluacion-amarillo"><span aria-hidden="true">◷</span> En evaluación</span></div>
+<p class="evaluacion-aviso"><span aria-hidden="true">ⓘ</span> La declaración original del propietario no se modifica, se generará una versión técnica.</p>
+<p class="evaluacion-aviso" id="evaluacion-guardado" role="status" hidden="@(Model.UltimoGuardado is null)">@Model.UltimoGuardado</p>
+<form id="evaluacion-form" novalidate>
+    <partial name="_ResumenValidacion" view-data='new ViewDataDictionary(ViewData) { { "IdResumen", "resumenEvaluacion" } }' />
+    <div class="evaluacion-grid">
+        <section class="cola-panel evaluacion-panel evaluacion-comparativa" aria-label="Comparación de la declaración y la evaluación técnica">
+            <div class="evaluacion-tabla-scroll" tabindex="0" role="region" aria-label="Tabla comparativa; desplázate horizontalmente para consultar todas las columnas">
+                <table class="evaluacion-tabla">
+                    <caption class="visually-hidden">Declaración del propietario y observaciones editables del ingeniero.</caption>
+                    <colgroup><col class="evaluacion-col-caracteristica" /><col class="evaluacion-col-original" /><col class="evaluacion-col-tecnico" /><col class="evaluacion-col-cambio" /></colgroup>
+                    <thead><tr><th scope="col">Característica</th><th scope="col">Declarado por el propietario<small>solo lectura</small></th><th scope="col">Observado por el ingeniero<small>editable</small></th><th scope="col">Cambio</th></tr></thead>
+                    <tbody>
+                        @foreach (var campo in Model.Campos)
+                        {
+                            var modificado = diferencias.Contains(campo);
+                            var oculto = campo.Clave == "vegetacionotra" && !vegetacionOtra;
+                            <tr data-fila="@campo.Clave" hidden="@oculto"><th scope="row"><label for="tecnico-@campo.Clave">@campo.Etiqueta</label></th><td data-original="@campo.Clave">@(campo.Declarado ?? "Sin información")</td><td>
+                                @if (campo.Tipo == "numero")
+                                {
+                                    var hectareas = campo.Clave == "hectareas";
+                                    <input type="number" class="form-control evaluacion-control" id="tecnico-@campo.Clave" name="@campo.Clave" value="@campo.Tecnico" min="@(hectareas ? "0.0001" : "0")" max="@(hectareas ? "99999999.9999" : "999")" step="@(hectareas ? "0.0001" : "1")" required aria-label="Valor técnico de @campo.Etiqueta" aria-describedby="error-@campo.Clave" />
+                                }
+                                else if (campo.Tipo == "texto")
+                                {
+                                    <input type="text" class="form-control evaluacion-control" id="tecnico-@campo.Clave" name="@campo.Clave" value="@campo.Tecnico" maxlength="200" required="@(!oculto)" aria-label="Valor técnico de @campo.Etiqueta" aria-describedby="error-@campo.Clave" />
+                                }
+                                else
+                                {
+                                    <select class="form-select evaluacion-control" id="tecnico-@campo.Clave" name="@campo.Clave" required aria-label="Valor técnico de @campo.Etiqueta" aria-describedby="error-@campo.Clave">
+                                        <option value="" selected="@(campo.Tecnico is null)">Selecciona</option>
+                                        @foreach (var opcion in campo.Opciones) { <option value="@opcion" selected="@(opcion == campo.Tecnico)">@opcion</option> }
+                                    </select>
+                                }
+                                <span class="evaluacion-error" id="error-@campo.Clave" hidden></span>
+                            </td><td data-cambio="@campo.Clave"><span class="@(modificado ? "evaluacion-insignia evaluacion-amarillo" : "evaluacion-sin-cambio")">@(modificado ? "⚠ Modificado" : "— Sin cambios")</span></td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <p class="evaluacion-aviso evaluacion-aviso-hectareas"><span aria-hidden="true">ⓘ</span> Si corriges las hectáreas, el plan de pago se calcula con el valor técnico. El valor declarado se conserva.</p>
+        </section>
+        <aside class="cola-panel evaluacion-panel evaluacion-consultas" aria-labelledby="evaluacion-consultas-titulo">
+            <div class="evaluacion-panel-titulo"><h2 id="evaluacion-consultas-titulo">Consultas externas</h2><button class="btn boton-principal" type="button" id="evaluacion-consultar" data-finca-id="@Model.Id">Consultar</button></div>
+            <dl class="evaluacion-datos-consulta"><div><dt>Clima</dt><dd id="evaluacion-clima">Sin información</dd></div><div><dt>Elevación</dt><dd id="evaluacion-elevacion">Sin información</dd></div></dl>
+            <p class="evaluacion-consultado" id="evaluacion-consultado">Presiona "Consultar" para ver los datos del punto registrado.</p>
+            <p class="evaluacion-error" id="evaluacion-consulta-error" role="alert" hidden></p>
+            <p class="mb-0"><a asp-controller="Fincas" asp-action="Detalle" asp-route-id="@Model.Id" target="_blank" rel="noopener">Ver mapa, fotos y datos de la finca</a></p>
+        </aside>
+    </div>
+    <section class="cola-panel evaluacion-panel evaluacion-diferencias" aria-labelledby="evaluacion-diferencias-titulo">
+        <h2 id="evaluacion-diferencias-titulo">Resumen de diferencias (@diferencias.Length campos modificados)</h2>
+        <ul id="evaluacion-diferencias-lista">
+            @foreach (var campo in diferencias) { <li>⚠ @campo.Etiqueta: @(campo.Declarado ?? "Sin información") → @(campo.Tecnico ?? "Sin información")</li> }
+        </ul>
+    </section>
+    <section class="cola-panel evaluacion-panel evaluacion-observaciones"><h2><label for="evaluacion-observaciones">Observaciones</label></h2><textarea class="form-control" id="evaluacion-observaciones" rows="3" maxlength="2000">@Model.Observaciones</textarea></section>
+    <section class="cola-panel evaluacion-panel evaluacion-evidencias" aria-labelledby="evaluacion-evidencias-titulo">
+        <h2 id="evaluacion-evidencias-titulo">Fotografías de evidencia (@Model.Evidencias.Count)</h2>
+        <partial name="_CargaFotos" />
+    </section>
+    <div class="evaluacion-acciones"><a class="btn boton-peligro evaluacion-btn-cancelar" asp-controller="Visitas" asp-action="Index">Cancelar</a><div><button class="btn boton-secundario" type="button" id="evaluacion-borrador">Guardar borrador</button><button class="btn boton-principal" type="submit" id="evaluacion-continuar">Continuar a resolución</button></div></div>
+</form>

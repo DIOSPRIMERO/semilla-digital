@@ -1,0 +1,43 @@
+<nav class="navbar navbar-expand-lg navbar-light border-bottom py-3 position-relative" style="background-color: #e9e6d9;">
+    <div class="container px-4 d-flex align-items-center justify-content-center">
+        
+        <!-- Logo pegado a la izquierda -->
+        <a class="navbar-brand position-absolute start-0 ms-4 ms-lg-5 d-flex align-items-center" href="@Url.Action("Index", "PSA")">
+            <img src="~/Images/PSAImages/Logos/Logo3.png" alt="Sistema de Pagos por Servicios Ambientales" style="height: 100px; width: auto;" />
+        </a>
+
+        <!-- Botón menú móvil -->
+        <button class="navbar-toggler border-0 ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarPSAContent" aria-controls="navbarPSAContent" aria-expanded="false" aria-label="Abrir menú">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Opciones del menú centradas -->
+        <div class="collapse navbar-collapse justify-content-center" id="navbarPSAContent">
+            <ul class="navbar-nav align-items-center gap-lg-4 text-center">
+                <li class="nav-item">
+                    <a class="nav-link text-dark fw-medium" href="@Url.Action("Index", "PSA")#inicio">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark fw-medium" href="@Url.Action("Index", "PSA")#como-funciona">¿Cómo funciona?</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark fw-medium" href="@Url.Action("Index", "PSA")#beneficios">Beneficios</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark fw-medium" href="@Url.Action("Index", "PSA")#portal-ingeniero">Portal del ingeniero</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark fw-medium" href="@Url.Action("Index", "PSA")#portal-propietario">Portal del propietario</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Botón verde Iniciar sesión pegado a la derecha -->
+        <div class="position-absolute end-0 me-4 me-lg-5 d-none d-lg-block">
+            <a class="btn text-white fw-bold px-4 py-2" href="@Url.Action("Login", "Account")" style="background-color: #556b2f; border-radius: 6px;">
+                Iniciar sesión
+            </a>
+        </div>
+
+    </div>
+</nav>

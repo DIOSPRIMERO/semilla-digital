@@ -1,0 +1,93 @@
+@model FE_PSA.Web.Models.Visitas.MisVisitasViewModel
+@using System.Globalization
+@{
+    Layout = "_LayoutAdmin";
+    ViewData["BodyClass"] = "cola-fincas-shell";
+    ViewData["Title"] = "Mis visitas";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/caparazones.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/cola-fincas.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/mis-visitas.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/ingeniero-tema.css" asp-append-version="true" />
+}
+<div class="cola-container mis-visitas" id="cola-fincas" tabindex="-1">
+    <h1>Mis visitas</h1>
+    <nav class="visitas-filtros" aria-label="Filtrar mis visitas por estado">
+        @foreach (var filtro in Model.Filtros)
+        {
+            <a class="@(Model.EstadoSeleccionado == filtro.Valor ? "visitas-filtro-activo" : null)" aria-current="@(Model.EstadoSeleccionado == filtro.Valor ? "page" : null)" asp-controller="Visitas" asp-action="Index" asp-route-estado="@filtro.Valor">@filtro.Etiqueta</a>
+        }
+    </nav>
+    @Html.AntiForgeryToken()
+    <p class="cola-notificacion" id="cola-notificacion" role="status" aria-live="polite" @(ViewBag.Error is null ? "hidden" : null)>@ViewBag.Error</p>
+    <section class="visitas-resultados" aria-label="Listado de mis visitas">
+        <div class="visitas-table-scroll" role="region" aria-label="Tabla de visitas; desplázate horizontalmente para consultar todas las columnas" tabindex="0">
+            <table class="visitas-table">
+                <caption class="visually-hidden">Visitas del ingeniero: finca, ubicación, hectáreas, origen, estado y acciones.</caption>
+                <colgroup><col class="visitas-col-finca" /><col class="visitas-col-ubicacion" /><col class="visitas-col-hectareas" /><col class="visitas-col-origen" /><col class="visitas-col-estado" /><col class="visitas-col-acciones" /></colgroup>
+                <thead><tr><th scope="col">Finca</th><th scope="col">Ubicación</th><th scope="col">Hectáreas</th><th scope="col">Origen</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr></thead>
+                <tbody>
+                    @foreach (var visita in Model.Visitas)
+                    {
+                        <tr>
+                            <th scope="row">@visita.Finca</th>
+                            <td>@visita.Ubicacion</td>
+                            <td>@visita.Hectareas.ToString("0.0###", CultureInfo.InvariantCulture)</td>
+                            <td>@visita.Origen</td>
+                            <td><span class="visitas-estado visitas-estado-@visita.Categoria"><span aria-hidden="true">@visita.Icono</span>@visita.Estado</span></td>
+                            <td><div class="visitas-acciones">
+                                @if (visita.PorAceptar)
+                                {
+                                    <button type="button" class="btn boton-principal" aria-label="Aceptar visita de @visita.Finca" data-accion="aceptar" data-asignacion-id="@visita.IdAsignacion" data-finca-nombre="@visita.Finca">Aceptar</button>
+                                    <button type="button" class="btn boton-peligro visitas-btn-rechazar" aria-label="Rechazar visita de @visita.Finca" data-bs-toggle="modal" data-bs-target="#rechazar-visita-modal" data-asignacion-id="@visita.IdAsignacion" data-finca-nombre="@visita.Finca">Rechazar</button>
+                                }
+                                else if (visita.Categoria == "evaluadas")
+                                {
+                                    <a class="btn boton-secundario" asp-controller="Fincas" asp-action="Detalle" asp-route-id="@visita.FincaId" aria-label="Ver resultado de @visita.Finca">Ver resultado</a>
+                                }
+                                else
+                                {
+                                    <a class="btn boton-secundario" asp-controller="Fincas" asp-action="Detalle" asp-route-id="@visita.FincaId" aria-label="Ver detalle de @visita.Finca">Ver detalle</a>
+                                    <a class="btn boton-principal" asp-controller="Visitas" asp-action="Evaluacion" asp-route-id="@visita.FincaId" aria-label="Evaluar @visita.Finca">Evaluar</a>
+                                }
+                            </div></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+    @if (Model.Visitas.Count == 0)
+    {
+        <aside class="visitas-estado-vacio" role="status">
+            <p>Aún no tienes visitas. Revisa la <a asp-controller="Fincas" asp-action="Index">cola de fincas</a>.</p>
+        </aside>
+    }
+</div>
+
+<div class="modal fade visitas-rechazo-modal" id="rechazar-visita-modal" tabindex="-1" aria-labelledby="rechazo-titulo" aria-describedby="rechazo-finca rechazo-explicacion" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form id="rechazar-visita-form" novalidate>
+                <div class="modal-header"><h2 class="modal-title" id="rechazo-titulo">Rechazar asignación</h2></div>
+                <div class="modal-body">
+                    <p id="rechazo-finca"></p>
+                    <p id="rechazo-explicacion">La finca volverá a la cola como “Pendiente de evaluación”, sin ingeniero asignado. El administrador verá tu nombre, la fecha y el motivo.</p>
+                    <label for="rechazo-motivo">Motivo del rechazo <span class="rechazo-requerido" aria-hidden="true">*</span> <span class="rechazo-obligatorio">(obligatorio)</span></label>
+                    <textarea class="form-control" id="rechazo-motivo" name="motivo" rows="3" required aria-invalid="false" aria-describedby="rechazo-error" placeholder="Explica por qué no puedes realizar esta visita..."></textarea>
+                    <p class="rechazo-error" id="rechazo-error" role="alert" hidden><span aria-hidden="true">ⓘ</span> Ingresa el motivo para poder rechazar la asignación.</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn boton-secundario" type="button" data-bs-dismiss="modal">Cancelar</button>
+                    <button class="btn boton-peligro visitas-btn-rechazar" type="submit">Confirmar rechazo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script src="~/js/comun/peticiones.js" asp-append-version="true"></script>
+    <script src="~/js/cola-fincas.js" asp-append-version="true"></script>
+    <script src="~/js/mis-visitas.js" asp-append-version="true"></script>
+}

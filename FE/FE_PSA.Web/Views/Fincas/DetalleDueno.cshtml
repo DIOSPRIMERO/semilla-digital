@@ -1,0 +1,92 @@
+@{
+    ViewData["Title"] = "Detalle de finca";
+    Layout = "_LayoutAdmin";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/caparazones.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/dueno.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/galeria-fotos.css" asp-append-version="true" />
+}
+@section Scripts {
+    <partial name="_RecursosMapa" />
+    <script src="~/js/comun/peticiones.js"></script>
+    <script src="~/js/comun/tablas.js"></script>
+    <script src="~/js/comun/datosfinca.js"></script>
+    <script src="~/js/comun/galeriafotos.js" asp-append-version="true"></script>
+    <script src="~/js/pages/fincas/detallefinca.js"></script>
+}
+
+<div class="container py-4">
+    <div id="divErrorDetalle" class="alert alert-danger d-none" role="alert"></div>
+
+    <div id="divFincaNoEncontrada" class="alert alert-warning d-none" role="alert">
+        No se encontró la finca. <a asp-controller="Fincas" asp-action="MisFincas">Volver a Mis fincas</a>
+    </div>
+
+    <div id="divDetalleFinca" class="d-none">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <div class="d-flex align-items-center gap-3 flex-wrap">
+                <h1 id="lblNombreFinca" class="titulo-pagina mb-0"></h1>
+                <span id="lblEstadoFinca" class="etiqueta-estado"></span>
+            </div>
+            <div class="d-flex gap-2">
+                <a id="btnCorregirFinca" class="btn boton-principal d-none" href="#" data-url="@Url.Action("Registrar", "Fincas")">Corregir y reenviar</a>
+                <a id="btnVerPagos" class="btn boton-principal d-none" href="#" data-url="@Url.Action("Index", "PagosDueno")">Ver plan de pagos</a>
+            </div>
+        </div>
+
+        <div class="tarjeta p-3 mb-3">
+            <div id="divLineaTiempo" class="linea-tiempo"></div>
+        </div>
+
+        <div class="row g-3 mb-3">
+            <div class="col-12 col-lg-6">
+                <div class="tarjeta p-3 h-100">
+                    <h2 class="dash-subtitulo">Lo que declaraste</h2>
+                    <div id="mapaDetalle" class="mapa-consulta" role="img" aria-label="Mapa con la ubicación de la finca"></div>
+                    <p id="lblUbicacion" class="text-muted small"></p>
+                    <div id="divDeclarado"></div>
+                    <div class="dato-fila"><span class="dato-fila__etiqueta">Comentario</span></div>
+                    <p id="lblComentario" class="fw-semibold mb-0"></p>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-6">
+                <div class="tarjeta p-3 h-100">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                        <h2 class="dash-subtitulo mb-0">Versión técnica del ingeniero</h2>
+                        <span id="lblIngeniero" class="etiqueta-estado d-none"></span>
+                    </div>
+
+                    @* finca sin evaluar *@
+                    <div id="divEvaluacionPendiente" class="dash-alerta dash-alerta--info d-none" role="status">
+                        La evaluación está pendiente. Te avisaremos cuando el ingeniero registre su resultado.
+                    </div>
+
+                    <div id="divEvaluacion" class="d-none">
+                        <p class="mb-2">
+                            Resultado: <span id="lblResultado" class="etiqueta-estado"></span>
+                            <span id="lblFechaEvaluacion" class="text-muted small ms-2"></span>
+                        </p>
+
+                        @* finca rechazada *@
+                        <div id="divMotivoRechazo" class="dash-alerta dash-alerta--error d-none" role="alert"></div>
+
+                        @* datos que el ingeniero corrigió *@
+                        <div id="divTecnico"></div>
+
+                        <h3 class="h6 mt-3">Observaciones del ingeniero</h3>
+                        <p id="lblObservaciones"></p>
+
+                        <partial name="_GaleriaFotos" view-data='new ViewDataDictionary(ViewData) { { "IdGaleria", "galeriaEvidencias" }, { "TituloGaleria", "Fotos de evidencia" } }' />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="divTarjetaFotos" class="tarjeta p-3">
+            <partial name="_GaleriaFotos" />
+        </div>
+    </div>
+</div>

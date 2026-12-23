@@ -1,0 +1,46 @@
+/* dashboards por rol: colores tomados de site.css */
+.dash-alerta {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem;
+    padding: .75rem 1rem; border: 1px solid; border-radius: .5rem; font-weight: 600; margin-bottom: 1rem;
+}
+.dash-alerta--info { background: rgba(13, 110, 253, 0.08); color: var(--color-blue); border-color: var(--color-blue); }
+.dash-alerta--error { background: rgba(176, 42, 55, 0.08); color: var(--color-danger); border-color: var(--color-danger); }
+
+.dash-kpi { padding: 1rem 1.25rem; height: 100%; }
+.dash-kpi__etiqueta { font-size: .85rem; color: var(--color-text-secondary); margin: 0; }
+.dash-kpi__valor { font-size: 1.9rem; font-weight: 700; color: var(--color-text); margin: 0; }
+
+.dash-subtitulo { font-size: 1.1rem; font-weight: 700; color: var(--color-text); margin-bottom: .75rem; }
+.dash-accesos { display: grid; gap: .75rem; }
+
+.dash-estado { display: inline-block; padding: .15rem .6rem; border: 1px solid; border-radius: 999px; font-size: .8rem; font-weight: 600; }
+.dash-estado--activa { background: rgba(20, 108, 67, 0.1); color: var(--color-success); border-color: var(--color-success); }
+.dash-estado--rechazada { background: rgba(176, 42, 55, 0.08); color: var(--color-danger); border-color: var(--color-danger); }
+.dash-estado--pendiente, .dash-estado--asignada { background: rgba(13, 110, 253, 0.08); color: var(--color-blue); border-color: var(--color-blue); }
+.dash-estado--evaluacion { background: rgba(138, 90, 0, 0.1); color: var(--color-warning); border-color: var(--color-warning); }
+
+.dash-alerta--aviso { background: rgba(138, 90, 0, 0.1); color: var(--color-warning); border-color: var(--color-warning); }
+.tabla-datos .fila-total td { font-weight: 700; }
+
+/* Cuenta de ingeniero pendiente de aprobación */
+.dash-cuenta-pendiente {
+    max-width: 560px;
+}
+
+.dash-cuenta-pendiente__icono {
+    font-size: 2.5rem;
+    color: var(--color-warning);
+    line-height: 1;
+    margin-bottom: 0.75rem;
+}
+
+.dash-boton-peligro {
+    background: var(--color-danger);
+    border-color: var(--color-danger);
+    color: var(--color-white);
+}
+
+.dash-boton-peligro:hover {
+    filter: brightness(0.92);
+    color: var(--color-white);
+}

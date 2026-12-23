@@ -1,0 +1,23 @@
+/* galería de fotografías de una finca (parcial _GaleriaFotos); no depende del tema de ningún rol */
+.galeria-fotos__titulo { font-size: 1.1rem; margin-bottom: 4px; }
+.galeria-fotos__vacio { font-size: 14px; color: var(--color-text-muted, #6c757d); margin: 16px 0 0; }
+.galeria-fotos__lista { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.galeria-fotos__vacio[hidden], .galeria-fotos__lista[hidden], .galeria-fotos__grande[hidden], .galeria-fotos__marcador[hidden] { display: none; }
+
+.galeria-fotos__item { margin: 0; min-width: 0; }
+.galeria-fotos__miniatura { display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; overflow: hidden; cursor: zoom-in; background: var(--color-bg-alt, #f1f3f5); border: 1px solid var(--color-border, #dee2e6); border-radius: 4px; }
+.galeria-fotos__miniatura:hover, .galeria-fotos__miniatura:focus-visible { border-color: var(--color-blue-action, #0d6efd); outline: 2px solid var(--color-blue-action, #0d6efd); outline-offset: 2px; }
+.galeria-fotos__miniatura img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.galeria-fotos__pie { margin-top: 8px; font-size: 11px; line-height: 18px; color: var(--color-text-muted, #6c757d); }
+
+.galeria-fotos__marcador { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; min-height: 96px; padding: 8px; font-size: 12px; text-align: center; color: var(--color-text-muted, #6c757d); background: var(--color-bg-alt, #f1f3f5); }
+.galeria-fotos__marcador--grande { min-height: 320px; border: 1px solid var(--color-border, #dee2e6); border-radius: 4px; }
+.galeria-fotos__grande { display: block; max-width: 100%; max-height: 70vh; margin: 0 auto; }
+.galeria-fotos__texto { font-size: 12px; color: var(--color-text-muted, #6c757d); }
+
+@media (max-width: 991px) {
+    .galeria-fotos__lista { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 575px) {
+    .galeria-fotos__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}

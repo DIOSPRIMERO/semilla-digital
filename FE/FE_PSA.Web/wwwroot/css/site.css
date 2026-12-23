@@ -1,0 +1,281 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+html {
+  scroll-behavior: smooth;
+}
+:root {
+  --color-green: #788900;
+  --color-green-light: rgba(120, 137, 0, 0.15);
+  --color-brown: #794E12;
+  --color-background: #F4F5F7;
+  --color-beige: #EBE3D9;
+  --color-white: #FFFFFF;
+  --color-border: #D5D9DE;
+  --color-text: #212529;
+  --color-text-secondary: #6C757D;
+  --color-blue: #0D6EFD;
+  --color-success: #146C43;
+  --color-warning: #8A5A00;
+  --color-danger: #B02A37;
+
+  --font-main: Inter, Arial, Helvetica, sans-serif;
+  --header-height: 56px;
+  --footer-height: 64px;
+  --radius-card: 10px;
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-main);
+  color: var(--color-text);
+  background: var(--color-background);
+  line-height: 1.5;
+}
+
+a {
+  color: var(--color-brown);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.container {
+  width: min(1200px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+/* Importación de tipografía Inter */
+
+:root {
+  /* Paleta de Colores Semilla Digital / PSA */
+  --color-bg-base: #F9F7F4;
+  --color-bg-alt: #F4F5F7;
+  --color-card-bg: #FFFFFF;
+  --color-card-border: #D5D9DE;
+
+  --color-brand-primary: #788900;
+  --color-header-footer-bg: rgba(120, 137, 0, 0.15);
+  --color-primary: #794E12;
+
+  --color-text-main: #794E12;
+  --color-text-dark: #212529;
+  --color-text-muted: #6C757D;
+  --color-blue-action: #0D6EFD;
+
+  /* Estados */
+  --color-success: #146C43;
+  --color-warning: #8A5A00;
+  --color-danger: #B02A37;
+
+  /* Tipografía (1rem = 16px) */
+  --font-family-base: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-size-brand: 1.25rem;       /* 20px */
+  --font-size-title: 1.5rem;         /* 24px */
+  --font-size-subtitle: 1.125rem;/* 16px - 18px */
+  --font-size-body: 0.875rem;        /* 14px */
+  --font-size-small: 0.8125rem;/* 12px - 13px */
+  --font-size-kpi: 1.75rem;          /* 28px */
+}
+
+body {
+  font-family: var(--font-family-base);
+  background-color: var(--color-bg-base);
+  color: var(--color-text-dark);
+  font-size: var(--font-size-body);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+/* Header de 56px */
+.app-header {
+  height: 56px;
+  background-color: var(--color-header-footer-bg);
+  display: flex;
+  align-items: center;
+  padding: 0 1.5rem;
+}
+
+.app-header .brand-title {
+  font-size: var(--font-size-brand);
+  font-weight: 700;
+  color: var(--color-text-main);
+  text-decoration: none;
+}
+
+/* Navegación Pública */
+.nav-public-list {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  color: var(--color-text-dark);
+  text-decoration: none;
+  font-weight: 400;
+  padding-bottom: 2px;
+}
+
+.nav-link.active {
+  font-weight: 700;
+  border-bottom: 2px solid var(--color-text-main);
+}
+
+.btn-login {
+  background-color: var(--color-brown);
+  color: #ffffff;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Footer de 64px */
+.app-footer {
+  height: 64px;
+  background-color: var(--color-header-footer-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+}
+
+/* Componentes de Tarjetas */
+.card-custom {
+  background-color: var(--color-card-bg);
+  border: 1px solid var(--color-card-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+/* Etiquetas de Estado con Accesibilidad */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: var(--font-size-small);
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+}
+
+.status-badge.pending { color: var(--color-warning); }
+.status-badge.approved { color: var(--color-success); }
+.status-badge.rejected { color: var(--color-danger); }
+
+/* Misión, Visión, Valores */
+.card-empresa {
+  background-color: #D2D8B3; /* Tono verde/beige claro de los mockups */
+  border-radius: 18px;
+  padding: 2.5rem;
+  border: none;
+  min-height: 180px;
+}
+.card-empresa.card-vision {
+  background-color: #F9F8F6; /* Fondo blanco/crema */
+}
+.card-empresa.card-valores {
+  background-color: #D7C9BD; /* Tono café claro */
+}
+
+/* Equipo */
+.team-avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 2px solid var(--color-brand-primary);
+  /* iniciales de la persona */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-brand-primary);
+}
+
+/* Línea de tiempo (Nuestra Forma de Trabajo) */
+.timeline-container {
+  position: relative;
+  padding: 2rem 0;
+}
+.timeline-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 95%;
+  height: 3px;
+  background-color: #8C9B27;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+.timeline-card {
+  background: #FFFFFF;
+  border: 1px solid #EAEAEA;
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+/* jerarquía tipográfica del sistema */
+.titulo-pagina { font-size: var(--font-size-title); font-weight: 700; }
+.dash-subtitulo { font-size: var(--font-size-subtitle); font-weight: 700; }
+.form-label, .etiqueta-campo, .table thead th { font-size: var(--font-size-small); font-weight: 600; }
+
+/* Símbolos de estado: el estado no depende solo del color (accesibilidad) */
+.dueno-estado-asignada::before { content: "→ "; }
+.dueno-estado-en-evaluacion::before { content: "◷ "; }
+.dueno-estado-aprobada::before,
+.dueno-estado-activa::before { content: "✓ "; }
+.dueno-estado-rechazada::before,
+.dueno-estado-inactiva::before { content: "✕ "; }
+.etiqueta-modificado:not(.estado-modificado)::before { content: "⚠ "; }
+.dash-estado--activa::before { content: "✓ "; }
+.dash-estado--rechazada::before { content: "✕ "; }
+.dash-estado--pendiente::before { content: "● "; }
+.dash-estado--asignada::before { content: "→ "; }
+.dash-estado--evaluacion::before { content: "◷ "; }
+
+/* Volver con borde de botón aunque la pantalla no cargue caparazones.css (por ejemplo Mi perfil) */
+[data-volver].boton-secundario { background-color: var(--color-card-bg); border-color: var(--color-blue-action); color: var(--color-blue-action); }
+[data-volver].boton-secundario:hover { background-color: rgba(13, 110, 253, 0.08); color: var(--color-blue-action); }
+
+/* en pantallas pequeñas el logo ocupa su propia línea junto al botón del menú */
+@media (max-width: 991.98px) {
+    .navbar .navbar-brand.position-absolute { position: static !important; margin-left: 0 !important; }
+    .navbar .navbar-brand img { height: 72px !important; }
+    .navbar > .container { min-height: 0 !important; }
+}

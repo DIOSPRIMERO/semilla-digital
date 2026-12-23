@@ -1,0 +1,79 @@
+@{
+    ViewData["Title"] = "Reporte de auditoría";
+    Layout = "_LayoutAdmin";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/caparazones.css" asp-append-version="true" />
+}
+@section Scripts {
+    <script src="~/js/comun/mensajes.js"></script>
+    <script src="~/js/comun/tablas.js"></script>
+    <script src="~/js/comun/peticiones.js" asp-append-version="true"></script>
+    <script src="~/js/pages/reportes/reporteauditoria.js" asp-append-version="true"></script>
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <h1 class="titulo-pagina mb-0">Reportes</h1>
+        <span class="etiqueta-estado estado-inactivo">Solo lectura</span>
+    </div>
+
+    <ul class="nav pestanas border-bottom mb-3">
+        <li class="nav-item">
+            <a class="nav-link" asp-controller="Reportes" asp-action="ReporteFinanciero">Financiero</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link active" aria-current="page" asp-controller="Reportes" asp-action="ReporteAuditoria">Auditoría</a>
+        </li>
+    </ul>
+
+    <div id="divMensajes" class="alert d-none" role="alert" aria-live="polite"></div>
+
+    <form id="frmFiltrosAuditoria" class="tarjeta p-3 mb-3" novalidate>
+        <div class="row g-3">
+            <div class="col-12 col-md-3">
+                <label for="txtFechaDesde" class="etiqueta-campo form-label">Fecha desde</label>
+                <input id="txtFechaDesde" type="date" class="form-control" />
+            </div>
+            <div class="col-12 col-md-3">
+                <label for="txtFechaHasta" class="etiqueta-campo form-label">Fecha hasta</label>
+                <input id="txtFechaHasta" type="date" class="form-control" aria-describedby="lblErrorFechaHasta" />
+                <div id="lblErrorFechaHasta" class="invalid-feedback mensaje-error"></div>
+            </div>
+            <div class="col-12 col-md-3">
+                <label for="ddUsuario" class="etiqueta-campo form-label">Usuario</label>
+                <select id="ddUsuario" class="form-select"><option value="">Todos</option></select>
+            </div>
+            <div class="col-12 col-md-3">
+                <label for="ddTipoAccion" class="etiqueta-campo form-label">Tipo de acción</label>
+                <select id="ddTipoAccion" class="form-select"><option value="">Todas</option></select>
+            </div>
+        </div>
+    </form>
+
+    <div class="tarjeta p-3 mb-3">
+        <div class="table-responsive">
+            <table id="tblAuditoria" class="table tabla-datos">
+                <thead>
+                    <tr>
+                        <th scope="col">Fecha y hora</th>
+                        <th scope="col">Usuario</th>
+                        <th scope="col">Rol</th>
+                        <th scope="col">Acción</th>
+                        <th scope="col">Finca o dato afectado</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+            <span id="lblPaginacionAuditoria" class="paginacion__texto"></span>
+            <div class="d-flex gap-2">
+                <button id="btnAnteriorAuditoria" type="button" class="btn btn-sm boton-secundario">‹ Anterior</button>
+                <button id="btnSiguienteAuditoria" type="button" class="btn btn-sm boton-secundario">Siguiente ›</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="divAuditoriaVacia" class="estado-vacio p-3 d-none">No hay actividad con esos filtros</div>
+</div>

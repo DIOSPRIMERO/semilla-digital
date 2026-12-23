@@ -1,0 +1,26 @@
+﻿@{
+    Layout = "_LayoutBase";
+}
+
+@section Navbar {
+    @if (IsSectionDefined("Navbar"))
+    {
+        @await RenderSectionAsync("Navbar", required: false)
+    }
+    else
+    {
+        <!-- Navbar por defecto en caso de que la vista no defina uno -->
+        <partial name="_NavbarPublic" />
+    }
+}
+
+@RenderBody()
+
+@section Scripts {
+    @await RenderSectionAsync("Scripts", required: false)
+}
+
+@* estilos propios de cada pantalla, igual que los scripts *@
+@section Styles {
+    @await RenderSectionAsync("Styles", required: false)
+}

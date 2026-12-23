@@ -1,0 +1,76 @@
+@{
+    Layout = "_LayoutPublic";
+    ViewData["Title"] = "Ingresar Token";
+    ViewData["Subtitulo"] = "Ingrese el código recibido en su correo y defina su nueva contraseña.";
+    ViewData["BodyClass"] = "bg-light";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/seguridad.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/resumen-validacion.css" asp-append-version="true" />
+}
+@section Scripts {
+    <partial name="_ConfiguracionApi" />
+    <script src="~/js/comun/configuracion.js" asp-append-version="true"></script>
+    <script src="~/js/comun/resumenvalidacion.js" asp-append-version="true"></script>
+    <script src="~/js/comun/mensajes.js" asp-append-version="true"></script>
+    <script src="~/js/pages/account/validartoken.js" asp-append-version="true"></script>
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-5">
+            <div class="card shadow-sm border-0 rounded-4 p-4 p-md-5 bg-white">
+                <h1 class="titulo-acceso h4 fw-bold text-center mb-2">@ViewData["Title"]</h1>
+                <p class="subtitulo-acceso text-center mb-4">@ViewData["Subtitulo"]</p>
+
+                <div id="divMensajes" class="alert d-none text-start" role="alert" aria-live="polite"></div>
+
+                <form id="frmValidarToken" class="text-start" novalidate>
+                    <partial name="_ResumenValidacion" />
+                    <div class="mb-3">
+                        <label for="txtCorreo" class="form-label etiqueta-campo">Correo electrónico:</label>
+                        <input id="txtCorreo" type="email" class="form-control" placeholder="usuario@correo.com" maxlength="254" autocomplete="email" aria-describedby="lblErrorCorreo" />
+                        <div id="lblErrorCorreo" class="mensaje-error"></div>
+                    </div>
+
+                    <div class="mb-2">
+                        <label for="txtCodigo" class="form-label etiqueta-campo">Token de verificación:</label>
+                        <input id="txtCodigo" type="text" class="form-control campo-codigo" placeholder="Ej: 123456" maxlength="6" inputmode="numeric" autocomplete="one-time-code" aria-describedby="lblTiempoRestante lblErrorCodigo" />
+                        <div id="lblErrorCodigo" class="mensaje-error"></div>
+                    </div>
+                    <p id="lblTiempoRestante" class="texto-ayuda mb-3" aria-live="polite"></p>
+
+                    @* S2.07 paso 1: primero se valida el código *@
+                    <button id="btnValidarCodigo" type="submit" class="btn btn-auth w-100 py-2 mb-2">Validar código</button>
+
+                    @* S2.07 paso 2: la contraseña se pide cuando el código ya es correcto *@
+                    <div id="divPasoClave" class="d-none">
+                        <div class="mb-3">
+                            <label for="txtClaveNueva" class="form-label etiqueta-campo">Nueva contraseña:</label>
+                            <input id="txtClaveNueva" type="password" class="form-control" placeholder="••••••••••••" maxlength="128" autocomplete="new-password" aria-describedby="lblAyudaClave lblErrorClaveNueva" />
+                            <div id="lblAyudaClave" class="texto-ayuda">Al menos 8 caracteres, con una mayúscula, una minúscula y un número.</div>
+                            <div id="lblErrorClaveNueva" class="mensaje-error"></div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="txtConfirmacionClave" class="form-label etiqueta-campo">Confirmar contraseña:</label>
+                            <input id="txtConfirmacionClave" type="password" class="form-control" placeholder="••••••••••••" maxlength="128" autocomplete="new-password" aria-describedby="lblErrorConfirmacionClave" />
+                            <div id="lblErrorConfirmacionClave" class="mensaje-error"></div>
+                        </div>
+
+                        <button id="btnRestablecerContrasena" type="submit" class="btn btn-auth w-100 py-2 mb-2">Restablecer Contraseña</button>
+                    </div>
+                    <button id="btnSolicitarCodigo" type="button" class="btn btn-outline-secondary w-100 py-2 mb-3">Solicitar un token nuevo</button>
+
+                    <div class="text-center">
+                        <a id="lnkCancelar" class="enlace-auth" asp-controller="Account" asp-action="Login">Cancelar</a>
+                    </div>
+                </form>
+
+                <div class="text-center">
+                    <a id="lnkIniciarSesion" class="enlace-auth fw-bold d-none" asp-controller="Account" asp-action="Login">Ir a iniciar sesión</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

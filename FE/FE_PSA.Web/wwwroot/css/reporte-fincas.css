@@ -1,0 +1,49 @@
+.cola-fincas-shell .reporte-fincas { padding-bottom: 20px; }
+.cola-fincas-shell .reporte-filtros { display: grid; grid-template-columns: 220px 220px 176px 100px; align-items: end; gap: 20px; padding: 14px 20px; }
+.cola-fincas-shell .reporte-filtros > div, .cola-fincas-shell .reporte-filtros fieldset { min-width: 0; }
+.cola-fincas-shell .reporte-filtros fieldset { margin: 0; }
+.cola-fincas-shell .reporte-filtros legend, .cola-fincas-shell .reporte-filtros > div > label { float: none; display: block; width: auto; margin: 0 0 4px; color: var(--color-text-dark); font-size: 12px; line-height: 18px; font-weight: 600; }
+.cola-fincas-shell .reporte-periodos { display: flex; align-items: center; gap: 24px; min-height: 40px; }
+.cola-fincas-shell .reporte-periodos label { display: flex; align-items: center; gap: 5px; font-size: 14px; line-height: 22px; cursor: pointer; }
+.cola-fincas-shell .reporte-periodos input { margin: 0; }
+.cola-fincas-shell .reporte-periodos input:focus-visible { outline: 3px solid color-mix(in srgb, var(--color-brand-primary) 65%, var(--color-text-dark)); outline-offset: 3px; }
+.cola-fincas-shell .reporte-filtros select { min-height: 40px; font-size: 14px; line-height: 22px; padding: 7px 36px 7px 12px; border: 1px solid var(--color-border); border-radius: 5px; }
+.cola-fincas-shell .reporte-filtros > .btn { min-height: 40px; font-size: 14px; line-height: 22px; padding: 7px 20px; }
+.cola-fincas-shell .reporte-indicadores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+.cola-fincas-shell .reporte-indicador { padding: 16px 20px; margin: 0; }
+.cola-fincas-shell .reporte-indicador h2 { font-size: 12px; line-height: 20px; font-weight: 400; color: var(--color-text-muted); margin: 0; }
+.cola-fincas-shell .reporte-indicador p { font-size: 32px; line-height: 38px; font-weight: 700; margin: 0; }
+.cola-fincas-shell .reporte-resultados { padding: 16px 20px 24px; }
+.cola-fincas-shell .reporte-table-scroll { max-width: 100%; overflow-x: auto; }
+.cola-fincas-shell .reporte-table { width: 100%; min-width: 1000px; table-layout: fixed; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+.cola-fincas-shell .reporte-col-finca { width: 18%; }
+.cola-fincas-shell .reporte-col-provincia, .cola-fincas-shell .reporte-col-canton, .cola-fincas-shell .reporte-col-distrito { width: 13%; }
+.cola-fincas-shell .reporte-col-hectareas { width: 9%; }
+.cola-fincas-shell .reporte-col-evaluacion { width: 15%; }
+.cola-fincas-shell .reporte-col-resultado { width: 19%; }
+.cola-fincas-shell .reporte-table th, .cola-fincas-shell .reporte-table td { padding: 10px 14px; text-align: left; vertical-align: middle; }
+.cola-fincas-shell .reporte-table thead { background: var(--color-bg-alt); }
+.cola-fincas-shell .reporte-table thead th { font-size: 12px; line-height: 18px; font-weight: 600; height: 40px; color: var(--color-text-dark); border-block: 1px solid var(--color-card-border); }
+.cola-fincas-shell .reporte-table thead th:first-child { border-left: 1px solid var(--color-card-border); }
+.cola-fincas-shell .reporte-table thead th:last-child { border-right: 1px solid var(--color-card-border); }
+.cola-fincas-shell .reporte-table tbody tr { height: 50px; border-bottom: 1px solid var(--color-card-border); }
+.cola-fincas-shell .reporte-table tbody th { font-weight: 400; }
+.cola-fincas-shell .reporte-resultado { display: inline-flex; align-items: center; gap: 4px; padding: 1px 10px; border: 1px solid; border-radius: 20px; min-height: 26px; font-size: 12px; line-height: 20px; font-weight: 600; white-space: nowrap; }
+.cola-fincas-shell .reporte-aprobada { color: var(--color-success); background: color-mix(in srgb, var(--color-success) 9%, var(--color-card-bg)); border-color: var(--color-success); }
+.cola-fincas-shell .reporte-rechazada { color: var(--color-danger); background: color-mix(in srgb, var(--color-danger) 6%, var(--color-card-bg)); border-color: var(--color-danger); }
+.cola-fincas-shell .reporte-conteo { margin: 4px 0 0; color: var(--color-text-muted); font-size: 14px; line-height: 22px; }
+.cola-fincas-shell .reporte-vacio { min-height: 60px; }
+@media (max-width: 991px) {
+    .cola-fincas-shell .reporte-filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+}
+@media (max-width: 600px) {
+    .cola-fincas-shell .reporte-filtros { padding: 16px; }
+    .cola-fincas-shell .reporte-filtros fieldset { grid-column: 1 / -1; }
+    .cola-fincas-shell .reporte-filtros > .btn { grid-column: 1 / -1; min-height: 44px; }
+    .cola-fincas-shell .reporte-indicadores { gap: 8px; }
+    .cola-fincas-shell .reporte-indicador { padding: 12px 8px; }
+    .cola-fincas-shell .reporte-indicador h2 { font-size: 11px; }
+    .cola-fincas-shell .reporte-indicador p { font-size: 28px; line-height: 34px; }
+    .cola-fincas-shell .reporte-resultados { padding: 12px 12px 20px; }
+    .cola-fincas-shell .reporte-conteo { font-size: 12px; }
+}
