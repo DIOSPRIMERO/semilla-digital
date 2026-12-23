@@ -1,0 +1,31 @@
+# SQL Server local para desarrollo. La clave de sa sale del archivo .env (ver .env.example).
+services:
+  sql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Developer"
+      MSSQL_SA_PASSWORD: ${SA_PASSWORD:?Copie .env.example a .env y ponga una clave}
+    ports:
+      - "${PUERTO_SQL:-14333}:1433"
+    volumes:
+      - semilla-datos:/var/opt/mssql
+    restart: unless-stopped
+
+  # crea la base, instala los procedimientos y termina
+  instalar:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64
+    depends_on:
+      - sql
+    environment:
+      SA_PASSWORD: ${SA_PASSWORD:?Copie .env.example a .env y ponga una clave}
+      DATOS_DEMO: ${DATOS_DEMO:-si}
+    volumes:
+      - ./BE/Database:/base:ro
+    entrypoint: ["/bin/bash", "/base/instalar.sh"]
+    restart: "no"
+
+volumes:
+  semilla-datos:

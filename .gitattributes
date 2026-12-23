@@ -1,0 +1,3 @@
+* text=auto
+# el script corre dentro del contenedor de Linux
+*.sh text eol=lf

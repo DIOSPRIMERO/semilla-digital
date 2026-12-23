@@ -1,0 +1,16 @@
+# compilación
+bin/
+obj/
+publish/
+TestResults/
+
+# editores
+.vs/
+.vscode/
+.idea/
+*.user
+.DS_Store
+
+# configuración local con claves
+.env
+appsettings.*.local.json
