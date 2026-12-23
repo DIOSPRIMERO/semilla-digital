@@ -1,0 +1,20 @@
+<Solution>
+  <Folder Name="/BE/">
+    <Project Path="BE/API/API.csproj" />
+    <Project Path="BE/AppLogic/AppLogic.csproj" />
+    <Project Path="BE/DataAccess/DataAccess.csproj" />
+    <Project Path="BE/DTO/DTO.csproj" />
+  </Folder>
+  <Folder Name="/BE/Pruebas/">
+    <Project Path="BE/Pruebas/Pruebas.csproj" />
+    <Project Path="BE/Pruebas.Integracion/Pruebas.Integracion.csproj" />
+  </Folder>
+  <Folder Name="/FE/">
+    <Project Path="FE/FE_PSA.Web/FE_PSA.Web.csproj" />
+  </Folder>
+  <Folder Name="/Repositorio/">
+    <File Path="README.md" />
+    <File Path="docker-compose.yml" />
+    <File Path=".env.example" />
+  </Folder>
+</Solution>
