@@ -205,6 +205,42 @@ EXEC #RegistrarFinca N'luis.vargas@example.com', N'Monteverde Norte', 9.75, 10.4
     N'Alajuela', N'San Carlos', N'Pital', 'Inclinada', 1, 2, 'BosquePrimario', N'Conservación', N'Colinda con una zona protegida.', @Finca OUTPUT;
 EXEC #RegistrarFinca N'carmen.solis@example.com', N'Las Palmas', 6.4, 8.960000, -83.460000, N'Costado sur del aeródromo de Palmar',
     N'Puntarenas', N'Osa', N'Palmar', 'Plana', 0, 0, 'Plantacion', N'Agricultura', NULL, @Finca OUTPUT;
+
+-- fotos de ejemplo, ya subidas a Cloudinary (carpeta psa/fincas)
+DECLARE @Archivos TABLE (Clave VARCHAR(20) PRIMARY KEY, PublicId NVARCHAR(500), Url NVARCHAR(2048), Bytes BIGINT);
+INSERT @Archivos VALUES
+    ('quebrada', N'psa/fincas/fnrm4jozdy1onjtxgieb', N'https://res.cloudinary.com/cmg5ms53/image/upload/v1798093308/psa/fincas/fnrm4jozdy1onjtxgieb.jpg', 97479),
+    ('bosque', N'psa/fincas/eqxevg21zpjzj41rttft', N'https://res.cloudinary.com/cmg5ms53/image/upload/v1798093309/psa/fincas/eqxevg21zpjzj41rttft.jpg', 216419),
+    ('lindero', N'psa/fincas/ru8r92vxoqvnxosf9eg3', N'https://res.cloudinary.com/cmg5ms53/image/upload/v1798093309/psa/fincas/ru8r92vxoqvnxosf9eg3.jpg', 205541);
+
+INSERT dbo.FotoDeclaracion (IdDeclaracion, NumeroFoto, PublicIdCloudinary, UrlSegura, NombreArchivo, Formato, TamanoBytes)
+SELECT d.Id, f.NumeroFoto, a.PublicId, a.Url, f.Nombre, 'jpg', a.Bytes
+FROM (VALUES (N'La Esperanza', 1, 'quebrada', N'quebrada.jpg'),
+             (N'La Esperanza', 2, 'bosque', N'bosque.jpg'),
+             (N'La Esperanza', 3, 'lindero', N'lindero.jpg'),
+             (N'El Roble', 1, 'quebrada', N'rio.jpg'),
+             (N'Los Pinos', 1, 'bosque', N'entrada.jpg'),
+             (N'Los Pinos', 2, 'quebrada', N'quebrada.jpg'),
+             (N'San Rafael', 1, 'lindero', N'lindero-norte.jpg'),
+             (N'El Nance', 1, 'bosque', N'bosque.jpg'),
+             (N'Monteverde Norte', 1, 'quebrada', N'naciente.jpg'),
+             (N'Monteverde Norte', 2, 'lindero', N'lindero.jpg')
+     ) AS f(Finca, NumeroFoto, Clave, Nombre)
+JOIN @Archivos AS a ON a.Clave = f.Clave
+JOIN dbo.Propiedad AS p ON p.Nombre = f.Finca
+JOIN dbo.DeclaracionDueno AS d ON d.IdPropiedad = p.Id;
+
+INSERT dbo.Evidencia (IdVersionTecnica, TipoEvidencia, PublicIdCloudinary, UrlSegura, NombreArchivo, Formato, TamanoBytes, Observacion)
+SELECT v.Id, 'Fotografia', a.PublicId, a.Url, f.Nombre, 'jpg', a.Bytes, f.Observacion
+FROM (VALUES (N'La Esperanza', 'bosque', N'zona-alta.jpg', N'Bosque primario en la zona alta'),
+             (N'La Esperanza', 'quebrada', N'quebrada-visita.jpg', N'Quebrada dentro del terreno'),
+             (N'Los Pinos', 'lindero', N'lindero-visita.jpg', N'Lindero sin cobertura de bosque')
+     ) AS f(Finca, Clave, Nombre, Observacion)
+JOIN @Archivos AS a ON a.Clave = f.Clave
+JOIN dbo.Propiedad AS p ON p.Nombre = f.Finca
+JOIN dbo.DeclaracionDueno AS d ON d.IdPropiedad = p.Id
+JOIN dbo.AsignacionVisita AS s ON s.IdDeclaracion = d.Id
+JOIN dbo.VersionTecnica AS v ON v.IdAsignacion = s.Id;
 GO
 
 /* ---------------------------------------------------------------------
@@ -223,12 +259,14 @@ JOIN (VALUES (N'La Esperanza',128),(N'El Roble',95),(N'Río Claro',20),(N'Los Pi
 -- declaración el primer día, visita al segundo y decisión al tercero
 UPDATE p SET FechaRegistro = DATEADD(DAY, -x.Dias, p.FechaRegistro) FROM dbo.Propiedad AS p JOIN @Dias AS x ON x.IdPropiedad = p.Id;
 UPDATE d SET FechaEnvio = DATEADD(DAY, -x.Dias, d.FechaEnvio) FROM dbo.DeclaracionDueno AS d JOIN @Dias AS x ON x.IdPropiedad = d.IdPropiedad;
+UPDATE f SET FechaCarga = d.FechaEnvio FROM dbo.FotoDeclaracion AS f JOIN dbo.DeclaracionDueno AS d ON d.Id = f.IdDeclaracion;
 UPDATE a SET FechaAsignacion = DATEADD(DAY, 1 - x.Dias, a.FechaAsignacion), FechaRespuesta = DATEADD(DAY, 1 - x.Dias, a.FechaRespuesta),
     FechaVisitaReal = DATEADD(DAY, 2 - x.Dias, a.FechaVisitaReal)
 FROM dbo.AsignacionVisita AS a JOIN dbo.DeclaracionDueno AS d ON d.Id = a.IdDeclaracion JOIN @Dias AS x ON x.IdPropiedad = d.IdPropiedad;
 UPDATE v SET FechaEvaluacion = DATEADD(DAY, 2 - x.Dias, v.FechaEvaluacion)
 FROM dbo.VersionTecnica AS v JOIN dbo.AsignacionVisita AS a ON a.Id = v.IdAsignacion
 JOIN dbo.DeclaracionDueno AS d ON d.Id = a.IdDeclaracion JOIN @Dias AS x ON x.IdPropiedad = d.IdPropiedad;
+UPDATE e SET FechaCarga = v.FechaEvaluacion FROM dbo.Evidencia AS e JOIN dbo.VersionTecnica AS v ON v.Id = e.IdVersionTecnica;
 
 UPDATE r SET FechaHora = DATEADD(DAY, y.Corrimiento, r.FechaHora)
 FROM dbo.RegistroAuditoria AS r

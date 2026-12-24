@@ -46,17 +46,35 @@ Ejemplo de `@FotosJson`:
 
 ## 4. Configuración
 
-La cuenta sale de la configuración del FE (`Cloudinary:CloudName` y `Cloudinary:UploadPreset`), que son valores
-públicos del widget. Los límites están en `wwwroot/js/comun/configuracion.js`: `CLOUDINARY_MAX_FOTOS`,
-`CLOUDINARY_MAX_BYTES` y `CLOUDINARY_FORMATOS`.
+Cada quien usa su propia cuenta de Cloudinary (el plan gratuito alcanza y no pide tarjeta).
 
-El preset debe ser "Unsigned" y permitir solo JPG, JPEG y PNG.
+1. En Cloudinary, abrir Settings > Upload > Upload Presets > Add Upload Preset y crear un preset con:
+
+   | Ajuste | Valor |
+   |---|---|
+   | Signing mode | Unsigned |
+   | Asset folder | `psa/fincas` |
+   | Disallow public ID | activado |
+   | Prepend a path to the public ID | Use the initial asset folder path |
+   | Allowed formats (Optimize and Deliver) | `jpg,jpeg,png` |
+
+2. Guardar el nombre de la nube y el del preset fuera del repositorio:
+
+   ```bash
+   dotnet user-secrets --project FE/FE_PSA.Web set "Cloudinary:CloudName" "SU_NUBE"
+   dotnet user-secrets --project FE/FE_PSA.Web set "Cloudinary:UploadPreset" "SU_PRESET"
+   ```
+
+3. Reiniciar el sitio. Las fotos que se suban quedan en Cloudinary, en Assets > Folders > `psa` > `fincas`.
+
+Sin esta configuración el sistema funciona y muestra las fotos ya guardadas, pero no permite subir nuevas.
+Los límites están en `wwwroot/js/comun/configuracion.js`: `CLOUDINARY_MAX_FOTOS`, `CLOUDINARY_MAX_BYTES` y `CLOUDINARY_FORMATOS`.
 
 Seguridad:
 
 - El API Secret de Cloudinary nunca va en el frontend ni en el repositorio.
-- Cualquiera que conozca el nombre de la nube y el preset puede subir archivos; por eso el preset
-  limita los formatos y la carpeta.
+- La nube y el preset llegan al navegador porque el widget los necesita, y con ellos cualquiera puede subir archivos a la cuenta.
+  Por eso no se publican en el repositorio, y el preset limita los formatos y la carpeta.
 - El límite de 5 MB lo aplica el widget en el navegador. Cloudinary no ofrece ese ajuste en la
   pantalla del preset, así que no se refuerza desde el servidor de Cloudinary.
 
@@ -118,9 +136,7 @@ dentro del componente (`role="alert"`). No se usan ventanas emergentes del naveg
 
 Quitar una foto de la lista no la borra de Cloudinary: con un preset sin firma el navegador no puede borrar.
 
-## 8. Pendiente
+## 8. Fotos de ejemplo
 
-- Los envíos de las pantallas todavía son de demostración. Al conectarlos al API, el cuerpo debe
-  incluir `cargaFotos.obtenerFotos()` como `FotosJson`.
-- Las fotos que ya estén guardadas (evaluación, reenvío) se mostrarán con `establecerFotos` cuando el
-  API las devuelva con las 5 claves.
+`BE/Database/Base/03_datos_demo.sql` pone fotos de ejemplo en las fincas de demostración. Son tres imágenes que ya están
+en Cloudinary, así que se ven sin configurar nada.
