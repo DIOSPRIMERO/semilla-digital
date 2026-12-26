@@ -4,10 +4,10 @@ using DTO;
 
 namespace AppLogic
 {
-    // task 80: consulta Open-Meteo con las coordenadas de la finca (servicio gratuito, sin clave)
+    // consulta Open-Meteo con las coordenadas de la finca (servicio gratuito, sin clave)
     public class ClimaConnector
     {
-        // CA2: si el servicio no responde en 10 segundos se corta la consulta
+        // si el servicio no responde en 10 segundos se corta la consulta
         private static readonly HttpClient _http = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
 
         private const string UrlClima = "https://api.open-meteo.com/v1/forecast?latitude={0}&longitude={1}&current=temperature_2m,relative_humidity_2m,precipitation,weather_code";

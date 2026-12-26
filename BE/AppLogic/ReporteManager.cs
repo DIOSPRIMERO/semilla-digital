@@ -3,7 +3,7 @@ using DTO;
 
 namespace AppLogic
 {
-    // task 131: reporte del ingeniero con filtro mensual o anual
+    // reporte del ingeniero con filtro mensual o anual
     public class ReporteManager
     {
         public List<FincaReporte> ObtenerReporteIngeniero(int idCuentaIngeniero, string? periodo, int? mes, int anio)

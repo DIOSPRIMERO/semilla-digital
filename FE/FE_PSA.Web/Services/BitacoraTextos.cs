@@ -73,7 +73,7 @@ namespace FE_PSA.Web.Services
 
         public static string Rol(string nombre) => Roles.TryGetValue(nombre, out var texto) ? texto : nombre;
 
-        // la finca o el dato afectado (PBI 46 CA2)
+        // la finca o el dato afectado
         public static string Entidad(RegistroBitacoraApi registro)
         {
             if (registro.IdPropiedad.HasValue)

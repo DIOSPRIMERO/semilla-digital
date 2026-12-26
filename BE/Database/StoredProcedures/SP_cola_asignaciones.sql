@@ -17,7 +17,7 @@
      Aceptar            -> Aceptada
      Declinar           -> Declinada + MotivoCierre              Propiedad: PendienteEvaluacion
      Reasignar (admin)  -> actual Cancelada + nueva Administrativa  Propiedad: Asignada
-                           (se permite tambien con la visita iniciada, PBI 129)
+                           (se permite tambien con la visita iniciada)
      (Inicio de visita: Aceptada -> EnVisita, Propiedad: EnEvaluacion; evento distinto de tomar la finca)
 
    Errores 51701 a 51715 (la declaracion usa 516xx):
@@ -33,7 +33,7 @@
    ===================================================================== */
 
 /* ---------------------------------------------------------------------
-   #68 Cola de evaluacion (ingeniero y administrador; el rol lo valida el API)
+   Cola de evaluacion (ingeniero y administrador; el rol lo valida el API)
    --------------------------------------------------------------------- */
 CREATE OR ALTER PROCEDURE dbo.SP_OBTENER_COLA_EVALUACION
     @Provincia NVARCHAR(100) = NULL,
@@ -52,7 +52,7 @@ BEGIN
                  FROM dbo.DeclaracionDueno AS dd
                  WHERE dd.IdPropiedad = p.Id
                  ORDER BY dd.NumeroEnvio DESC) AS d
-    -- ultimo rechazo de la declaracion vigente (PBI 18, CA2)
+    -- ultimo rechazo de la declaracion vigente
     OUTER APPLY (SELECT TOP (1) ar.FechaRespuesta, ar.MotivoCierre, ci.Nombre AS NombreIngeniero
                  FROM dbo.AsignacionVisita AS ar
                  JOIN dbo.CuentaAcceso AS ci ON ci.Id = ar.IdCuentaIngeniero
@@ -71,7 +71,7 @@ END;
 GO
 
 /* ---------------------------------------------------------------------
-   #69 y #70 El ingeniero toma una propiedad de la cola
+   El ingeniero toma una propiedad de la cola
    --------------------------------------------------------------------- */
 CREATE OR ALTER PROCEDURE dbo.SP_TOMAR_PROPIEDAD_COLA
     @IdPropiedad INT,
@@ -148,7 +148,7 @@ END;
 GO
 
 /* ---------------------------------------------------------------------
-   #72 El administrador asigna una propiedad a un ingeniero
+   El administrador asigna una propiedad a un ingeniero
    --------------------------------------------------------------------- */
 CREATE OR ALTER PROCEDURE dbo.SP_ASIGNAR_PROPIEDAD_INGENIERO
     @IdPropiedad INT,
@@ -236,7 +236,7 @@ END;
 GO
 
 /* ---------------------------------------------------------------------
-   #72 Asignaciones del ingeniero (Mis visitas)
+   Asignaciones del ingeniero (Mis visitas)
    --------------------------------------------------------------------- */
 CREATE OR ALTER PROCEDURE dbo.SP_OBTENER_ASIGNACIONES_INGENIERO
     @IdCuentaIngeniero INT,
@@ -261,7 +261,7 @@ END;
 GO
 
 /* ---------------------------------------------------------------------
-   #73 y #74 El ingeniero acepta o declina una asignacion administrativa
+   El ingeniero acepta o declina una asignacion administrativa
    --------------------------------------------------------------------- */
 CREATE OR ALTER PROCEDURE dbo.SP_RESPONDER_ASIGNACION
     @IdAsignacion INT,
@@ -348,7 +348,7 @@ END;
 GO
 
 /* ---------------------------------------------------------------------
-   #149 El administrador reasigna una propiedad a otro ingeniero
+   El administrador reasigna una propiedad a otro ingeniero
    --------------------------------------------------------------------- */
 CREATE OR ALTER PROCEDURE dbo.SP_REASIGNAR_PROPIEDAD
     @IdAsignacion INT,
@@ -451,7 +451,7 @@ END;
 GO
 
 /* ---------------------------------------------------------------------
-   #72 y #149 Ingenieros activos para la lista del administrador
+   Ingenieros activos para la lista del administrador
    --------------------------------------------------------------------- */
 CREATE OR ALTER PROCEDURE dbo.SP_OBTENER_INGENIEROS_ACTIVOS
 AS
@@ -470,8 +470,8 @@ END;
 GO
 
 /* ---------------------------------------------------------------------
-   #149 Asignaciones activas de todos los ingenieros (pantalla Visitas del
-   administrador: pestañas Asignadas y En evaluacion, PBI 129 CA3)
+   Asignaciones activas de todos los ingenieros (pantalla Visitas del
+   administrador: pestañas Asignadas y En evaluacion)
    --------------------------------------------------------------------- */
 CREATE OR ALTER PROCEDURE dbo.SP_OBTENER_ASIGNACIONES_ACTIVAS
 AS

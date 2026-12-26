@@ -2,10 +2,10 @@ using AppLogic;
 
 namespace Pruebas.Pagos;
 
-// task 99: pruebas de la bonificación por vegetación (historia 30)
-public sealed class Vegetacion99Pruebas
+// pruebas de la bonificación por vegetación
+public sealed class VegetacionPruebas
 {
-    // CA1 a CA4 sobre un pago base de 500 000
+    // casos sobre un pago base de 500 000
     [Theory]
     [InlineData("BosquePrimario", 30, 150000)]
     [InlineData("BosqueSecundario", 20, 100000)]

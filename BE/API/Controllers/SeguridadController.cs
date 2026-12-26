@@ -90,7 +90,7 @@ namespace API.Controllers
         }
 
         // POST api/Seguridad/ValidarCodigoRecuperacion
-        // S2.07 paso 1: el código se revisa antes de mostrar los campos de la contraseña
+        // paso 1: el código se revisa antes de mostrar los campos de la contraseña
         [HttpPost("ValidarCodigoRecuperacion")]
         public ApiResponse ValidarCodigoRecuperacion(VerificacionCodigo datos)
         {

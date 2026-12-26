@@ -3,7 +3,7 @@ using DTO;
 
 namespace Pruebas.Pagos;
 
-public sealed class PendienteYTope102Y104Pruebas
+public sealed class PendienteYTopePruebas
 {
     [Theory]
     [InlineData("Plana", 0, 30, 30, 150000, 150000)]

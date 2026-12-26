@@ -37,7 +37,6 @@ namespace DataAccess.Mappers
             return GetCrearCuentaStatement((CuentaAcceso)dto, "SP_CREAR_CUENTA_PROPIETARIO");
         }
 
-        // misma respuesta, viene de la propuesta 04
         public SqlOperation GetCrearIngenieroForestalStatement(CuentaAcceso cuenta)
         {
             return GetCrearCuentaStatement(cuenta, "SP_CREAR_CUENTA_INGENIERO_FORESTAL");
@@ -47,7 +46,7 @@ namespace DataAccess.Mappers
         {
             var operation = new SqlOperation();
             operation.ProcedureName = nombreProcedimiento;
-            operation.AddVarcharParam("TipoDocumento", cuenta.TipoDocumento);   // propuesta 11
+            operation.AddVarcharParam("TipoDocumento", cuenta.TipoDocumento);
             operation.AddVarcharParam("Identificacion", cuenta.Identificacion);
             operation.AddVarcharParam("Nombre", cuenta.Nombre);
             operation.AddVarcharParam("Correo", cuenta.Correo);

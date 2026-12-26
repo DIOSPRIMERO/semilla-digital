@@ -1,4 +1,4 @@
-// recuperar contraseña: primero se valida el código (S2.07) y después la contraseña nueva
+// recuperar contraseña: primero se valida el código y después la contraseña nueva
 const SEGUNDOS_VIGENCIA_CODIGO = 60;
 
 function ValidarToken() {

@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace API.Controllers
 {
-    // task 131: reportes con filtro por período
+    // reportes con filtro por período
     [Route("api/[controller]")]
     [ApiController]
     public class ReporteController : ControllerBase

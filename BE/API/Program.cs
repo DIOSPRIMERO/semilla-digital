@@ -13,12 +13,12 @@ var nombreCadena = string.IsNullOrWhiteSpace(baseDatos) ? "DefaultConnection" : 
 SqlDao.Configurar(builder.Configuration.GetConnectionString(nombreCadena) ?? string.Empty);
 Console.WriteLine($"[BASE] El API usa la cadena de conexión: {nombreCadena}");
 
-// cors para que el FE (otro puerto) pueda llamar al API
+// cors: solo el sitio (otro puerto) puede llamar al API desde el navegador
 builder.Services.AddCors(options =>
 {
     options.AddDefaultPolicy(policy =>
     {
-        policy.AllowAnyOrigin();
+        policy.WithOrigins(builder.Configuration.GetSection("Sitio:Origenes").Get<string[]>() ?? []);
         policy.AllowAnyHeader();
         policy.AllowAnyMethod();
     });
@@ -62,6 +62,7 @@ builder.Services.AddSingleton<ICatalogoManager, CatalogoManager>();
 builder.Services.AddSingleton<ISimuladorManager, SimuladorManager>();
 builder.Services.AddSingleton<IHistorialConfiguracionManager, HistorialConfiguracionManager>();
 builder.Services.AddSingleton<TokenAcceso>();
+builder.Services.AddSingleton<ControlIntentos>();
 builder.Services.AddSingleton<IReporteFinancieroManager, ReporteFinancieroManager>();
 
 // 1. Agregar soporte para Controladores

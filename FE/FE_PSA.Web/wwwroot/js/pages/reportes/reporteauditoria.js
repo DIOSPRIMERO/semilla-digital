@@ -52,7 +52,7 @@ function ReporteAuditoria() {
         return true;
     };
 
-    // todos los filtros se aplican juntos (PBI 46 CA1)
+    // todos los filtros se aplican juntos
     this.cargarRegistros = async () => {
         const desde = $('#txtFechaDesde').val();
         const hasta = $('#txtFechaHasta').val();

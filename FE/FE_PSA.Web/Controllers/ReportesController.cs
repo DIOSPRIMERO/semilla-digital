@@ -23,7 +23,7 @@ public class ReportesController : Controller
         _api = api;
     }
 
-    // task 131: reporte del ingeniero con filtro mensual o anual
+    // reporte del ingeniero con filtro mensual o anual
     [HttpGet]
     [Authorize(Roles = RolSistema.Ingeniero)]
     public async Task<IActionResult> Index(string? periodo, int? mes, int? anio)

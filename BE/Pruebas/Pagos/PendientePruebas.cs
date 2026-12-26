@@ -2,10 +2,10 @@ using AppLogic;
 
 namespace Pruebas.Pagos;
 
-// task 103: pruebas de la bonificación por pendiente (historia 32)
-public sealed class Pendiente103Pruebas
+// pruebas de la bonificación por pendiente
+public sealed class PendientePruebas
 {
-    // CA1 a CA3 sobre un pago base de 500 000, sin otras bonificaciones
+    // casos sobre un pago base de 500 000, sin otras bonificaciones
     [Theory]
     [InlineData("Plana", 0, 0)]
     [InlineData("Inclinada", 10, 50000)]

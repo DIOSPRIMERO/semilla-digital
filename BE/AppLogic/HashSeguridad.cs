@@ -6,6 +6,8 @@ namespace AppLogic
     // claves con BCrypt; los códigos OTP (vencen en minutos) con SHA-256
     public static class HashSeguridad
     {
+        public static readonly string HashRelleno = GenerarClave(Guid.NewGuid().ToString());
+
         public static string GenerarSha256(string texto)
         {
             ArgumentNullException.ThrowIfNull(texto);

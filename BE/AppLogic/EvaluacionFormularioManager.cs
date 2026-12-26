@@ -28,7 +28,7 @@ namespace AppLogic
             if (idCuentaIngeniero <= 0)
                 throw new ArgumentException("Se requiere la cuenta del ingeniero.");
 
-            // el formulario no admite campos vacíos (PBI 22 CA2)
+            // el formulario no admite campos vacíos
             if (solicitud.HectareasValidadas is null)
                 throw new ArgumentException("Ingrese las hectáreas observadas.");
             if (string.IsNullOrWhiteSpace(solicitud.PendienteValidada))

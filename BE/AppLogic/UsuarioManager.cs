@@ -19,7 +19,9 @@ namespace AppLogic
         public CuentaAcceso Login(string email, string password)
         {
             var cuenta = GetUserByEmail(email);
-            if (cuenta == null || !HashSeguridad.VerificarClave(password, cuenta.ClaveHash))
+            // si el correo no existe se compara igual, para que la respuesta tarde lo mismo
+            bool claveCorrecta = HashSeguridad.VerificarClave(password, cuenta?.ClaveHash ?? HashSeguridad.HashRelleno);
+            if (cuenta == null || !claveCorrecta)
                 throw new UnauthorizedAccessException(MensajeCredencialesInvalidas);
 
             // la clave ya se comprobó: se puede decir por qué no entra
@@ -32,11 +34,6 @@ namespace AppLogic
                 });
 
             return cuenta;
-        }
-
-        public bool Logout(int usuarioId)
-        {
-            return true;
         }
     }
 }

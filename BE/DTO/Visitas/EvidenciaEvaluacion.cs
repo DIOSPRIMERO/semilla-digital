@@ -2,7 +2,7 @@ using System.Text.Json.Serialization;
 
 namespace DTO
 {
-    // fotografías que sube el ingeniero a la evaluación (task 90)
+    // fotografías que sube el ingeniero a la evaluación
     // el id del ingeniero no viaja en el cuerpo, el controlador lo toma del encabezado X-Cuenta-Id
     public class RegistroEvidencias : BaseClass
     {

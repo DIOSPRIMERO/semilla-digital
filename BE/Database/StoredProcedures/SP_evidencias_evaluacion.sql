@@ -1,4 +1,4 @@
--- task 90: fotografías de la evaluación técnica
+-- fotografías de la evaluación técnica
 -- usa las tablas Evidencia, VersionTecnica, AsignacionVisita, DeclaracionDueno, Propiedad y RegistroAuditoria, no cambia tablas
 -- errores propios del 51811 al 51815
 

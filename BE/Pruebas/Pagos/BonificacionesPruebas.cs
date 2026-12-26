@@ -3,7 +3,7 @@ using DTO;
 
 namespace Pruebas.Pagos;
 
-public sealed class Bonificaciones98Y100Pruebas
+public sealed class BonificacionesPruebas
 {
     private static ConfiguracionPago Configuracion => new()
     {

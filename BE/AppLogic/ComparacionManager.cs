@@ -73,7 +73,7 @@ namespace AppLogic
             return comparacion;
         }
 
-        // task 85: un campo es diferente cuando ya hay valor evaluado y no coincide con el declarado
+        // un campo es diferente cuando ya hay valor evaluado y no coincide con el declarado
         private static void AgregarCampo(ComparacionEvaluacion comparacion, string campo, string etiqueta,
             string declarado, string? evaluado, string? evaluadoPor)
         {

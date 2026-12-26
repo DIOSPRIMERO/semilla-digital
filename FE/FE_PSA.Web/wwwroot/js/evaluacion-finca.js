@@ -25,7 +25,7 @@
     const motivo = document.getElementById('resolucion-motivo');
     const motivoError = document.getElementById('resolucion-motivo-error');
     const decisionForm = document.getElementById('resolucion-form');
-    // resumen de errores arriba de cada formulario (task 183)
+    // resumen de errores arriba de cada formulario
     const resumenEvaluacion = new ResumenValidacion('#resumenEvaluacion');
     const resumenResolucion = new ResumenValidacion('#resumenResolucion');
     const notify = texto => { notification.textContent = texto; notification.hidden = false; };
@@ -113,7 +113,7 @@
         return 'Selecciona una opción.';
     }
 
-    // campos obligatorios (PBI 22 CA2): se marcan y no se guarda
+    // campos obligatorios: se marcan y no se guarda
     function validarEvaluacion(enfocar = true) {
         let primero = null;
         const errores = [];

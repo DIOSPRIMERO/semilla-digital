@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace API.Controllers
 {
-    // consulta de la bitácora (solo administrador, PBI 46 CA3)
+    // consulta de la bitácora (solo administrador)
     [Route("api/[controller]")]
     [ApiController]
     [RequireRole((int)RolEnum.Administrador)]

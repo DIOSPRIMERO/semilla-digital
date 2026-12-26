@@ -12,7 +12,7 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 namespace Pruebas.Integracion.Visitas;
 
 // Contrato de #75 con el FE existente. Estas pruebas siempre corren y no necesitan SQL.
-public class Cola75ContratoPruebas
+public class ColaContratoPruebas
 {
     private sealed class AsignacionPrueba : IAsignacionManager
     {

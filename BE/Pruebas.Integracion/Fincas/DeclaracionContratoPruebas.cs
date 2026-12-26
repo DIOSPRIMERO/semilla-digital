@@ -11,7 +11,7 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 namespace Pruebas.Integracion.Fincas;
 
 // El manager se sustituye: estas pruebas no ejecutan operaciones en SQL.
-public class Declaracion6061ContratoPruebas
+public class DeclaracionContratoPruebas
 {
     [Theory]
     [InlineData("GET", "/api/Finca/12/declaraciones", null, null, 401, null)]

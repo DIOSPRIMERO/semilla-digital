@@ -44,7 +44,7 @@ namespace WEB_UI.Controllers
                 var client = _httpClientFactory.CreateClient("Api");
                 var response = await client.PostAsJsonAsync("api/Usuario/login", new { email, password });
 
-                if (response.StatusCode == HttpStatusCode.Unauthorized)
+                if (response.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.TooManyRequests)
                 {
                     var error = await response.Content.ReadFromJsonAsync<ApiError>();
                     ViewBag.Error = error?.Message ?? "Credenciales inválidas";

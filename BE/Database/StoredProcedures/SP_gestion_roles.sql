@@ -1,5 +1,5 @@
 /* =====================================================================
-   Gestion de roles del sistema (PBI 39)
+   Gestion de roles del sistema
 
    Los roles son fijos: Propietario, IngenieroForestal y Administrador.
    El API depende de sus ids (1, 2 y 3) en RequireRole, por eso no se
@@ -137,7 +137,7 @@ GO
 
 /* ---------------------------------------------------------------------
    Eliminar rol: los tres roles son fijos, asi que siempre se rechaza.
-   Primero se informa si tiene cuentas asignadas (PBI 39 CA3).
+   Primero se informa si tiene cuentas asignadas.
    --------------------------------------------------------------------- */
 CREATE OR ALTER PROCEDURE dbo.SP_ELIMINAR_ROL
     @IdRol INT,

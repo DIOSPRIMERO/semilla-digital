@@ -1,4 +1,4 @@
--- task 131: reporte del ingeniero con filtro mensual o anual
+-- reporte del ingeniero con filtro mensual o anual
 -- usa AsignacionVisita, VersionTecnica, DeclaracionDueno y Propiedad, no cambia tablas
 
 -- fincas que el ingeniero ya aprobó o rechazó en el año, y si viene @Mes solo ese mes

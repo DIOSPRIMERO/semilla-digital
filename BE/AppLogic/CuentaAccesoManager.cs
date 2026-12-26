@@ -15,16 +15,7 @@ namespace AppLogic
         public const string MensajeCorreoRegistrado = "El correo ya está en uso.";
         public const string MensajeDuplicado = "Ya existe una cuenta con ese correo o esa identificación.";
         public const string MensajeRolInvalido = "Seleccione el tipo de cuenta: propietario o ingeniero forestal.";
-        public const string MensajeRegistroIngenieroNoDisponible =
-            "El registro de ingenieros forestales todavía no está habilitado en la base de datos.";
         public const string MensajeTipoDocumentoInvalido = "Seleccione el tipo de documento: cédula, DIMEX o pasaporte.";
-        public const string MensajeTipoDocumentoNoDisponible =
-            "El registro con tipo de documento todavía no está habilitado en la base de datos.";
-
-        // 2812 = el procedimiento no existe
-        private const int ErrorProcedimientoInexistente = 2812;
-        // 8144 = el procedimiento no recibe ese parámetro (falta la propuesta 11 en la base)
-        private const int ErrorParametroDeMas = 8144;
 
         // largos máximos de las columnas de CuentaAcceso
         private const int LargoMaximoIdentificacion = 30;
@@ -46,7 +37,7 @@ namespace AppLogic
             _tokenOtpManager = tokenOtpManager;
         }
 
-        #region Registro (PBI 35)
+        #region Registro
 
         public async Task<string> RegistrarCuentaAsync(RegistroCuenta datos)
         {
@@ -78,14 +69,6 @@ namespace AppLogic
             catch (SqlException ex) when (ex.Number == 50006)
             {
                 throw new Exception(MensajeDuplicado);  // identificación repetida
-            }
-            catch (SqlException ex) when (ex.Number == ErrorProcedimientoInexistente)
-            {
-                throw new Exception(MensajeRegistroIngenieroNoDisponible);  // falta la propuesta 04 en la base
-            }
-            catch (SqlException ex) when (ex.Number == ErrorParametroDeMas)
-            {
-                throw new Exception(MensajeTipoDocumentoNoDisponible);  // falta la propuesta 11 en la base
             }
 
             await _tokenOtpManager.EnviarCodigoAsync(cuenta, PropositoOtp.VerificarRegistro);
@@ -154,7 +137,7 @@ namespace AppLogic
             return MensajeRecuperacion;
         }
 
-        // S2.07 paso 1: revisa correo y código antes de pedir la contraseña nueva
+        // paso 1: revisa correo y código antes de pedir la contraseña nueva
         public string ValidarCodigoRecuperacion(VerificacionCodigo datos)
         {
             var cuentaAccesoCrud = new CuentaAccesoCrud();
@@ -168,7 +151,7 @@ namespace AppLogic
             return "El código es correcto. Ahora ingrese su nueva contraseña.";
         }
 
-        // S2.07 paso 2: vuelve a revisar el código, valida la contraseña y la guarda
+        // paso 2: vuelve a revisar el código, valida la contraseña y la guarda
         public string RestablecerClave(RestablecimientoClave datos)
         {
             // se valida la contraseña antes de gastar el código
@@ -191,7 +174,6 @@ namespace AppLogic
         }
 
         #endregion
-
 
         #region Metodos helpers
 

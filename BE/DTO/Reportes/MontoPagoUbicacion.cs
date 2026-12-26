@@ -1,6 +1,6 @@
 namespace DTO
 {
-    // tarea 135: montos pagados de un mes en un distrito (reporte financiero por ubicación)
+    // montos pagados de un mes en un distrito (reporte financiero por ubicación)
     public class MontoPagoUbicacion
     {
         public string Provincia { get; set; } = string.Empty;

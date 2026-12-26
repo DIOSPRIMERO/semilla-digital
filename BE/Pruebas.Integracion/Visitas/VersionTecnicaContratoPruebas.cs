@@ -15,7 +15,7 @@ namespace Pruebas.Integracion.Visitas;
 
 // Mismo grupo no paralelo que los contratos existentes: SqlDao conserva configuracion global.
 // Estas pruebas sustituyen el manager y no ejecutan operaciones en SQL.
-public class VersionTecnica87ContratoPruebas
+public class VersionTecnicaContratoPruebas
 {
     private sealed class ManagerPrueba : IDeclaracionVersionTecnicaManager
     {

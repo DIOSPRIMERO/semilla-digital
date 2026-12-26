@@ -18,6 +18,12 @@ namespace WEB_UI.Controllers
             return RedirectToActionPermanent("Index");
         }
 
+        // dirección que no existe u otra respuesta sin contenido (UseStatusCodePagesWithReExecute en Program.cs)
+        public IActionResult Estado(int id)
+        {
+            return View(id);
+        }
+
         // página de error fuera de desarrollo (UseExceptionHandler en Program.cs)
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()

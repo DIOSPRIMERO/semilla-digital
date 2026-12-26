@@ -1,5 +1,5 @@
 // errores junto al campo, sin alert()
-// si la página tiene el parcial _ResumenValidacion, los mismos errores se listan arriba del formulario (task 183)
+// si la página tiene el parcial _ResumenValidacion, los mismos errores se listan arriba del formulario
 
 let erroresFormulario = [];
 

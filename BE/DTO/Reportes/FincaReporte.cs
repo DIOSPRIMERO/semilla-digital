@@ -1,6 +1,6 @@
 namespace DTO
 {
-    // task 131: una finca evaluada en el reporte del ingeniero
+    // una finca evaluada en el reporte del ingeniero
     public class FincaReporte : BaseClass
     {
         public int IdPropiedad { get; set; }

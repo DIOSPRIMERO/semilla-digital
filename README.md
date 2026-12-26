@@ -56,7 +56,7 @@ Algunas decisiones:
 - **La declaración del propietario nunca se modifica.** La evaluación se guarda como una versión técnica aparte, y así se puede mostrar qué cambió y quién lo cambió.
 - **La identidad sale del token firmado**, no de lo que envíe el navegador, y los procedimientos vuelven a validar que la cuenta siga activa y tenga el rol.
 - **Las acciones importantes quedan en una bitácora** que no se puede editar ni borrar (lo impide un trigger).
-- Las contraseñas se guardan con BCrypt. El registro y la recuperación usan un código de un solo uso con vencimiento e intentos limitados.
+- Las contraseñas se guardan con BCrypt y, tras cinco intentos fallidos, el correo queda bloqueado 15 minutos. El registro y la recuperación usan un código de un solo uso con vencimiento e intentos limitados.
 
 ## Cómo correrlo
 
@@ -104,6 +104,7 @@ Se guarda igual que la conexión, con `dotnet user-secrets --project BE/API` o `
 |---|---|---|
 | `Cloudinary:CloudName`, `Cloudinary:UploadPreset` | FE | Subir fotografías ([detalle](docs/fotos.md)) |
 | `Correo:ConnectionString`, `Correo:Remitente` | API | Enviar los códigos por correo. Sin esto, el código sale en la consola del API |
+| `Sitio:Origenes` | API | Direcciones desde las que el navegador puede llamar al API. Por defecto, `http://localhost:5041` |
 | `Seguridad:ClaveJwt` | API | Firma de los tokens, mínimo 32 caracteres. Obligatoria fuera de desarrollo |
 | `PagosMensuales:Habilitado`, `PagosMensuales:IdCuentaAdministrador` | API | Generar los pagos solos cada mes |
 

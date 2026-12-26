@@ -2,10 +2,10 @@ using AppLogic;
 
 namespace Pruebas.Pagos;
 
-// task 101: pruebas de la bonificación por recursos hídricos (historia 31)
-public sealed class RecursosHidricos101Pruebas
+// pruebas de la bonificación por recursos hídricos
+public sealed class RecursosHidricosPruebas
 {
-    // CA1 a CA4 sobre un pago base de 500 000
+    // casos sobre un pago base de 500 000
     [Theory]
     [InlineData(true, 0, 10, 50000)]
     [InlineData(false, 3, 15, 75000)]

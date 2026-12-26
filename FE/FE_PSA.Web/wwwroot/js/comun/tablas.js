@@ -13,9 +13,10 @@ function paginarFilas(filas, pagina, prefijo) {
     return filas.slice(inicio, fin);
 }
 
-// escapa el texto antes de meterlo en la tabla
+// escapa el texto antes de meterlo en el HTML; las comillas también, porque se usa dentro de atributos
 function escaparHtml(texto) {
-    return $('<div>').text(texto == null ? '' : String(texto)).html();
+    return String(texto == null ? '' : texto)
+        .replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
 // dd/mm/aaaa a Date para poder ordenar

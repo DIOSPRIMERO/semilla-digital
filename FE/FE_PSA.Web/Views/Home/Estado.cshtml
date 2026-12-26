@@ -1,0 +1,11 @@
+@model int
+@{
+    var noExiste = Model == StatusCodes.Status404NotFound;
+    ViewData["Title"] = noExiste ? "Página no encontrada" : "No se pudo abrir la página";
+}
+
+<div class="container py-5">
+    <h1 class="titulo-pagina">@ViewData["Title"]</h1>
+    <p>@(noExiste ? "La dirección no existe o cambió." : "Intente de nuevo desde el inicio.")</p>
+    <a class="btn boton-principal" asp-controller="Home" asp-action="Index">Volver al inicio</a>
+</div>

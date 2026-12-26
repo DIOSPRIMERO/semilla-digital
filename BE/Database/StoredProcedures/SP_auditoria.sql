@@ -1,13 +1,13 @@
 /* =====================================================================
-   Bitacora de acciones relevantes (PBI 41)
+   Bitacora de acciones relevantes
 
    La bitacora es dbo.RegistroAuditoria. Este script agrega:
-     - IdRol: el rol que tenia la cuenta cuando ocurrio la accion (CA1).
+     - IdRol: el rol que tenia la cuenta cuando ocurrio la accion.
        Lo llena TR_RegistroAuditoria_Rol al insertar, asi los procedimientos
        que ya auditan no cambian, y un cambio de rol posterior no altera
        los registros anteriores.
      - TR_RegistroAuditoria_Inmutable: ningun registro se puede modificar
-       ni eliminar (CA3). La unica actualizacion permitida es completar
+       ni eliminar. La unica actualizacion permitida es completar
        un IdRol vacio, que es lo que hace el trigger anterior.
 
    Se puede ejecutar varias veces.
@@ -27,7 +27,7 @@ IF OBJECT_ID('dbo.FK_RegistroAuditoria_Rol', 'F') IS NULL
 GO
 
 /* ---------------------------------------------------------------------
-   Inmutabilidad (CA3)
+   Inmutabilidad
    Solo deja completar un IdRol que estaba vacio; cualquier otro cambio
    o un borrado se rechaza y revierte la transaccion.
    --------------------------------------------------------------------- */
@@ -68,7 +68,7 @@ END;
 GO
 
 /* ---------------------------------------------------------------------
-   Rol de la cuenta al registrar la accion (CA1)
+   Rol de la cuenta al registrar la accion
    --------------------------------------------------------------------- */
 CREATE OR ALTER TRIGGER dbo.TR_RegistroAuditoria_Rol
 ON dbo.RegistroAuditoria

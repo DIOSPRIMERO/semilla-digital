@@ -1,5 +1,5 @@
 /* =====================================================================
-   Formulario de evaluacion tecnica (PBI 22)
+   Formulario de evaluacion tecnica
 
      Obtener evaluacion -> lo declarado por el propietario y el borrador
                            tecnico de una asignacion (si ya existe)
@@ -108,7 +108,7 @@ BEGIN
     DECLARE @IdPropiedad INT, @IdDeclaracion INT, @EstadoAnterior VARCHAR(30), @EstadoPropiedadAnterior VARCHAR(30),
             @Ahora DATETIME2(3), @ValorAnterior NVARCHAR(MAX), @ValorNuevo NVARCHAR(MAX);
 
-    -- el formulario siempre envia todos los campos (PBI 22 CA2)
+    -- el formulario siempre envia todos los campos
     -- se valida antes de XACT_ABORT para no anular la transaccion del llamador
     IF @IdCuentaIngeniero IS NULL OR @IdCuentaIngeniero <= 0 OR @IdAsignacion IS NULL OR @IdAsignacion <= 0
        OR @HectareasValidadas IS NULL OR @PendienteValidada IS NULL OR @TieneRiosQuebradasValidado IS NULL

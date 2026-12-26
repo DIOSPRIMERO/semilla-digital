@@ -1,7 +1,7 @@
 ﻿// reporte financiero por ubicación (solo administrador)
 // los meses vienen de /Reportes/PeriodosFinanciero y los montos de /Reportes/DatosFinanciero;
 // el servidor agrega el rol y la cuenta de la sesión antes de llamar al API
-// cada fila es un distrito: los totales de cantón y provincia son la suma de esas filas (PBI 45 CA2)
+// cada fila es un distrito: los totales de cantón y provincia son la suma de esas filas
 
 function formatearMonto(monto) {
     return '₡' + Math.round(monto).toLocaleString('es-CR');

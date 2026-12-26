@@ -1,13 +1,13 @@
 /* =====================================================================
-   Consulta de la bitacora (PBI 46)
+   Consulta de la bitacora
 
      Obtener bitacora -> registros de RegistroAuditoria con filtros de
-                         fecha, usuario y accion (CA1), con la fecha y la hora,
+                         fecha, usuario y accion, con la fecha y la hora,
                          el usuario, el rol, la accion y la finca o el dato
-                         afectado (CA2)
+                         afectado
      Obtener filtros  -> usuarios y acciones que aparecen en la bitacora
 
-   Solo lectura. El rol del que consulta (administrador, CA3) lo valida el API.
+   Solo lectura. El rol del que consulta (administrador) lo valida el API.
    Requiere SP_auditoria.sql (columna IdRol).
    Las fechas se guardan en UTC; el API convierte las fechas de Costa Rica.
    ===================================================================== */

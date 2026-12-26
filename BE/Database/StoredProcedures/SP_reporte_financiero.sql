@@ -1,13 +1,13 @@
 /* =====================================================================
-   Reporte financiero por ubicacion (PBI 45, tarea 135)
+   Reporte financiero por ubicacion
 
      Obtener reporte  -> montos pagados de un mes, por provincia, canton y
-                         distrito (CA1), con filtros opcionales de ubicacion.
+                         distrito, con filtros opcionales de ubicacion.
                          Cada fila es un distrito; los totales de canton y
-                         provincia salen de sumar esas filas (CA2).
+                         provincia salen de sumar esas filas.
      Obtener periodos -> meses que tienen pagos registrados
 
-   Solo lectura. El rol administrador (CA3) lo valida el API.
+   Solo lectura. El rol administrador lo valida el API.
    Los montos salen de PagoSimulado (generacion mensual).
    La ubicacion es la de la declaracion evaluada en la version tecnica del pago.
    Errores propios: 52301 y 52302.

@@ -1,5 +1,5 @@
 /* =====================================================================
-   Gestion de usuarios del administrador (PBI 38)
+   Gestion de usuarios del administrador
 
      Consultar usuarios -> nombre, correo, rol y estado, con filtros
      Crear usuario      -> la cuenta queda Activa con el rol indicado

@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using AppLogic;
 using static Pruebas.Integracion.ConfiguracionPruebas;
 
 namespace Pruebas.Integracion.Seguridad
@@ -31,6 +32,17 @@ namespace Pruebas.Integracion.Seguridad
             using var api = new ApiConBase();
             var respuesta = await IniciarSesion(api, correo, clave);
             Assert.Equal(HttpStatusCode.Unauthorized, respuesta.StatusCode);
+        }
+
+        [FactBaseDatos]
+        public async Task Login_ConVariosFallos_BloqueaAunqueLaClaveSeaCorrecta()
+        {
+            using var api = new ApiConBase();
+            for (int i = 0; i < ControlIntentos.MaximoFallos; i++)
+                Assert.Equal(HttpStatusCode.Unauthorized, (await IniciarSesion(api, CorreoPropietario, "Incorrecta1")).StatusCode);
+
+            var respuesta = await IniciarSesion(api, CorreoPropietario, Clave);
+            Assert.Equal(HttpStatusCode.TooManyRequests, respuesta.StatusCode);
         }
 
         // el rol del token es el que abre o cierra cada pantalla

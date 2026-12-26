@@ -8,7 +8,7 @@ namespace DTO
         public int IdDeclaracion { get; set; }
         public int NumeroEnvio { get; set; }
 
-        // task 89: quién registró cada versión y cuándo
+        // quién registró cada versión y cuándo
         public string DeclaradoPor { get; set; } = string.Empty;
         public DateTime FechaDeclaracion { get; set; }
         public string EvaluadoPor { get; set; } = string.Empty;
@@ -18,7 +18,7 @@ namespace DTO
         public bool TieneEvaluacion { get; set; }
         public string? Resultado { get; set; }
 
-        // task 85: cada campo con sus dos valores y si cambió
+        // cada campo con sus dos valores y si cambió
         // sin discrepancias en la versión técnica solo se muestra lo declarado (#86)
         public bool TieneDiscrepancias { get; set; }
         public string? Mensaje { get; set; }

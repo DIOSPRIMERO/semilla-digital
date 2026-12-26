@@ -2,10 +2,10 @@ using AppLogic;
 
 namespace Pruebas.Pagos;
 
-// task 153: pruebas del cálculo de las deducciones (historia 132)
-public sealed class Deducciones153Pruebas
+// pruebas del cálculo de las deducciones
+public sealed class DeduccionesNetoPruebas
 {
-    // CA1 y CA2: el neto es el bruto menos las dos deducciones, y cada una se ve por separado
+    // el neto es el bruto menos las dos deducciones, y cada una se ve por separado
     [Fact]
     public void RestaPlataformaEIngenieroDelBruto()
     {
@@ -17,7 +17,7 @@ public sealed class Deducciones153Pruebas
         Assert.Equal(deducciones.MontoBruto - deducciones.MontoPlataforma - deducciones.MontoIngeniero, deducciones.MontoNeto);
     }
 
-    // CA3: con 0 % el neto es igual al bruto
+    // con 0 % el neto es igual al bruto
     [Fact]
     public void SinDeduccionesElNetoEsElBruto()
     {

@@ -2,10 +2,10 @@ using AppLogic;
 
 namespace Pruebas.Pagos;
 
-// task 105: pruebas con casos dentro y fuera del tope (historia 33)
-public sealed class Tope105Pruebas
+// pruebas con casos dentro y fuera del tope
+public sealed class TopePruebas
 {
-    // CA1: 30 % + 10 % + 5 % = 45 %, con tope de 40 % se reconoce 40 % y el bruto es 700 000
+    // 30 % + 10 % + 5 % = 45 %, con tope de 40 % se reconoce 40 % y el bruto es 700 000
     [Fact]
     public void FueraDelTopeSeReconoceElTope()
     {
@@ -16,7 +16,7 @@ public sealed class Tope105Pruebas
         Assert.Equal(700000m, calculo.Deducciones.MontoBruto);
     }
 
-    // CA2: una suma de 30 % queda dentro del tope y se reconoce completa
+    // una suma de 30 % queda dentro del tope y se reconoce completa
     [Fact]
     public void DentroDelTopeSeReconoceCompleto()
     {
@@ -27,7 +27,7 @@ public sealed class Tope105Pruebas
         Assert.Equal(650000m, calculo.Deducciones.MontoBruto);
     }
 
-    // CA3: con el tope cambiado a 35 % se reconoce 35 % y el bruto es 675 000
+    // con el tope cambiado a 35 % se reconoce 35 % y el bruto es 675 000
     [Fact]
     public void UsaElTopeQueCambioElAdministrador()
     {
@@ -37,7 +37,7 @@ public sealed class Tope105Pruebas
         Assert.Equal(675000m, calculo.Deducciones.MontoBruto);
     }
 
-    // CA4: el plan guarda la suma teórica y cuánto quitó el tope
+    // el plan guarda la suma teórica y cuánto quitó el tope
     [Fact]
     public void ConservaLaSumaTeoricaYLaReduccion()
     {

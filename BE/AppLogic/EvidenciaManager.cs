@@ -4,7 +4,7 @@ using Microsoft.Data.SqlClient;
 
 namespace AppLogic
 {
-    // task 90: guarda y consulta las fotografías de la evaluación
+    // guarda y consulta las fotografías de la evaluación
     public class EvidenciaManager
     {
         // mismas reglas que las fotos de la declaración

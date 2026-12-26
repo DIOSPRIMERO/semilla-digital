@@ -3,7 +3,7 @@ using DTO;
 
 namespace Pruebas.Pagos;
 
-public sealed class CalculoDeducciones151Pruebas
+public sealed class CalculoDeduccionesPruebas
 {
     public static TheoryData<decimal, decimal, decimal, decimal, decimal, decimal, decimal> Montos => new()
     {

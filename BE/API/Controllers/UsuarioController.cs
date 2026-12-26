@@ -12,25 +12,34 @@ namespace API.Controllers
     [ApiController]
     public class UsuarioController : ControllerBase
     {
-        private readonly TokenAcceso _tokens;
+        private const string MensajeBloqueo = "Demasiados intentos fallidos. Espere 15 minutos o recupere su contraseña.";
 
-        public UsuarioController(TokenAcceso tokens)
+        private readonly TokenAcceso _tokens;
+        private readonly ControlIntentos _intentos;
+
+        public UsuarioController(TokenAcceso tokens, ControlIntentos intentos)
         {
             _tokens = tokens;
+            _intentos = intentos;
         }
 
         [HttpPost("login")]
         public IActionResult Login([FromBody] LoginRequest request)
         {
+            if (_intentos.EstaBloqueado(request.Email))
+                return StatusCode(StatusCodes.Status429TooManyRequests, new { message = MensajeBloqueo });
+
             try
             {
                 var manager = new UsuarioManager();
                 var cuenta = manager.Login(request.Email, request.Password);
+                _intentos.Reiniciar(request.Email);
 
                 return Ok(CrearRespuesta(cuenta, _tokens.Generar(cuenta)));
             }
             catch (UnauthorizedAccessException ex)
             {
+                _intentos.RegistrarFallo(request.Email);
                 return Unauthorized(new { message = ex.Message });
             }
             catch (Exception ex)

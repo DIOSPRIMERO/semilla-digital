@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace API.Controllers
 {
-    // reporte financiero por ubicación (solo administrador, PBI 45 CA3)
+    // reporte financiero por ubicación (solo administrador)
     [Route("api/[controller]")]
     [ApiController]
     [RequireRole((int)RolEnum.Administrador)]
@@ -20,7 +20,7 @@ namespace API.Controllers
         }
 
         // GET api/ReporteFinanciero?anio=2027&mes=1&provincia=&canton=&distrito=
-        // una fila por distrito; los totales de cantón y provincia son la suma de esas filas (CA2)
+        // una fila por distrito; los totales de cantón y provincia son la suma de esas filas
         [HttpGet]
         public ApiResponse ObtenerReporte([FromQuery] int anio, [FromQuery] int mes,
             [FromQuery] string? provincia, [FromQuery] string? canton, [FromQuery] string? distrito)

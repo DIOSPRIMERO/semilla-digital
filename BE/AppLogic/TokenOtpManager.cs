@@ -15,7 +15,7 @@ namespace AppLogic
         public const string MensajeCodigoVencido = "El código venció. Solicite uno nuevo.";
         public const string MensajeCorreoNoEnviado = "No se pudo enviar el código. Intente de nuevo en unos minutos.";
 
-        // S2.07: después de 3 códigos incorrectos hay que pedir uno nuevo
+        // después de 3 códigos incorrectos hay que pedir uno nuevo
         public const int MaximoIntentos = 3;
         public const string MensajeIntentosAgotados = "Superó el máximo de 3 intentos. Solicite un código nuevo.";
 
@@ -48,7 +48,7 @@ namespace AppLogic
                 throw new Exception(MensajeCorreoNoEnviado);
         }
 
-        // S2.07: solo revisa el código, sin gastarlo, para poder pasar al paso de la contraseña
+        // solo revisa el código, sin gastarlo, para poder pasar al paso de la contraseña
         public void ValidarCodigo(CuentaAcceso cuenta, string codigoIngresado, string proposito)
         {
             ObtenerTokenValido(cuenta, codigoIngresado, proposito);

@@ -1,4 +1,4 @@
-// inicio de sesión: revisa los campos antes de enviar el formulario (task 183)
+// inicio de sesión: revisa los campos antes de enviar el formulario
 
 function Login() {
 

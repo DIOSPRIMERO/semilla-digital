@@ -13,7 +13,7 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace Pruebas.Integracion.Visitas;
 
-public class Resolucion87ContratoPruebas
+public class ResolucionContratoPruebas
 {
     private sealed class ManagerPrueba : IEvaluacionManager
     {

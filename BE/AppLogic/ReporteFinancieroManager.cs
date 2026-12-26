@@ -4,7 +4,7 @@ using Microsoft.Data.SqlClient;
 
 namespace AppLogic
 {
-    // tarea 135: montos pagados por provincia, cantón y distrito (PBI 45)
+    // montos pagados por provincia, cantón y distrito
     public class ReporteFinancieroManager : IReporteFinancieroManager
     {
         private const int LargoUbicacion = 100;   // Provincia, Canton y Distrito de DeclaracionDueno

@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace API.Controllers
 {
-    // task 90: fotografías de la evaluación técnica
+    // fotografías de la evaluación técnica
     [Route("api/[controller]")]
     [ApiController]
     public class EvidenciaController : ControllerBase

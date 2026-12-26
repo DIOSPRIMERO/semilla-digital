@@ -4,7 +4,7 @@ using DTO;
 
 namespace Pruebas.Fincas;
 
-public class NombreFinca50Pruebas
+public class NombreFincaPruebas
 {
     [Theory]
     [InlineData("")]

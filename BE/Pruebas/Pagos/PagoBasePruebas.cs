@@ -2,10 +2,10 @@ using AppLogic;
 
 namespace Pruebas.Pagos;
 
-// task 97: pruebas del cálculo del pago base (historia 29)
-public sealed class PagoBase97Pruebas
+// pruebas del cálculo del pago base
+public sealed class PagoBasePruebas
 {
-    // CA1: 10 ha a 50 000 por hectárea dan 500 000
+    // 10 ha a 50 000 por hectárea dan 500 000
     [Fact]
     public void DiezHectareasPorLaTarifaDan500Mil()
     {
@@ -14,7 +14,7 @@ public sealed class PagoBase97Pruebas
         Assert.Equal(500000m, pagoBase);
     }
 
-    // CA2: el cálculo usa las hectáreas que corrigió el ingeniero (las que recibe como aplicables)
+    // el cálculo usa las hectáreas que corrigió el ingeniero (las que recibe como aplicables)
     [Fact]
     public void UsaLasHectareasDeLaVersionTecnica()
     {
@@ -24,7 +24,7 @@ public sealed class PagoBase97Pruebas
         Assert.Equal(425000m, calculo.PagoBase);
     }
 
-    // CA3: con una tarifa nueva el plan usa esa tarifa
+    // con una tarifa nueva el plan usa esa tarifa
     [Fact]
     public void UsaLaTarifaNueva()
     {

@@ -1,6 +1,6 @@
 // registro de cuenta
 
-// mismas reglas que el backend (S1.11): formato por tipo de documento
+// mismas reglas que el backend: formato por tipo de documento
 const FORMATOS_DOCUMENTO = {
     Cedula: { regla: /^[1-9]\d{8}$/, ejemplo: '102340567', ayuda: '9 dígitos, sin guiones. Ejemplo: 102340567.', error: 'La cédula debe tener 9 dígitos, por ejemplo 102340567.' },
     DIMEX: { regla: /^[1-9]\d{10,11}$/, ejemplo: '155812345678', ayuda: '11 o 12 dígitos, sin guiones.', error: 'El DIMEX debe tener 11 o 12 dígitos, sin guiones.' },
